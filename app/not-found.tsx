@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "404 — Page Not Found | DevProFlow",
+  title: '404 — Page Not Found | DevProFlow',
   description: "The page you're looking for doesn't exist.",
 };
 
@@ -20,9 +20,15 @@ export default function NotFound() {
             <span className="text-sm font-bold tracking-tight text-white">DevProFlow</span>
           </a>
           <div className="flex items-center gap-4 text-xs text-[#a1a4a5]">
-            <a href="/" className="hover:text-white transition-colors">Home</a>
-            <a href="/about" className="hover:text-white transition-colors">About</a>
-            <a href="/products" className="hover:text-white transition-colors">Products</a>
+            <a href="/" className="hover:text-white transition-colors">
+              Home
+            </a>
+            <a href="/about" className="hover:text-white transition-colors">
+              About
+            </a>
+            <a href="/products" className="hover:text-white transition-colors">
+              Products
+            </a>
           </div>
         </div>
       </nav>
@@ -37,22 +43,39 @@ export default function NotFound() {
           4<span className="text-iris">0</span>4
         </h1>
 
-        <p className="text-base sm:text-xl text-[#a1a4a5] mb-2 animate-fade-up" style={{ animationDelay: "0.1s" }}>
+        <p
+          className="text-base sm:text-xl text-[#a1a4a5] mb-2 animate-fade-up"
+          style={{ animationDelay: '0.1s' }}
+        >
           Page not found.
         </p>
 
-        <p className="text-sm text-[#6e727a] mb-12 animate-fade-up" style={{ animationDelay: "0.15s" }}>
+        <p
+          className="text-sm text-[#6e727a] mb-12 animate-fade-up"
+          style={{ animationDelay: '0.15s' }}
+        >
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up" style={{ animationDelay: "0.2s" }}>
+        <div
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up"
+          style={{ animationDelay: '0.2s' }}
+        >
           <a href="/" className="btn-white-pill inline-flex items-center gap-2">
             Back to Home
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+            >
               <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </a>
-          <a href="/products" className="btn-ghost inline-flex items-center gap-2">Browse Products</a>
+          <a href="/products" className="btn-ghost inline-flex items-center gap-2">
+            Browse Products
+          </a>
         </div>
       </div>
     </main>

@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { useSearchParams } from "next/navigation";
+import { useSearchParams } from 'next/navigation';
 
 export default function ComingSoonContent() {
   const searchParams = useSearchParams();
-  const productName = searchParams.get("name") || "This product";
+  const productName = searchParams.get('name') || 'This product';
 
   return (
     <main className="min-h-screen bg-black text-white flex items-center justify-center">
@@ -20,9 +20,15 @@ export default function ComingSoonContent() {
             <span className="text-sm font-bold tracking-tight text-white">DevProFlow</span>
           </a>
           <div className="flex items-center gap-4 text-xs text-[#a1a4a5]">
-            <a href="/" className="hover:text-white transition-colors">Home</a>
-            <a href="/about" className="hover:text-white transition-colors">About</a>
-            <a href="/products" className="hover:text-white transition-colors">Products</a>
+            <a href="/" className="hover:text-white transition-colors">
+              Home
+            </a>
+            <a href="/about" className="hover:text-white transition-colors">
+              About
+            </a>
+            <a href="/products" className="hover:text-white transition-colors">
+              Products
+            </a>
           </div>
         </div>
       </nav>
@@ -37,26 +43,46 @@ export default function ComingSoonContent() {
           {productName}
         </h1>
 
-        <p className="text-base sm:text-xl text-[#a1a4a5] mb-2 animate-fade-up" style={{ animationDelay: "0.1s" }}>
+        <p
+          className="text-base sm:text-xl text-[#a1a4a5] mb-2 animate-fade-up"
+          style={{ animationDelay: '0.1s' }}
+        >
           is under active development.
         </p>
 
-        <p className="text-sm text-[#6e727a] mb-12 animate-fade-up" style={{ animationDelay: "0.15s" }}>
+        <p
+          className="text-sm text-[#6e727a] mb-12 animate-fade-up"
+          style={{ animationDelay: '0.15s' }}
+        >
           We&apos;re building something great. Stay tuned for updates.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up" style={{ animationDelay: "0.2s" }}>
+        <div
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up"
+          style={{ animationDelay: '0.2s' }}
+        >
           <a href="/products" className="btn-white-pill inline-flex items-center gap-2">
             View All Products
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+            >
               <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </a>
-          <a href="/" className="btn-ghost inline-flex items-center gap-2">Back to Home</a>
+          <a href="/" className="btn-ghost inline-flex items-center gap-2">
+            Back to Home
+          </a>
         </div>
 
         <div className="mt-16 pt-8 border-t border-[#292d30] text-xs text-[#6e727a]">
-          Questions? <a href="mailto:hello@devproflow.com" className="text-iris hover:underline">hello@devproflow.com</a>
+          Questions?{' '}
+          <a href="mailto:hello@devproflow.com" className="text-iris hover:underline">
+            hello@devproflow.com
+          </a>
         </div>
       </div>
     </main>
