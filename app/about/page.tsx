@@ -48,19 +48,11 @@ const skills = [
 
 const projects = [
   {
-    name: 'DevFlo AI',
-    description:
-      'Unified API platform with smart analysis. Real-time responses, image generation, and usage tracking.',
-    tech: ['API Platform', 'Real-Time', 'Analytics'],
-    status: 'Deployed',
-    url: 'https://aidevflo.devproflow.com',
-  },
-  {
     name: 'Lumina MarktBit',
     description:
       'Real-time signal dashboard for crypto and global stocks. Get alerts, track trends, and make informed decisions.',
     tech: ['Real-Time Dashboard', 'Multi-Market', 'Alert System'],
-    status: '90% Complete',
+    status: 'Deployed',
     url: 'https://marktbit.devproflow.com',
   },
   {
@@ -76,15 +68,15 @@ const projects = [
     description:
       'Music marketplace where producers and engineers connect. Protect your copyright, split royalties automatically, and get paid securely.',
     tech: ['Marketplace', 'Blockchain Copyright', 'Royalty System'],
-    status: 'In Progress',
-    url: '/coming-soon?name=MusicVerse',
+    status: 'Deployed',
+    url: 'https://musicverse.devproflow.com',
   },
   {
     name: 'Mosquemu',
     description:
       'Complete mosque management platform. Prayer schedules, events, and announcements — all in one place. Available in 14 languages.',
     tech: ['Web + Mobile', 'Multi-Language', 'Prayer Schedule'],
-    status: 'Production Ready',
+    status: 'Deployed',
     url: 'https://mosquemu.devproflow.com',
   },
   {
@@ -100,16 +92,8 @@ const projects = [
     description:
       'Voice cloning and streaming platform. Create realistic voice clones and stream in real-time across desktop, mobile, and browser.',
     tech: ['Voice Cloning', 'Desktop + Mobile', 'Real-Time Streaming'],
-    status: '100% Complete',
+    status: 'On Hold',
     url: '/coming-soon?name=Live+Speak',
-  },
-  {
-    name: 'Lumina Core',
-    description:
-      'Enterprise CRM platform to manage customers, automate outreach, and grow your business.',
-    tech: ['CRM', 'Content Management', 'Automation'],
-    status: 'In Development',
-    url: '/coming-soon?name=Lumina+Core',
   },
   {
     name: 'Auto Life Diary',
@@ -132,15 +116,15 @@ const projects = [
     description:
       'Modern artisan bakery with ASEAN heritage and Colorado flair. Ghost-kitchen + pop-up model with smart ordering and loyalty program.',
     tech: ['Smart Ordering', 'Loyalty Program', 'Supabase'],
-    status: '70% Complete',
-    url: 'https://asean-bakery.vercel.app',
+    status: 'Deployed',
+    url: 'https://asean-bakery.devproflow.com',
   },
   {
     name: 'ASEAN Sportainment',
     description:
       'Premier social-sports hub with padel, pickleball, food court, VIP billiards, karaoke, and golf simulators. B2B lead generation engine included.',
     tech: ['Booking System', 'B2B Lead Gen', 'Membership'],
-    status: '80% Complete',
+    status: 'Deployed',
     url: 'https://asean-sportainment.devproflow.com',
   },
   {
@@ -157,7 +141,62 @@ const projects = [
       'Gmail-like self-hosted webmail with Postfix, Dovecot, and Next.js. Full IMAP/SMTP support with dark mode and label management.',
     tech: ['Postfix', 'Dovecot', 'IMAP/SMTP'],
     status: '90% Complete',
-    url: 'https://lumina-mail.devproflow.com',
+    url: '/coming-soon?name=Lumina+Webmail',
+  },
+  {
+    name: 'Lumina NutriGo',
+    description:
+      'Nutrition fulfillment and meal-planning platform for Indonesia. Consumer app, B2B vendor portal, and nutrition engine with local food data.',
+    tech: ['Meal Planning', 'B2B Portal', 'AI Assistant'],
+    status: 'Deployed',
+    url: 'https://nutrigo.devproflow.com',
+  },
+  {
+    name: 'The Calastia Terrace',
+    description:
+      'Exclusive housing showcase with mini CRM, auto-campaign, virtual tour, unit comparison, mortgage simulator, and AI chat.',
+    tech: ['Mini CRM', 'Virtual Tour', 'AI Chat'],
+    status: 'Deployed',
+    url: 'https://calastia.devproflow.com',
+  },
+  {
+    name: 'ArtistForge',
+    description:
+      'AI-powered growth and monetization engine for artists — automated content, brand-deal radar, gig booking, fan club, and copyright protection.',
+    tech: ['AI Automation', 'Booking', 'Polygon'],
+    status: 'Deployed',
+    url: 'https://artistforge.devproflow.com',
+  },
+  {
+    name: 'LuminaFlix',
+    description: 'Enterprise movie & TV series streaming platform.',
+    tech: ['Streaming', 'Catalog', 'Next.js'],
+    status: 'In Development',
+    url: '/coming-soon?name=LuminaFlix',
+  },
+  {
+    name: 'SewaGo',
+    description:
+      'Enterprise car rental platform with customer web app, admin dashboard, partner portal, and API.',
+    tech: ['Booking', 'Fleet Admin', 'Partner Portal'],
+    status: 'In Development',
+    url: '/coming-soon?name=SewaGo',
+  },
+  {
+    name: 'Lumina Urban Pit Stop',
+    description:
+      'Coffee & lifestyle hub concept — urban recharge points built around seven human needs.',
+    tech: ['Lifestyle Hub', 'Community', 'Enterprise API'],
+    status: 'In Development',
+    url: '/coming-soon?name=Urban+Pit+Stop',
+  },
+  {
+    name: 'Lumina AI Marketplace',
+    description:
+      'OpenAI-compatible AI API marketplace — 25+ models with auto-fallback across 8 providers.',
+    tech: ['Unified API', '25+ Models', 'Auto-Fallback'],
+    status: 'In Development',
+    url: '/coming-soon?name=AI+Marketplace',
   },
 ];
 

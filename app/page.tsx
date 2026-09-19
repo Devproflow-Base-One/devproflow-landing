@@ -36,21 +36,12 @@ const marqueeItems = [
 
 const products = [
   {
-    name: 'DevFlo',
-    tagline: 'Unified API Platform',
-    description: 'Access 33+ models with a single API. Compatible format with auto-fallback.',
-    icon: 'M12 2a3 3 0 00-3 3v2a3 3 0 006 0V5a3 3 0 00-3-3zM5 8h14v11a2 2 0 01-2 2H7a2 2 0 01-2-2V8z',
-    status: 'Live',
-    url: 'https://aidevflo.devproflow.com',
-    tech: ['Next.js', 'TypeScript', 'Supabase'],
-  },
-  {
     name: 'MarktBit',
     tagline: 'Crypto + Stocks Signals',
     description:
       'Hybrid signal dashboard with smart analysis. Real-time crypto + global stock signals.',
     icon: 'M3 3v18h18M7 14l4-4 4 4 6-6',
-    status: '90%',
+    status: 'Live',
     url: 'https://marktbit.devproflow.com',
     tech: ['Next.js 15', 'Node.js', 'PostgreSQL'],
   },
@@ -70,7 +61,7 @@ const products = [
     description:
       'Complete mosque management with 14 languages, secure payments, and role-based access. Web + mobile.',
     icon: 'M12 2L2 12h3v8h14v-8h3L12 2z',
-    status: 'Production',
+    status: 'Live',
     url: 'https://mosquemu.devproflow.com',
     tech: ['Next.js 14', 'React Native', 'Supabase'],
   },
@@ -80,8 +71,8 @@ const products = [
     description:
       'Marketplace where producers and engineers connect. Blockchain copyright protection and automatic royalty splits.',
     icon: 'M9 18V5l12-2v13M9 9l12-2M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-3a3 3 0 11-6 0 3 3 0 016 0z',
-    status: '25%',
-    url: '/coming-soon?name=MusicVerse',
+    status: 'Live',
+    url: 'https://musicverse.devproflow.com',
     tech: ['Next.js 14', 'Supabase', 'Polygon', 'R2'],
   },
   {
@@ -100,19 +91,9 @@ const products = [
     description:
       'Voice cloning and neural streaming. Chrome extension + Desktop + Mobile. Real-time synthesis.',
     icon: 'M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3z M19 11a7 7 0 01-14 0M12 18v4',
-    status: '100%',
+    status: 'On Hold',
     url: '/coming-soon?name=Live+Speak',
     tech: ['Next.js', 'Electron', 'React Native'],
-  },
-  {
-    name: 'Lumina Core',
-    tagline: 'Global SaaS CRM Platform',
-    description:
-      'Enterprise-grade CRM with content management, outreach automation, and segmentation engine.',
-    icon: 'M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z',
-    status: 'Concept',
-    url: '/coming-soon?name=Lumina+Core',
-    tech: ['Next.js', 'Supabase', 'PostgreSQL'],
   },
   {
     name: 'Auto Life Diary',
@@ -140,8 +121,8 @@ const products = [
     description:
       'Modern artisan bakery with ASEAN heritage and Colorado flair. Ghost-kitchen + pop-up model with smart ordering and loyalty program.',
     icon: 'M5 11h14v2H5v-2zM7 13v6h10v-6M9 6h6v3H9V6z',
-    status: '70%',
-    url: 'https://asean-bakery.vercel.app',
+    status: 'Live',
+    url: 'https://asean-bakery.devproflow.com',
     tech: ['Next.js 14', 'Supabase', 'Stripe'],
   },
   {
@@ -150,7 +131,7 @@ const products = [
     description:
       'Premier social-sports hub with padel, pickleball, food court, VIP billiards, karaoke, and golf simulators. B2B lead generation engine included.',
     icon: 'M12 2a10 10 0 100 20 10 10 0 000-20zM12 6v6l4 2',
-    status: '80%',
+    status: 'Live',
     url: 'https://asean-sportainment.devproflow.com',
     tech: ['Next.js', 'FastAPI', 'Supabase'],
   },
@@ -171,8 +152,77 @@ const products = [
       'Gmail-like self-hosted webmail with Postfix, Dovecot, and Next.js. Full IMAP/SMTP support with dark mode and label management.',
     icon: 'M3 8l9 6 9-6M3 8v10a2 2 0 002 2h14a2 2 0 002-2V8M3 8a2 2 0 012-2h14a2 2 0 012 2',
     status: '90%',
-    url: 'https://lumina-mail.devproflow.com',
+    url: '/coming-soon?name=Lumina+Webmail',
     tech: ['Next.js', 'Postfix', 'Dovecot'],
+  },
+  {
+    name: 'Lumina NutriGo',
+    tagline: 'Nutrition & Meal Platform',
+    description:
+      'Nutrition fulfillment and meal-planning platform for Indonesia. Consumer app, B2B vendor portal, and nutrition engine with local food data.',
+    icon: 'M12 21s-7-4.35-9.5-8.5C.5 8 3 4.5 6.5 4.5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 4.5 23.5 8 21.5 12.5 19 16.65 12 21 12 21z',
+    status: 'Live',
+    url: 'https://nutrigo.devproflow.com',
+    tech: ['Next.js', 'FastAPI', 'AI Assistant'],
+  },
+  {
+    name: 'The Calastia Terrace',
+    tagline: 'Premium Property Showcase',
+    description:
+      'Exclusive housing showcase with mini CRM, auto-campaign, virtual tour, unit comparison, mortgage simulator, and AI chat.',
+    icon: 'M3 12l9-9 9 9M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10',
+    status: 'Live',
+    url: 'https://calastia.devproflow.com',
+    tech: ['Next.js', 'i18n ID/EN', 'AI Chat'],
+  },
+  {
+    name: 'ArtistForge',
+    tagline: 'Artist Growth Engine',
+    description:
+      'AI-powered growth and monetization engine for artists — automated content, brand-deal radar, gig booking, fan club, and copyright protection.',
+    icon: 'M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z',
+    status: 'Live',
+    url: 'https://artistforge.devproflow.com',
+    tech: ['AI Automation', 'Booking', 'Polygon'],
+  },
+  {
+    name: 'LuminaFlix',
+    tagline: 'Streaming Platform',
+    description: 'Enterprise movie & TV series streaming platform.',
+    icon: 'M6 4l14 8-14 8V4z',
+    status: '40%',
+    url: '/coming-soon?name=LuminaFlix',
+    tech: ['Next.js', 'Streaming', 'Catalog'],
+  },
+  {
+    name: 'SewaGo',
+    tagline: 'Car Rental Platform',
+    description:
+      'Enterprise car rental platform with customer web app, admin dashboard, partner portal, and API.',
+    icon: 'M5 11l1.5-4.5h11L19 11M5 11h14v6H5v-6zM7.5 17a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm9 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z',
+    status: '75%',
+    url: '/coming-soon?name=SewaGo',
+    tech: ['Next.js', 'FastAPI', 'Prisma'],
+  },
+  {
+    name: 'Urban Pit Stop',
+    tagline: 'Urban Recharge Hub',
+    description:
+      'Coffee & lifestyle hub concept — urban recharge points built around seven human needs.',
+    icon: 'M4 8h13v8a4 4 0 01-4 4H8a4 4 0 01-4-4V8zm13 1h2a2.5 2.5 0 010 5h-2',
+    status: '70%',
+    url: '/coming-soon?name=Urban+Pit+Stop',
+    tech: ['FastAPI', 'Next.js', 'Enterprise'],
+  },
+  {
+    name: 'Lumina AI Marketplace',
+    tagline: 'Multi-Provider AI API',
+    description:
+      'OpenAI-compatible AI API marketplace — 25+ models with auto-fallback across 8 providers.',
+    icon: 'M6 9a3 3 0 100-6 3 3 0 000 6zm12 12a3 3 0 100-6 3 3 0 000 6zm-12 0a3 3 0 100-6 3 3 0 000 6zm12-12a3 3 0 100-6 3 3 0 000 6z',
+    status: '50%',
+    url: '/coming-soon?name=AI+Marketplace',
+    tech: ['Unified API', '25+ Models', 'Auto-Fallback'],
   },
 ];
 
@@ -208,45 +258,6 @@ const capabilities = [
   },
 ];
 
-const testimonials = [
-  {
-    quote:
-      'DevProFlow delivered our platform in record time. The shared core meant we got enterprise-grade security out of the box.',
-    author: 'Product Lead',
-    role: 'Fintech Startup',
-  },
-  {
-    quote:
-      'The Chrome Extension Factory alone saved us months of development. 300+ tools ready to deploy across 8 categories.',
-    author: 'Engineering Manager',
-    role: 'SaaS Company',
-  },
-  {
-    quote:
-      'From concept to production in weeks, not months. The ecosystem approach is a game-changer for lean teams.',
-    author: 'CTO',
-    role: 'Digital Agency',
-  },
-  {
-    quote:
-      'We needed a bilingual platform for our community. AuroraToday shipped with EN/ES support and a full local directory.',
-    author: 'Operations Director',
-    role: 'Local Media',
-  },
-  {
-    quote:
-      'PayBridge solved a real problem for our Indonesian users — PayPal access without a credit card. Clean UX, fast delivery.',
-    author: 'Founder',
-    role: 'Payments Platform',
-  },
-  {
-    quote:
-      'The self-hosted webmail replaced our Google Workspace dependency. Full IMAP/SMTP, dark mode, zero vendor lock-in.',
-    author: 'IT Lead',
-    role: 'Infrastructure Team',
-  },
-];
-
 const faqs = [
   {
     question: 'What is DevProFlow?',
@@ -261,12 +272,12 @@ const faqs = [
   {
     question: 'Are the products production-ready?',
     answer:
-      'Several products are already deployed and serving users (DevFlo, AuroraToday, Live Speak, Mosquemu). Others are in active development with clear completion percentages shown on each product card.',
+      'Several products are already deployed and serving users (MarktBit, AuroraToday, Mosquemu, MusicVerse, NutriGo). Others are in active development with clear completion percentages shown on each product card.',
   },
   {
-    question: 'Can I use DevFlo AI for my own projects?',
+    question: 'Can I use the Lumina AI Marketplace for my own projects?',
     answer:
-      "Yes. DevFlo AI provides a unified API for 33+ LLM models with auto-fallback. It's live at aidevflo.devproflow.com and compatible with standard API formats.",
+      'The Lumina AI Marketplace provides an OpenAI-compatible unified API for 25+ models with auto-fallback across 8 providers. It is currently in development — contact hello@devproflow.com for early access.',
   },
   {
     question: 'What industries does DevProFlow serve?',
@@ -709,54 +720,6 @@ function TechStack() {
   );
 }
 
-function Testimonials() {
-  return (
-    <section className="relative py-24 scroll-mt-16 border-y border-[#292d30]">
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#292d30] bg-[#0a0a0c] text-xs text-[#a1a4a5] mb-4">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#9281f7]" />
-            <span className="font-mono-label">Trusted by builders</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-serif-display tracking-tight mb-4 text-[#fcfdff]">
-            What people are <span className="text-iris">saying</span>
-          </h2>
-          <p className="text-[#a1a4a5] text-sm sm:text-base max-w-2xl mx-auto">
-            Real feedback from teams using DevProFlow products.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {testimonials.map((t, i) => (
-            <div
-              key={i}
-              className="group rounded-lg border border-[#292d30] bg-[#0a0a0c] p-6 hover:border-[#3a3f44] transition-all animate-fade-up"
-              style={{ animationDelay: `${i * 0.08}s` }}
-            >
-              <svg
-                className="w-8 h-8 text-[#292d30] mb-4 group-hover:text-iris transition-colors"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path d="M6.5 10c-.223 0-.437.034-.65.065.069-.232.14-.468.254-.68.114-.308.292-.575.469-.844.148-.291.409-.488.601-.737.201-.242.475-.403.692-.604.213-.21.492-.315.714-.463.232-.133.434-.281.65-.384.217-.117.413-.241.617-.328.198-.092.39-.178.575-.258.18-.079.355-.16.518-.226.157-.063.303-.13.438-.185.127-.052.243-.103.349-.143l.303-.117.267-.097c.078-.027.146-.05.207-.07l.183-.062c.056-.017.098-.03.134-.04.068-.022.108-.034.108-.034l-.075-.287s-.043.011-.117.031c-.037.011-.082.022-.134.04l-.193.065c-.066.022-.142.046-.227.074l-.278.1-.31.12c-.112.043-.233.094-.36.151-.13.057-.273.115-.418.183-.144.07-.296.142-.452.225-.156.082-.32.163-.481.262-.161.099-.335.193-.497.31-.162.117-.339.226-.491.367-.156.137-.322.267-.462.426-.147.153-.292.31-.413.481-.128.165-.237.345-.338.527-.105.18-.183.368-.262.55-.079.182-.136.368-.193.548-.057.18-.097.358-.136.528-.04.17-.062.333-.085.487-.022.154-.037.298-.048.431-.011.133-.016.255-.022.367-.006.112-.006.213-.006.302v.205c0 .06.003.105.003.137v.082c0 .022.003.034.003.034l.06-.003.155-.008c.06-.003.134-.008.214-.014.082-.006.171-.014.267-.022.097-.008.198-.014.302-.014.105 0 .214.003.327.014.113.008.229.022.347.04.118.022.236.043.355.074.118.031.236.066.355.112.118.046.233.1.347.16.114.06.224.13.328.207.105.077.202.165.292.26.09.094.171.196.244.302.074.105.134.22.183.338.05.12.086.244.112.372.026.13.034.262.034.398 0 .137-.014.273-.04.41-.026.137-.066.273-.118.41-.05.137-.118.273-.193.41-.074.137-.165.273-.262.41-.097.137-.207.273-.328.41-.12.137-.254.273-.398.41-.144.137-.302.273-.472.41-.17.137-.35.273-.541.41-.192.137-.395.273-.61.41-.215.137-.441.273-.68.41-.239.137-.489.273-.752.41-.263.137-.538.273-.826.41l-.303.117-.267.097c-.078.027-.146.05-.207.07l-.183.062c-.056.017-.098.03-.134.04-.068.022-.108.034-.108.034l.075.287s.043-.011.117-.031c.037-.011.082-.022.134-.04l.193-.065c.066-.022.142-.046.227-.074l.278-.1.31-.12c.112-.043.233-.094.36-.151.13-.057.273-.115.418-.183.144-.07.296-.142.452-.225.156-.082.32-.163.481-.262.161-.099.335-.193.497-.31.162-.117.339-.226.491-.367.156-.137.322-.267.462-.426.147-.153.292-.31.413-.481.128-.165.237-.345.338-.527.105-.18.183-.368.262-.55.079-.182.136-.368.193-.548.057-.18.097-.358.136-.528.04-.17.062-.333.085-.487.022-.154.037-.298.048-.431.011-.133.016-.255.022-.367.006-.112.006-.213.006-.302v-.205c0-.06-.003-.105-.003-.137v-.082c0-.022-.003-.034-.003-.034l-.06.003-.155.008c-.06.003-.134.008-.214.014-.082.006-.171.014-.267.022-.097.008-.198.014-.302.014-.105 0-.214-.003-.327-.014-.113-.008-.229-.022-.347-.04-.118-.022-.236-.043-.355-.074-.118-.031-.236-.066-.355-.112-.118-.046-.233-.1-.347-.16-.114-.06-.224-.13-.328-.207-.105-.077-.202-.165-.292-.26-.09-.094-.171-.196-.244-.302-.074-.105-.134-.22-.183-.338-.05-.12-.086-.244-.112-.372-.026-.13-.034-.262-.034-.398 0-.137.014-.273.04-.41.026-.137.066-.273.118-.41.05-.137.118-.273.193-.41.074-.137.165-.273.262-.41.097-.137.207-.273.328-.41.12-.137.254-.273.398-.41.144-.137.302-.273.472-.41.17-.137.35-.273.541-.41.192-.137.395-.273.61-.41.215-.137.441-.273.68-.41.239-.137.489-.273.752-.41.263-.137.538-.273.826-.41z" />
-              </svg>
-              <p className="text-sm text-[#a1a4a5] leading-relaxed mb-5">{t.quote}</p>
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full border border-[#292d30] bg-[#101012] flex items-center justify-center">
-                  <span className="text-xs font-bold text-iris">{t.author.charAt(0)}</span>
-                </div>
-                <div>
-                  <div className="text-xs font-semibold text-white">{t.author}</div>
-                  <div className="text-[10px] text-[#6e727a] font-mono-label">{t.role}</div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -804,78 +767,6 @@ function FAQ() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Newsletter() {
-  const [email, setEmail] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email.trim()) {
-      setSubmitted(true);
-    }
-  };
-
-  return (
-    <section className="relative py-24 border-y border-[#292d30]">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#292d30] bg-[#0a0a0c] text-xs text-[#a1a4a5] mb-4">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#9281f7]" />
-          <span className="font-mono-label">Stay in the loop</span>
-        </div>
-        <h2 className="text-3xl sm:text-5xl font-serif-display tracking-tight mb-4 text-[#fcfdff]">
-          Get product <span className="text-iris">updates</span>
-        </h2>
-        <p className="text-[#a1a4a5] text-sm sm:text-base max-w-xl mx-auto mb-8">
-          New launches, release notes, and ecosystem insights. No spam, unsubscribe anytime.
-        </p>
-        {submitted ? (
-          <div className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#1f4d38] bg-[#10291f] text-sm text-[#3ad389]">
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            Thanks for subscribing!
-          </div>
-        ) : (
-          <form
-            onSubmit={handleSubmit}
-            className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto"
-          >
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full sm:flex-1 px-4 py-3 rounded-lg border border-[#292d30] bg-[#0a0a0c] text-sm text-white placeholder:text-[#464a4d] focus:outline-none focus:border-iris transition-colors"
-            />
-            <button
-              type="submit"
-              className="btn-white-pill inline-flex items-center gap-2 whitespace-nowrap"
-            >
-              Subscribe
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </button>
-          </form>
-        )}
       </div>
     </section>
   );
@@ -957,9 +848,7 @@ export default function Home() {
       <CoverflowCarousel />
       <Capabilities />
       <TechStack />
-      <Testimonials />
       <FAQ />
-      <Newsletter />
       <CTA />
       <Footer />
     </main>

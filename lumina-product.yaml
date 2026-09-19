@@ -1,0 +1,60 @@
+# ============================================================
+# LUMINA PRODUCT MANIFEST — devproflow-landing
+# This file is the single human-editable source for this product.
+# Run: python CORE/lumina-overmind/scripts/lumina-global-register.py
+# to regenerate lumina-registry.json, PORT-REGISTRY-SSOT.md,
+# lumina-deploy-services.sh, and all global artifacts.
+# ============================================================
+
+product_id: devproflow-landing
+name: DevProFlow Landing
+category: landing
+description: >-
+  Public landing page for devproflow.com — DevProFlow / Lumina ecosystem
+  showcase. Next.js 16 standalone (React 19, Tailwind 3.4), static product
+  index aligned with lumina-products-SALE catalog. Serves apex domain via
+  VPS2 nginx proxy -> VPS1 container.
+status: live
+deploy_ready: true
+enterprise_ready: false
+production_ready: true
+isolation: standard
+server_ip: 5.189.188.41
+server_name: VPS 1
+domain: devproflow.com
+domain_aliases:
+- www.devproflow.com
+version: 1.0.0
+
+ports:
+- port: 3002
+  protocol: http
+  purpose: web-frontend
+  public: false
+  nginx_upstream: 5.189.188.41:3002
+  health_check_path: /
+
+depends_on: []
+
+deploy:
+  type: docker
+  process_type: docker
+  process_name: devproflow_landing
+  container_name: lumina-devproflow-landing
+  network_name: vps-deploy_default
+  volume_prefix: devproflow_landing_
+  env_prefix: DEVPROFLOW_LANDING_
+  health_check_url: https://devproflow.com/
+  resource_preset: small
+  path: VPS-deploy/docker-compose.devproflow-landing.yml
+
+nginx:
+- path: VPS-deploy/nginx/conf.d/vps2/lumina-apex-redirect.conf
+  target: /etc/nginx/conf.d/lumina-apex-redirect.conf
+  server_name: devproflow.com www.devproflow.com
+  upstream: 5.189.188.41:3002
+  ssl: true
+
+tags:
+- landing
+- apex

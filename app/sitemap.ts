@@ -29,5 +29,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.3,
     },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified,
+      changeFrequency: 'yearly',
+      priority: 0.1,
+    },
+    {
+      url: `${baseUrl}/delete-data`,
+      lastModified,
+      changeFrequency: 'yearly',
+      priority: 0.1,
+    },
   ];
 }
