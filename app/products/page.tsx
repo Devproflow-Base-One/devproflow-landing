@@ -270,7 +270,7 @@ const products: Product[] = [
     statusLabel: 'In Development',
     completion: 0,
     url: '/coming-soon?name=PayBridge',
-    deploy: 'Vercel',
+    deploy: 'TBD',
     icon: 'M3 10h18M3 14h18M7 6h10v12H7V6z',
     accent: 'from-blue-500 to-indigo-600',
   },
