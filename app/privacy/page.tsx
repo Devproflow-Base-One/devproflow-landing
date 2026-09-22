@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
   return (
     <main className="min-h-screen bg-black text-white px-6 py-20 max-w-3xl mx-auto">
       <h1 className="text-4xl font-bold mb-2">Privacy Policy</h1>
-      <p className="text-zinc-400 mb-10">Last updated: July 25, 2026</p>
+      <p className="text-zinc-400 mb-10">Last updated: September 23, 2026</p>
 
       <section className="space-y-6 text-zinc-300 leading-relaxed">
         <div>
@@ -15,7 +15,9 @@ export default function PrivacyPolicy() {
           <p>
             DevProFlow ("we", "us", or "our") operates the website devproflow.com and related
             products under the Lumina Ecosystem. This Privacy Policy explains how we collect, use,
-            and protect your data when you use our services.
+            and protect your data when you use our services. The website itself is a static
+            showcase; sections covering Meta (Facebook/Instagram) data apply only to Lumina
+            Ecosystem products that offer Meta sign-in or social-media integrations.
           </p>
         </div>
 
@@ -24,16 +26,16 @@ export default function PrivacyPolicy() {
           <ul className="list-disc list-inside space-y-1">
             <li>
               <strong>Account information:</strong> Name, email address, and profile data from
-              Facebook/Instagram when you log in via Meta OAuth.
+              Facebook/Instagram when you log in via Meta OAuth in products that offer it.
             </li>
             <li>
               <strong>Usage data:</strong> IP address, browser type, device information, and
               interaction logs.
             </li>
             <li>
-              <strong>Instagram data:</strong> With your permission, we access your Instagram
-              Business Account insights (follower count, content views, demographics) via the Meta
-              Graph API.
+              <strong>Instagram data:</strong> With your permission, products that connect
+              Instagram access your Instagram Business Account insights (follower count, content
+              views, demographics) via the Meta Graph API.
             </li>
             <li>
               <strong>Cookies:</strong> We use essential cookies for authentication and session
@@ -92,8 +94,8 @@ export default function PrivacyPolicy() {
           </ul>
           <p className="mt-2">
             To exercise these rights, contact us at{' '}
-            <a href="mailto:admin.devproflow@gmail.com" className="text-violet-400 underline">
-              admin.devproflow@gmail.com
+            <a href="mailto:hello@devproflow.com" className="text-violet-400 underline">
+              hello@devproflow.com
             </a>
           </p>
         </div>
@@ -102,8 +104,8 @@ export default function PrivacyPolicy() {
           <h2 className="text-xl font-semibold text-white mb-2">7. Data Deletion</h2>
           <p>
             To request data deletion, email{' '}
-            <a href="mailto:admin.devproflow@gmail.com" className="text-violet-400 underline">
-              admin.devproflow@gmail.com
+            <a href="mailto:hello@devproflow.com" className="text-violet-400 underline">
+              hello@devproflow.com
             </a>{' '}
             with subject "Data Deletion Request". We will process your request within 30 days.
           </p>
@@ -146,8 +148,8 @@ export default function PrivacyPolicy() {
           <h2 className="text-xl font-semibold text-white mb-2">11. Contact</h2>
           <p>
             Email:{' '}
-            <a href="mailto:admin.devproflow@gmail.com" className="text-violet-400 underline">
-              admin.devproflow@gmail.com
+            <a href="mailto:hello@devproflow.com" className="text-violet-400 underline">
+              hello@devproflow.com
             </a>
             <br />
             Website:{' '}

@@ -7,14 +7,14 @@ export default function DataDeletion() {
   return (
     <main className="min-h-screen bg-black text-white px-6 py-20 max-w-3xl mx-auto">
       <h1 className="text-4xl font-bold mb-2">Data Deletion Policy</h1>
-      <p className="text-zinc-400 mb-10">Last updated: July 25, 2026</p>
+      <p className="text-zinc-400 mb-10">Last updated: September 23, 2026</p>
 
       <section className="space-y-6 text-zinc-300 leading-relaxed">
         <div>
           <h2 className="text-xl font-semibold text-white mb-2">How to Delete Your Data</h2>
           <p>
-            If you want to delete your data from DevProFlow and the Lumina Ecosystem, follow these
-            steps:
+            If you want to delete your data from DevProFlow or a Lumina Ecosystem product
+            (including data shared via Meta sign-in), follow these steps:
           </p>
         </div>
 
@@ -23,8 +23,8 @@ export default function DataDeletion() {
           <ol className="list-decimal list-inside space-y-1">
             <li>
               Send an email to{' '}
-              <a href="mailto:admin.devproflow@gmail.com" className="text-violet-400 underline">
-                admin.devproflow@gmail.com
+              <a href="mailto:hello@devproflow.com" className="text-violet-400 underline">
+                hello@devproflow.com
               </a>
             </li>
             <li>Use subject line: "Data Deletion Request"</li>
@@ -67,8 +67,8 @@ export default function DataDeletion() {
           <h2 className="text-xl font-semibold text-white mb-2">Contact</h2>
           <p>
             Email:{' '}
-            <a href="mailto:admin.devproflow@gmail.com" className="text-violet-400 underline">
-              admin.devproflow@gmail.com
+            <a href="mailto:hello@devproflow.com" className="text-violet-400 underline">
+              hello@devproflow.com
             </a>
           </p>
         </div>

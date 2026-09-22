@@ -13,7 +13,7 @@ const profile = {
   tagline:
     'A technology enterprise building scalable web, mobile, and enterprise platforms — spanning fintech, music, community, automotive, and more.',
   email: 'hello@devproflow.com',
-  website: 'https://www.devproflow.com',
+  website: 'https://devproflow.com',
 };
 
 const stats = [
@@ -140,8 +140,8 @@ const projects = [
     description:
       'Gmail-like self-hosted webmail with Postfix, Dovecot, and Next.js. Full IMAP/SMTP support with dark mode and label management.',
     tech: ['Postfix', 'Dovecot', 'IMAP/SMTP'],
-    status: '90% Complete',
-    url: '/coming-soon?name=Lumina+Webmail',
+    status: 'Deployed',
+    url: 'https://webmail.devproflow.com',
   },
   {
     name: 'Lumina NutriGo',

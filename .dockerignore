@@ -1,0 +1,11 @@
+.git
+.gitignore
+.next
+node_modules
+nul
+.devin
+.windsurf
+*.log
+repo-create.json
+Dockerfile
+.dockerignore

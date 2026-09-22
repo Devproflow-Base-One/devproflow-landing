@@ -1,5 +1,5 @@
 ﻿---
-name: lumina-global-rules
+name: lumina-global-rules-pointer
 description: Lumina global rules — canonical source is packages/.devin/skills/lumina-global-rules/SKILL.md
 triggers:
   - user

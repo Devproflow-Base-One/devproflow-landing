@@ -12,26 +12,24 @@ const stats = [
 ];
 
 const marqueeItems = [
-  { name: 'Next.js', icon: 'nextdotjs', color: 'ffffff' },
-  { name: 'React', icon: 'react', color: '61dafb' },
-  { name: 'TypeScript', icon: 'typescript', color: '3178c6' },
-  { name: 'Python', icon: 'python', color: '3776ab' },
-  { name: 'Node.js', icon: 'nodedotjs', color: '5fa04e' },
-  { name: 'PostgreSQL', icon: 'postgresql', color: '4169e1' },
-  { name: 'Supabase', icon: 'supabase', color: '3ecf8e' },
-  { name: 'Redis', icon: 'redis', color: 'dc381d' },
-  { name: 'Docker', icon: 'docker', color: '2496ed' },
-  { name: 'Tailwind CSS', icon: 'tailwindcss', color: '06b6d4' },
-  { name: 'Vercel', icon: 'vercel', color: 'ffffff' },
-  { name: 'Railway', icon: 'railway', color: '9e2f5e' },
-  { name: 'Cloudflare', icon: 'cloudflare', color: 'f38020' },
-  { name: 'Polygon', icon: 'polygon', color: '8247e5' },
-  { name: 'Electron', icon: 'electron', color: '47848f' },
-  { name: 'React Native', icon: 'react', color: '61dafb' },
-  { name: 'Turborepo', icon: 'turbo', color: 'ef4444' },
-  { name: 'Playwright', icon: 'playwright', color: '2e2e32' },
-  { name: 'OAuth', icon: 'openid', color: 'f78c40' },
-  { name: 'JWT', icon: 'jsonwebtokens', color: 'fbfbfb' },
+  { name: 'Next.js', icon: 'nextdotjs' },
+  { name: 'React', icon: 'react' },
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'Python', icon: 'python' },
+  { name: 'Node.js', icon: 'nodedotjs' },
+  { name: 'PostgreSQL', icon: 'postgresql' },
+  { name: 'Supabase', icon: 'supabase' },
+  { name: 'Redis', icon: 'redis' },
+  { name: 'Docker', icon: 'docker' },
+  { name: 'Tailwind CSS', icon: 'tailwindcss' },
+  { name: 'Railway', icon: 'railway' },
+  { name: 'Cloudflare', icon: 'cloudflare' },
+  { name: 'Polygon', icon: 'polygon' },
+  { name: 'Electron', icon: 'electron' },
+  { name: 'React Native', icon: 'react' },
+  { name: 'Turborepo', icon: 'turbo' },
+  { name: 'OAuth', icon: 'openid' },
+  { name: 'JWT', icon: 'jsonwebtokens' },
 ];
 
 const products = [
@@ -151,8 +149,8 @@ const products = [
     description:
       'Gmail-like self-hosted webmail with Postfix, Dovecot, and Next.js. Full IMAP/SMTP support with dark mode and label management.',
     icon: 'M3 8l9 6 9-6M3 8v10a2 2 0 002 2h14a2 2 0 002-2V8M3 8a2 2 0 012-2h14a2 2 0 012 2',
-    status: '90%',
-    url: '/coming-soon?name=Lumina+Webmail',
+    status: 'Live',
+    url: 'https://webmail.devproflow.com',
     tech: ['Next.js', 'Postfix', 'Dovecot'],
   },
   {
@@ -292,18 +290,17 @@ const faqs = [
 ];
 
 const techStack = [
-  { name: 'Next.js', icon: 'nextdotjs', color: 'ffffff' },
-  { name: 'React', icon: 'react', color: '61dafb' },
-  { name: 'TypeScript', icon: 'typescript', color: '3178c6' },
-  { name: 'Tailwind CSS', icon: 'tailwindcss', color: '06b6d4' },
-  { name: 'Node.js', icon: 'nodedotjs', color: '5fa04e' },
-  { name: 'Python', icon: 'python', color: '3776ab' },
-  { name: 'PostgreSQL', icon: 'postgresql', color: '4169e1' },
-  { name: 'Supabase', icon: 'supabase', color: '3ecf8e' },
-  { name: 'Vercel', icon: 'vercel', color: 'ffffff' },
-  { name: 'Cloudflare', icon: 'cloudflare', color: 'f38020' },
-  { name: 'Docker', icon: 'docker', color: '2496ed' },
-  { name: 'Git', icon: 'git', color: 'f05032' },
+  { name: 'Next.js', icon: 'nextdotjs' },
+  { name: 'React', icon: 'react' },
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'Tailwind CSS', icon: 'tailwindcss' },
+  { name: 'Node.js', icon: 'nodedotjs' },
+  { name: 'Python', icon: 'python' },
+  { name: 'PostgreSQL', icon: 'postgresql' },
+  { name: 'Supabase', icon: 'supabase' },
+  { name: 'Cloudflare', icon: 'cloudflare' },
+  { name: 'Docker', icon: 'docker' },
+  { name: 'Git', icon: 'git' },
 ];
 
 function ProductIcon({ path, className }: { path: string; className: string }) {
@@ -456,10 +453,12 @@ function Marquee() {
               key={i}
               className="flex items-center gap-2 text-sm font-medium text-[#6e727a] hover:text-[#9281f7] transition-colors cursor-default"
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`https://cdn.simpleicons.org/${item.icon}/${item.color}`}
+                src={`/icons/${item.icon}.svg`}
                 alt={item.name}
                 className="w-5 h-5 flex-shrink-0"
+                loading="lazy"
               />
             </div>
           ))}
@@ -707,9 +706,10 @@ function TechStack() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`https://cdn.simpleicons.org/${item.icon}/${item.color}`}
+                src={`/icons/${item.icon}.svg`}
                 alt={item.name}
                 className="w-14 h-14 flex-shrink-0"
+                loading="lazy"
               />
               <span className="text-xs text-[#6e727a]">{item.name}</span>
             </div>

@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://www.devproflow.com/sitemap.xml',
+    sitemap: 'https://devproflow.com/sitemap.xml',
   };
 }

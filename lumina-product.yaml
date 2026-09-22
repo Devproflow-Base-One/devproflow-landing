@@ -50,7 +50,7 @@ deploy:
 
 nginx:
 - path: VPS-deploy/nginx/conf.d/vps2/lumina-apex-redirect.conf
-  target: /etc/nginx/conf.d/lumina-apex-redirect.conf
+  target: /etc/nginx/conf.d/vps2/lumina-apex-redirect.conf
   server_name: devproflow.com www.devproflow.com
   upstream: 5.189.188.41:3002
   ssl: true

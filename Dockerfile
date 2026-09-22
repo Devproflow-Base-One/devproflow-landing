@@ -4,11 +4,11 @@
 FROM node:22.11.0-alpine AS base
 WORKDIR /app
 
-# Dependencies stage
+# Dependencies stage — reproducible install from lockfile
 FROM base AS deps
 RUN apk add --no-cache libc6-compat
-COPY package.json ./
-RUN npm install --no-audit --no-fund
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
 
 # Builder stage
 FROM base AS builder
@@ -17,7 +17,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
-# Runner stage
+# Runner stage — non-root
 FROM base AS runner
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -27,9 +27,11 @@ ENV HOSTNAME=0.0.0.0
 WORKDIR /app
 
 # Copy the standalone output + public + static assets
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder --chown=node:node /app/public ./public
+COPY --from=builder --chown=node:node /app/.next/standalone ./
+COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+
+USER node
 
 EXPOSE 3002
 
