@@ -1,0 +1,37 @@
+---
+Version: 1.0
+Last Updated: 2026-09-23
+Status: Active
+Scope: devproflow-landing (Next.js 16 standalone → VPS1 :3002 ← VPS2 edge nginx ← Cloudflare)
+---
+
+# HISTORY — devproflow-landing
+
+## Perubahan Terkini
+
+### 2026-09-23 — FUN-13 / LANE-18: audit follow-through (commit `b46ead3`)
+
+Sumber: `docs/05-audit/devproflow-landing-AUDIT.md` + `docs/LUMINA-EXECUTION-TASKLIST.md` FUN-13.
+
+**App (repo ini):**
+- `metadataBase` + `alternates.canonical` + `og:image` (`public/og.png` 1200×630) + twitter card + JSON-LD (`Organization`/`WebSite`/`ItemList`); sitemap/robots/about → apex `https://devproflow.com` canonical
+- Fonts: `next/font/google` self-hosted (Inter, JetBrains Mono, Playfair Display) — Google Fonts `@import` di-strip saat build, sekarang 17 woff2 bundled
+- Tech icons: 18 SVG self-hosted di `public/icons/` — 0 request ke `cdn.simpleicons.org` (was ~30 preload spam); Vercel icon dihapus (deploy path retired), Playwright dihapus (404 upstream)
+- Webmail card `90%` → `Live` + `https://webmail.devproflow.com` (registry + domain verified live)
+- privacy/delete-data: contact → `hello@devproflow.com`; Meta-OAuth copy di-scope ke produk ecosystem (landing sendiri static)
+- `Dockerfile`: `package-lock.json` + `npm ci` + `USER node` (non-root); `.dockerignore` baru; `poweredByHeader: false`; `nul` artifact dihapus
+- `lumina-product.yaml`: `nginx.target` → `/etc/nginx/conf.d/vps2/lumina-apex-redirect.conf`
+
+**Edge (VPS2 `lumina-products-nginx`, conf.d/vps2 mount):**
+- `lumina-apex-redirect.conf`: `www.devproflow.com:443` → 301 apex (duplicate-indexable fix); CSP + Permissions-Policy + `X-Request-ID` per rules 8.5/8.9; `ads.txt` re-include security snippet (location `add_header` suppress inheritance); `proxy_hide_header` `x-powered-by`/`x-nextjs-*`; `proxy_set_header X-Request-ID $request_id`
+- `lumina-apex-index.html` orphan dihapus (host + repo)
+
+**Verified already-done (no action needed):**
+- Certs `artistforge.devproflow.com` (SAN `*.artistforge…` covers admin./api.) + `musicverse.devproflow.com` (covers api.) issued 2026-09-13, expire 12-12; `nutrigo.devproflow.com` issued 09-15 expire 12-14; `lumina-certbot-renew.timer` enabled, next 2026-10-01
+- `nutrigo.devproflow.com` live (200, real app) — card URL kept
+- `vercel.json` removed in `01f8ae9`; stale copy on VPS1 deploy dir purged
+
+**Owner-blocked (token scope — documented):**
+- `cf-cache-status: DYNAMIC` → needs Cache Rules write: create rule `(http.host eq "devproflow.com" or "www.devproflow.com")` → cache, edge TTL 3600
+- `track.js` 401 (Overmind auth; route-open = FUN-8 repo) → alt: CF Web Analytics auto-inject (account `973908…`, zone `6e2063…`, `auto_install:true`) — needs token scope or dash toggle
+- Port 3002 open-to-world (P1 audit) — bukan scope lane; DOCKER-USER rule needed on VPS1
