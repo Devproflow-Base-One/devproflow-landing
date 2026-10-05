@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Inter, JetBrains_Mono, Playfair_Display } from 'next/font/google';
 import './globals.css';
+import LandscapeLock from '../components/landscape-lock';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -124,7 +125,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">{children}
+        <LandscapeLock />
+      </body>
     </html>
   );
 }
