@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 const DISMISS_KEY = 'lumina-landscape-dismissed'
 
@@ -25,7 +25,16 @@ interface LandscapeLockProps {
  * Prompts phone users to switch to landscape.
  *
  * Android: one tap on "Aktifkan Landscape" = user gesture →
- * requestFullscreen() + screen.orientation.lock('landscape').
+ * requestFullscreen() + screen.orientation.lock('landscape'), then
+ * exits fullscreen again so the page keeps native zoom/scroll/swipe —
+ * the device is physically landscape at that point, so it stays
+ * landscape on auto-rotate. If the device has auto-rotate OFF the
+ * orientation snaps back to portrait on release; that snap-back is
+ * detected and the lock is re-applied persistently (fullscreen stays,
+ * the only mode where lock can hold). Either way, every later return
+ * to portrait re-arms the prompt — the landscape forcing is kept
+ * without turning the page into a prison.
+ *
  * iOS Safari does not support orientation.lock — falls back to a
  * manual-rotate prompt that auto-hides once the device is landscape.
  * "Lanjut portrait saja" dismisses for the session.
@@ -39,19 +48,12 @@ export default function LandscapeLock({
 }: LandscapeLockProps) {
   const [show, setShow] = useState(false)
   const [manual, setManual] = useState(false)
-
-  useEffect(() => {
-    const evaluate = () => {
-      setShow(isMobilePortrait() && sessionStorage.getItem(DISMISS_KEY) !== '1')
-    }
-    evaluate()
-    window.addEventListener('resize', evaluate)
-    window.screen?.orientation?.addEventListener?.('change', evaluate)
-    return () => {
-      window.removeEventListener('resize', evaluate)
-      window.screen?.orientation?.removeEventListener?.('change', evaluate)
-    }
-  }, [])
+  // Snap-back handling: after we release fullscreen the device may flip
+  // back to portrait (system auto-rotate off). One silent re-lock with
+  // fullscreen kept solves it; the flag is cleared after the grace
+  // window so later voluntary rotations see the normal prompt.
+  const hardLockRef = useRef(false)
+  const releaseTriedRef = useRef(false)
 
   const activate = useCallback(async () => {
     try {
@@ -64,15 +66,45 @@ export default function LandscapeLock({
       if (!orientation.lock) throw new Error('unsupported')
       await orientation.lock('landscape')
       setManual(false)
+      if (hardLockRef.current) return
+      releaseTriedRef.current = true
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {})
+      }
+      window.setTimeout(() => {
+        releaseTriedRef.current = false
+      }, 1500)
     } catch {
       // iOS Safari / unsupported — show manual-rotate hint instead
       setManual(true)
     }
   }, [])
 
+  useEffect(() => {
+    const evaluate = () => {
+      const portrait = isMobilePortrait()
+      const dismissed = sessionStorage.getItem(DISMISS_KEY) === '1'
+      if (portrait && !dismissed && releaseTriedRef.current) {
+        releaseTriedRef.current = false
+        hardLockRef.current = true
+        activate().catch(() => {})
+        return
+      }
+      setShow(portrait && !dismissed)
+    }
+    evaluate()
+    window.addEventListener('resize', evaluate)
+    window.screen?.orientation?.addEventListener?.('change', evaluate)
+    return () => {
+      window.removeEventListener('resize', evaluate)
+      window.screen?.orientation?.removeEventListener?.('change', evaluate)
+    }
+  }, [activate])
+
   const dismiss = () => {
     sessionStorage.setItem(DISMISS_KEY, '1')
     setShow(false)
+    document.exitFullscreen?.().catch(() => {})
   }
 
   if (!show) return null
@@ -118,29 +150,37 @@ export default function LandscapeLock({
         </svg>
         <p
           style={{
-            margin: '0 0 6px',
+            margin: '0 0 4px',
             fontSize: 15,
-            fontWeight: 600,
-            color: '#f4f4f5',
-            lineHeight: 1.4,
+            fontWeight: 700,
+            color: '#e8f5ee',
+            letterSpacing: '0.02em',
           }}
         >
-          {manual ? 'Putar HP kamu ke posisi landscape' : title}
+          {title}
         </p>
-        <p style={{ margin: '0 0 20px', fontSize: 12, color: '#a1a1aa', lineHeight: 1.5 }}>
-          {manual ? 'Rotate your phone to landscape to continue' : subtitle}
+        <p
+          style={{
+            margin: '0 0 20px',
+            fontSize: 12,
+            color: 'rgba(232, 245, 238, 0.55)',
+          }}
+        >
+          {manual ? 'Putar perangkat kamu ke posisi landscape' : subtitle}
         </p>
         {!manual && (
           <button
             type="button"
             onClick={activate}
             style={{
-              width: '100%',
-              padding: '12px 20px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '12px 22px',
               borderRadius: 10,
-              border: 'none',
-              background: accent,
-              color: '#111',
+              border: `1px solid ${accent}`,
+              background: 'rgba(70, 255, 163, 0.12)',
+              color: accent,
               fontSize: 14,
               fontWeight: 700,
               cursor: 'pointer',
@@ -149,24 +189,26 @@ export default function LandscapeLock({
             Aktifkan Landscape
           </button>
         )}
-        <button
-          type="button"
-          onClick={dismiss}
-          style={{
-            marginTop: 12,
-            padding: '8px 12px',
-            background: 'transparent',
-            border: 'none',
-            color: '#71717a',
-            fontSize: 12,
-            textDecoration: 'underline',
-            cursor: 'pointer',
-          }}
-        >
-          Lanjut portrait saja · Continue in portrait
-        </button>
+        <div>
+          <button
+            type="button"
+            onClick={dismiss}
+            style={{
+              marginTop: 14,
+              background: 'none',
+              border: 'none',
+              padding: 8,
+              fontSize: 12,
+              color: 'rgba(232, 245, 238, 0.45)',
+              textDecoration: 'underline',
+              cursor: 'pointer',
+            }}
+          >
+            Lanjut portrait saja
+          </button>
+        </div>
       </div>
-      <style>{`@keyframes lumina-rotate-hint{0%,20%{transform:rotate(0deg)}60%,100%{transform:rotate(90deg)}}`}</style>
+      <style>{`@keyframes lumina-rotate-hint{0%,100%{transform:rotate(0deg)}50%{transform:rotate(90deg)}}`}</style>
     </div>
   )
 }
