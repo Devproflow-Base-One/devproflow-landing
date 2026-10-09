@@ -9,6 +9,24 @@ Scope: devproflow-landing (Next.js 16 standalone → VPS1 :3002 ← VPS2 edge ng
 
 ## Perubahan Terkini
 
+### 2026-10-09 — Audit residuals verification pass (B140)
+
+Sweep terhadap item audit lama — **semua sudah resolved, tanpa perubahan
+kode** (verifikasi live):
+
+- Security headers live di edge: CSP (`default-src 'self'` + allowlist ads/
+  fonts), Permissions-Policy, X-Frame-Options, HSTS, Referrer-Policy.
+- `www.devproflow.com` → apex `301` (split-brain hilang).
+- Canonical link + `og:image` + JSON-LD ada di HTML.
+- Webmail card = `Live` + `webmail.devproflow.com`.
+- Fonts self-hosted via `next/font` (Inter/JetBrains/Playfair CSS vars) —
+  zero `fonts.googleapis` request dari HTML.
+- Dockerfile sudah multi-stage + `npm ci` + `USER node` + `.dockerignore`.
+- Manifest `nginx.target` → `conf.d/vps2/lumina-apex-redirect.conf` (benar).
+- `/privacy`+`/delete-data` contact = `hello@devproflow.com`.
+- Open residual: analytics beacon (`/api/god-tier/track.js` = 404, no refs)
+  — CF Web Analytics butuh token dashboard = keputusan owner.
+
 ### 2026-09-23 — FUN-13 / LANE-18: audit follow-through (commit `b46ead3`)
 
 Sumber: `docs/05-audit/devproflow-landing-AUDIT.md` + `docs/LUMINA-EXECUTION-TASKLIST.md` FUN-13.
