@@ -26,7 +26,7 @@ const playfairDisplay = Playfair_Display({
 
 const siteUrl = 'https://devproflow.com';
 const siteDescription =
-  'Pure-black SaaS studio shipping 14+ products, 300+ Chrome extensions, and zero-cost AI automations.';
+  'Pure-black SaaS studio — 18 products on one hardened core, 10 live in production, 300+ Chrome extensions.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     'Lumina',
     'Resend style',
     'SaaS',
-    'AI studio',
+    'automation studio',
     'Next.js',
     'Tailwind',
     'Chrome extensions',
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'DevProFlow · Lumina Ecosystem',
     description:
-      'Lumina Labs builds commercial products on a shared AI spine — pure black, iris violet, zero fluff.',
+      'Lumina Labs builds commercial products on a shared automation spine — pure black, iris violet, zero fluff.',
     type: 'website',
     url: siteUrl,
     siteName: 'DevProFlow',
@@ -99,7 +99,7 @@ const jsonLd = {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Lumina MarktBit', url: 'https://marktbit.devproflow.com' },
         { '@type': 'ListItem', position: 2, name: 'Mosquemu', url: 'https://mosquemu.devproflow.com' },
-        { '@type': 'ListItem', position: 3, name: 'Lumina MusicVerse', url: 'https://musicverse.devproflow.com' },
+        { '@type': 'ListItem', position: 3, name: 'PayBridge', url: 'https://paybridge.devproflow.com' },
         { '@type': 'ListItem', position: 4, name: 'AuroraToday', url: 'https://auroratoday.devproflow.com' },
         { '@type': 'ListItem', position: 5, name: 'ASEAN Bakery', url: 'https://asean-bakery.devproflow.com' },
         { '@type': 'ListItem', position: 6, name: 'ASEAN Sportainment', url: 'https://asean-sportainment.devproflow.com' },
@@ -107,6 +107,7 @@ const jsonLd = {
         { '@type': 'ListItem', position: 8, name: 'Lumina NutriGo', url: 'https://nutrigo.devproflow.com' },
         { '@type': 'ListItem', position: 9, name: 'The Calastia Terrace', url: 'https://calastia.devproflow.com' },
         { '@type': 'ListItem', position: 10, name: 'ArtistForge', url: 'https://artistforge.devproflow.com' },
+        { '@type': 'ListItem', position: 11, name: 'LuminaFlix', url: 'https://luminaflix.devproflow.com' },
       ],
     },
   ],

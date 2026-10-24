@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — Concept I · Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bp:#0e3a5f;--bp2:#0a2c49;--ln:rgba(255,255,255,.12);--wh:#eaf4ff;--dim:#8fb3d1;--acc:#ffd166}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bp);color:var(--wh);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+}
+.wrap{max-width:1200px;margin:0 auto;padding:0 36px}
+.mono{font-family:'JetBrains Mono',monospace}
+
+nav{border-bottom:1px dashed rgba(255,255,255,.4)}
+.nav-in{display:flex;justify-content:space-between;align-items:center;height:66px}
+.logo{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;color:var(--wh);text-decoration:none;letter-spacing:.04em}
+.logo b{color:var(--acc)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{color:var(--dim);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.nav-links a:hover{color:var(--wh)}
+.btn-bp{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;color:var(--acc);border:1px dashed var(--acc);padding:9px 18px;text-decoration:none}
+.btn-bp:hover{background:var(--acc);color:var(--bp)}
+
+.hero{padding:90px 0 70px;border-bottom:1px dashed rgba(255,255,255,.4);position:relative}
+.spec{position:absolute;top:36px;right:0;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--dim);text-align:right;line-height:1.9;letter-spacing:.06em}
+.fig{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--acc);border:1px dashed var(--acc);padding:6px 14px;margin-bottom:30px}
+h1{font-size:clamp(44px,6.5vw,86px);font-weight:700;line-height:1.02;letter-spacing:-.03em;color:var(--wh)}
+h1 .dash{color:transparent;-webkit-text-stroke:1.5px var(--wh)}
+h1 .acc{color:var(--acc)}
+.dim-line{display:flex;align-items:center;gap:10px;margin:26px 0;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
+.dim-line::before,.dim-line::after{content:"";height:1px;background:rgba(255,255,255,.35);flex:0 0 40px}
+.hero p{max-width:560px;font-size:16px;line-height:1.7;color:var(--dim)}
+.hero p b{color:var(--wh)}
+.cta{display:flex;gap:14px;margin-top:34px}
+.btn-p{padding:14px 28px;background:var(--wh);color:var(--bp);text-decoration:none;font-weight:700;font-size:14px}
+.btn-g{padding:14px 28px;border:1px dashed rgba(255,255,255,.55);color:var(--wh);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.06em}
+.btn-g:hover{border-color:var(--acc);color:var(--acc)}
+
+.mspec{display:grid;grid-template-columns:repeat(4,1fr);border:1px dashed rgba(255,255,255,.4);border-top:none}
+.ms{padding:22px;border-right:1px dashed rgba(255,255,255,.4);position:relative}
+.ms:last-child{border-right:none}
+.ms .n{font-size:34px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--wh)}
+.ms .n a{color:var(--acc);text-decoration:none}
+.ms .l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-top:6px}
+.ms .tick{position:absolute;top:0;left:0;width:100%;height:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 1px,transparent 1px 12px)}
+
+.sec-h{display:flex;align-items:center;gap:16px;padding:64px 0 28px}
+.sec-h .fig2{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:.14em}
+.sec-h h2{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.sec-h .ln{flex:1;height:1px;background:rgba(255,255,255,.3);position:relative}
+.sec-h .ln::after{content:"▸";position:absolute;right:0;top:-8px;color:var(--acc);font-size:10px}
+.bom{border:1px dashed rgba(255,255,255,.45)}
+.bom-h{display:grid;grid-template-columns:70px 1.2fr 1.6fr .8fr .6fr;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--acc);text-transform:uppercase;padding:12px 18px;border-bottom:1px dashed rgba(255,255,255,.45);background:rgba(255,255,255,.03)}
+.bom-r{display:grid;grid-template-columns:70px 1.2fr 1.6fr .8fr .6fr;padding:15px 18px;border-bottom:1px dashed rgba(255,255,255,.22);align-items:center;transition:.12s}
+.bom-r:hover{background:rgba(255,255,255,.06)}
+.bom-r:last-child{border-bottom:none}
+.bom-r .p{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim)}
+.bom-r .n{font-weight:600;font-size:15px}
+.bom-r .d{font-size:12.5px;color:var(--dim)}
+.bom-r .s{font-family:'JetBrains Mono',monospace;font-size:11px}
+.bom-r .s.live{color:var(--acc)}
+.bom-r .q{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);text-align:right}
+.bom-f{padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);border-top:1px dashed rgba(255,255,255,.45)}
+.bom-f a{color:var(--acc);text-decoration:none}
+
+footer{margin-top:70px;border-top:1px dashed rgba(255,255,255,.4);padding:30px 0 44px}
+.f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
+.tag{position:fixed;bottom:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--bp2);border:1px dashed var(--acc);color:var(--acc);padding:8px 12px}
+.tag a{color:var(--wh);text-decoration:none;margin-left:8px}
+@media(max-width:860px){.nav-links{display:none}.spec{display:none}.mspec{grid-template-columns:repeat(2,1fr)}.ms{border-bottom:1px dashed rgba(255,255,255,.4)}.bom-h{display:none}.bom-r{grid-template-columns:50px 1fr auto}.bom-r .d,.bom-r .q{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#">DEVPROFLOW<b>.dwg</b></a>
+  <div class="nav-links"><a href="#bom">Sheet 02 — BOM</a><a href="#">Specs</a><a href="#">About</a></div>
+  <a class="btn-bp" href="#">REQUEST QUOTE →</a>
+</div></nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="spec">DWG NO. DPF-2026-018<br>SCALE 1:1 · SHEET 01/02<br>REV C — APPROVED<br>PROJECT: LUMINA ECOSYSTEM</div>
+    <div class="fig">FIG. 01 — SYSTEM OVERVIEW</div>
+    <h1>ONE <span class="dash">CORE,</span><br>EIGHTEEN <span class="acc">PRODUCTS.</span></h1>
+    <div class="dim-line">REF. DIM. — SHARED PLATFORM CORE</div>
+    <p>Assembly specification: every unit inherits the same hardened core — <b>auth, payments, automation, observability</b>. Tolerance: zero. Units in field service: <b>11 of 18</b>.</p>
+    <div class="cta">
+      <a class="btn-p" href="#bom">Open sheet 02 — parts list</a>
+      <a class="btn-g" href="#">about_lumina_labs →</a>
+    </div>
+  </section>
+
+  <div class="mspec">
+    <div class="ms"><i class="tick"></i><div class="n">18</div><div class="l">Total units</div></div>
+    <div class="ms"><i class="tick"></i><div class="n"><a href="#">11</a></div><div class="l">In service</div></div>
+    <div class="ms"><i class="tick"></i><div class="n">300+</div><div class="l">Extensions</div></div>
+    <div class="ms"><i class="tick"></i><div class="n">24/7</div><div class="l">Duty cycle</div></div>
+  </div>
+
+  <div class="sec-h" id="bom"><span class="fig2">SHEET 02</span><h2>Bill of Materials — Product Units</h2><span class="ln"></span></div>
+  <div class="bom">
+    <div class="bom-h"><span>ITEM</span><span>PART NAME</span><span>DESCRIPTION</span><span>STATUS</span><span style="text-align:right">QTY</span></div>
+    <div class="bom-r"><span class="p">DPF-001</span><span class="n">MarktBit</span><span class="d">Crypto + stock signal dashboard</span><span class="s live">● IN SERVICE</span><span class="q">1</span></div>
+    <div class="bom-r"><span class="p">DPF-002</span><span class="n">PayBridge</span><span class="d">PayPal bridge — QRIS, VA, e-wallet</span><span class="s live">● IN SERVICE</span><span class="q">1</span></div>
+    <div class="bom-r"><span class="p">DPF-003</span><span class="n">Mosquemu</span><span class="d">Mosque mgmt — 14 languages</span><span class="s live">● IN SERVICE</span><span class="q">1</span></div>
+    <div class="bom-r"><span class="p">DPF-004</span><span class="n">Extension Factory</span><span class="d">300+ Chrome extensions, 8 cats</span><span class="s">◐ ASSY 97%</span><span class="q">1</span></div>
+    <div class="bom-r"><span class="p">DPF-005</span><span class="n">NutriGo</span><span class="d">Nutrition & meal-planning (ID)</span><span class="s live">● IN SERVICE</span><span class="q">1</span></div>
+    <div class="bom-r"><span class="p">DPF-006</span><span class="n">DriveX Pro</span><span class="d">Automotive ecosystem</span><span class="s">◐ ASSY 85%</span><span class="q">1</span></div>
+    <div class="bom-f">TOTAL: 18 ITEMS — <a href="#">FULL BOM ON SHEET 03 →</a></div>
+  </div>
+
+  <footer><div class="f">
+    <span>© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com</span>
+    <span>STATUS: ● ALL SYSTEMS OPERATIONAL</span>
+  </div></footer>
+</div>
+<div class="tag">CONCEPT I · BLUEPRINT<a href="devproflow-landing-concepts-index.html">↩</a></div>
+</body>
+</html>

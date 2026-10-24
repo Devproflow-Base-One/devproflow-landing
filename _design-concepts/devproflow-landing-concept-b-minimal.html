@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — Concept B · Clean Minimal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafaf7;
+  --ink:#141412;
+  --muted:#6e6e66;
+  --faint:#a3a39a;
+  --line:#e4e4dc;
+  --accent:#0f5c46;
+  --accent-ink:#0c4a39;
+  --live:#0f5c46;
+  --build:#8a6d1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* nav */
+nav{border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px;letter-spacing:-.01em}
+.logo-mark{width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:700}
+.nav-links{display:flex;gap:30px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+.btn-outline{
+  padding:9px 18px;border:1px solid var(--ink);border-radius:999px;
+  color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;transition:.15s;
+}
+.btn-outline:hover{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{padding:110px 0 90px;border-bottom:1px solid var(--line)}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:40px;font-weight:500;
+}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--live)}
+h1{
+  font-size:clamp(48px,6.4vw,88px);line-height:1.02;letter-spacing:-.045em;
+  font-weight:600;max-width:16ch;
+}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-grid{display:grid;grid-template-columns:1fr 320px;gap:60px;align-items:end;margin-top:56px}
+.hero p.sub{font-size:17px;line-height:1.7;color:var(--muted);max-width:52ch}
+.hero p.sub b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;gap:12px;margin-top:34px}
+.btn-solid{padding:13px 26px;background:var(--ink);color:var(--bg);border-radius:10px;text-decoration:none;font-size:14.5px;font-weight:600}
+.btn-solid:hover{background:#000}
+.btn-text{padding:13px 4px;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600;border-bottom:1px solid var(--ink)}
+.hero-facts{border-left:1px solid var(--line);padding-left:32px;display:flex;flex-direction:column;gap:0}
+.fact{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:none}
+.fact .k{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.fact .v{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.fact .v.live{color:var(--live)}
+
+/* product index */
+.index-head{display:flex;justify-content:space-between;align-items:baseline;padding:90px 0 26px}
+.index-head h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.index-head .cnt{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint)}
+table{width:100%;border-collapse:collapse}
+thead th{
+  text-align:left;font-family:'JetBrains Mono',monospace;font-weight:500;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+  padding:12px 16px 12px 0;border-bottom:1px solid var(--ink);
+}
+tbody td{padding:20px 16px 20px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{transition:background .12s;cursor:pointer}
+tbody tr:hover{background:#f2f2ec}
+td.idx{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint);width:52px}
+td.name{font-weight:600;font-size:16.5px;letter-spacing:-.01em;width:240px}
+td.desc{color:var(--muted);font-size:14px;max-width:340px}
+td.stack{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--faint);width:230px}
+td.status{width:110px;text-align:right}
+td.go{width:40px;text-align:right;color:var(--faint);font-size:16px}
+tr:hover td.go{color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%}
+.pill.live{color:var(--live)}.pill.live::before{background:var(--live)}
+.pill.build{color:var(--build)}.pill.build::before{background:var(--build)}
+.pill.hold{color:var(--faint)}.pill.hold::before{background:var(--faint)}
+.index-more{padding:26px 0 90px;border-bottom:1px solid var(--line)}
+.index-more a{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.08em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--line)}
+.prin{padding:56px 40px 60px;border-right:1px solid var(--line)}
+.prin:last-child{border-right:none}
+.prin .no{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--faint);letter-spacing:.12em;margin-bottom:26px}
+.prin h3{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:12px}
+.prin p{font-size:14px;line-height:1.65;color:var(--muted)}
+
+/* footer */
+footer{padding:52px 0 60px}
+.foot-in{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px}
+.foot-l .brand{font-weight:700;font-size:15px;margin-bottom:6px}
+.foot-l .legal{font-size:12px;color:var(--faint)}
+.foot-r{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--faint);display:flex;align-items:center;gap:8px}
+.foot-r .ok{width:7px;height:7px;border-radius:50%;background:var(--live)}
+
+.concept-tag{
+  position:fixed;bottom:18px;right:18px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;
+  background:#fff;border:1px solid var(--ink);color:var(--ink);
+  padding:8px 14px;border-radius:8px;
+}
+.concept-tag a{color:var(--accent);text-decoration:none;margin-left:8px}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-facts{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
+  td.stack,th.stack{display:none}
+  .principles{grid-template-columns:1fr}
+  .prin{border-right:none;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#"><span class="logo-mark">D</span>DevProFlow</a>
+    <div class="nav-links">
+      <a href="#index">Products</a>
+      <a href="#">Principles</a>
+      <a href="#">About</a>
+      <a href="#">Studio</a>
+    </div>
+    <a class="btn-outline" href="#">Start a Project</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span>Lumina Labs — Product Ecosystem</div>
+    <h1>Eighteen products.<br><em>One engineering core.</em></h1>
+    <div class="hero-grid">
+      <div>
+        <p class="sub">Every DevProFlow product inherits the same production-hardened foundation — <b>auth, payments, automation, observability</b>. Built once. Hardened everywhere. Eleven platforms already serve real users on it today.</p>
+        <div class="hero-cta">
+          <a class="btn-solid" href="#index">Browse the index</a>
+          <a class="btn-text" href="#">About Lumina Labs →</a>
+        </div>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><span class="k">Products</span><span class="v">18</span></div>
+        <div class="fact"><span class="k">In production</span><span class="v live">11 live</span></div>
+        <div class="fact"><span class="k">Extensions</span><span class="v">300+</span></div>
+        <div class="fact"><span class="k">Operations</span><span class="v">24/7</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="index-head" id="index">
+    <h2>Product index</h2>
+    <span class="cnt">18 entries · 11 live</span>
+  </div>
+  <table>
+    <thead>
+      <tr><th class="idx">№</th><th>Product</th><th>What it is</th><th class="stack">Stack</th><th style="text-align:right">Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="idx">01</td><td class="name">MarktBit</td><td class="desc">Real-time crypto + global stock signal dashboard</td><td class="stack">Next.js · Node.js · PostgreSQL</td><td class="status"><span class="pill live">Live</span></td><td class="go">→</td></tr>
+      <tr><td class="idx">02</td><td class="name">PayBridge</td><td class="desc">PayPal top-up, bank withdrawal, CC-less subscriptions</td><td class="stack">Next.js · PayPal · Xendit</td><td class="status"><span class="pill live">Live</span></td><td class="go">→</td></tr>
+      <tr><td class="idx">03</td><td class="name">Mosquemu</td><td class="desc">Mosque management — 14 languages, web + mobile</td><td class="stack">Next.js · RN · Supabase</td><td class="status"><span class="pill live">Live</span></td><td class="go">→</td></tr>
+      <tr><td class="idx">04</td><td class="name">NutriGo</td><td class="desc">Nutrition fulfilment & meal-planning for Indonesia</td><td class="stack">Next.js · FastAPI · AI</td><td class="status"><span class="pill live">Live</span></td><td class="go">→</td></tr>
+      <tr><td class="idx">05</td><td class="name">ArtistForge</td><td class="desc">AI growth & monetization engine for artists</td><td class="stack">AI · Booking · Polygon</td><td class="status"><span class="pill live">Live</span></td><td class="go">→</td></tr>
+      <tr><td class="idx">06</td><td class="name">Lumina Webmail</td><td class="desc">Self-hosted Gmail-like webmail, IMAP/SMTP</td><td class="stack">Next.js · Postfix · Dovecot</td><td class="status"><span class="pill live">Live</span></td><td class="go">→</td></tr>
+      <tr><td class="idx">07</td><td class="name">Extension Factory</td><td class="desc">Mass-production system — 300+ Chrome extensions</td><td class="stack">TypeScript · Vite · MV3</td><td class="status"><span class="pill build">97%</span></td><td class="go">→</td></tr>
+      <tr><td class="idx">08</td><td class="name">DriveX Pro</td><td class="desc">Automotive ecosystem — B2C, B2B fleet, autocare</td><td class="stack">Next.js · FastAPI</td><td class="status"><span class="pill build">85%</span></td><td class="go">→</td></tr>
+      <tr><td class="idx">09</td><td class="name">Live Speak</td><td class="desc">Voice cloning & neural streaming platform</td><td class="stack">Next.js · Electron · RN</td><td class="status"><span class="pill hold">On hold</span></td><td class="go">→</td></tr>
+    </tbody>
+  </table>
+  <div class="index-more"><a href="#">VIEW FULL INDEX — 18 ENTRIES →</a></div>
+
+  <div class="principles">
+    <div class="prin">
+      <div class="no">01</div>
+      <h3>Shared platform core</h3>
+      <p>Authentication, payments, notifications, audit logging and observability ship with every product — built once, hardened everywhere.</p>
+    </div>
+    <div class="prin">
+      <div class="no">02</div>
+      <h3>Self-healing operations</h3>
+      <p>Health checks, automatic restarts and queue-based recovery keep services alive around the clock — incidents resolve without manual intervention.</p>
+    </div>
+    <div class="prin">
+      <div class="no">03</div>
+      <h3>Zero-trust edge</h3>
+      <p>Cloudflare-fronted delivery, TLS everywhere, token-gated internal services and per-route access policy across the whole fleet.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <div class="foot-l">
+        <div class="brand">D DevProFlow — Lumina Ecosystem</div>
+        <div class="legal">© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com</div>
+      </div>
+      <div class="foot-r"><span class="ok"></span>ALL SYSTEMS OPERATIONAL</div>
+    </div>
+  </footer>
+</div>
+
+<div class="concept-tag">CONCEPT B · MINIMAL<a href="devproflow-landing-concepts-index.html">↩ index</a></div>
+</body>
+</html>

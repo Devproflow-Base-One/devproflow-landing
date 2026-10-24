@@ -9,6 +9,18 @@ Scope: devproflow-landing (Next.js 16 standalone → VPS1 :3002 ← VPS2 edge ng
 
 ## Perubahan Terkini
 
+### 2026-10-13 — Legal entity disclosure (Meta business verification requirement)
+
+Meta menolak verifikasi bisnis dengan alasan *"your legal business name must be
+present on the website"* (3 temuan: dokumen nama legal, dokumen alamat, nama
+legal di website). Perubahan ini menutup temuan ke-3.
+
+- `app/page.tsx` footer → `© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com`
+- `app/about/page.tsx` → field `profile.legalName`/`legalId`/`legalAddress` + blok **Legal entity** di section Contact (nama legal, NIB, alamat terdaftar persis seperti di NIB) + footer
+- `app/delete-data/page.tsx` footer → tambah `Operated by Uji Bramita (NIB 1110260001499)`
+- Alamat & nama diambil persis dari NIB `1110260001499` (`env-ssot/legal-docs/devproflow-nib-1110260001499.pdf`)
+- Verified: `npx tsc --noEmit` bersih; VPS1 rebuild + force-recreate; live `https://devproflow.com/` & `/about` → 200 + `Uji Bramita` + `1110260001499` ada di HTML
+
 ### 2026-10-09 — Audit residuals verification pass (B140)
 
 Sweep terhadap item audit lama — **semua sudah resolved, tanpa perubahan

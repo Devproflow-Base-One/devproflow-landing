@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — 23 Design Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0d0f;color:#eee;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:60px 32px}
+.kick{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#777;margin-bottom:16px}
+h1{font-size:36px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:#999;font-size:15px;margin-bottom:14px;max-width:70ch}
+.legend{font-family:'JetBrains Mono',monospace;font-size:11px;color:#666;margin-bottom:40px}
+.legend b{color:#aaa}
+.grp{margin-bottom:44px}
+.grp-h{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#666;border-bottom:1px solid #2a2a2e;padding-bottom:10px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.opt{
+  display:flex;gap:16px;text-decoration:none;color:#eee;border:1px solid #232327;border-radius:14px;
+  padding:18px;background:#131316;transition:.15s;align-items:flex-start;
+}
+.opt:hover{border-color:#555;transform:translateY(-2px);background:#17171a}
+.opt .let{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#888;border:1px solid #2e2e33;border-radius:8px;width:34px;height:34px;display:grid;place-items:center;flex-shrink:0}
+.opt h2{font-size:15.5px;font-weight:700;margin-bottom:5px}
+.opt p{font-size:12.5px;line-height:1.55;color:#8f8f9a}
+.opt .sw{display:flex;gap:4px;margin-top:10px}
+.opt .sw i{width:16px;height:16px;border-radius:4px;border:1px solid #2a2a2e}
+.note{margin-top:40px;border:1px solid #2a2a2e;border-radius:12px;padding:20px 24px;font-size:13px;color:#999;line-height:1.7}
+.note b{color:#ccc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">devproflow.com — homepage redesign</div>
+  <h1>23 design directions</h1>
+  <p class="sub">Static HTML mockups — hero + product section only. Copy restructured per concept. Pick one (or mix), then it gets implemented in Next.js + Tailwind.</p>
+  <div class="legend"><b>KEY:</b> dark themes · light themes · expressive/novelty — every concept is a distinct design language, not a recolor.</div>
+
+  <div class="grp">
+    <div class="grp-h" style="color:#c9a35c;border-color:#c9a35c">★ FLAGSHIP — GOD-TIER SYNTHESIS (design director)</div>
+    <div class="grid">
+      <a class="opt" href="devproflow-landing-concept-x-godtier.html" style="border-color:#c9a35c;background:#14120e"><span class="let" style="color:#c9a35c;border-color:#c9a35c">X</span><div><h2>"The Spine" — God-Tier Synthesis</h2><p>DevProFlow as product infrastructure. Fraunces display + mono spine-readout strip + single brass accent. Swiss discipline × editorial scale × HUD precision × luxury restraint.</p><div class="sw"><i style="background:#0b0b0d"></i><i style="background:#ece9e1"></i><i style="background:#c9a35c"></i></div></div></a>
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="grp-h">■ DARK FAMILY</div>
+    <div class="grid">
+      <a class="opt" href="devproflow-landing-concept-a-dark.html"><span class="let">A</span><div><h2>Dark Futuristic</h2><p>Near-black, cyan→violet gradients, glass cards, glow badges. Linear/Vercel vibe.</p><div class="sw"><i style="background:#06060a"></i><i style="background:#22d3ee"></i><i style="background:#a78bfa"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-g-cyberpunk.html"><span class="let">G</span><div><h2>Cyberpunk Neon</h2><p>Neon magenta/cyan, glitch headline, clipped-card angles, grid floor, scanlines.</p><div class="sw"><i style="background:#07070f"></i><i style="background:#ff2a6d"></i><i style="background:#05d9e8"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-f-terminal.html"><span class="let">F</span><div><h2>Terminal / CLI</h2><p>Green-on-black console, window chrome, typed commands, product table as ls output.</p><div class="sw"><i style="background:#0c0e0a"></i><i style="background:#4af626"></i><i style="background:#ffb000"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-p-hud.html"><span class="let">P</span><div><h2>HUD Interface</h2><p>Dark navy HUD, corner brackets, telemetry readouts, unit registry panels.</p><div class="sw"><i style="background:#060b14"></i><i style="background:#38e1ff"></i><i style="background:#52ffa8"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-i-blueprint.html"><span class="let">I</span><div><h2>Blueprint</h2><p>Engineering blueprint blue, dashed spec lines, BOM parts list, drawing annotations.</p><div class="sw"><i style="background:#0e3a5f"></i><i style="background:#eaf4ff"></i><i style="background:#ffd166"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-k-luxury.html"><span class="let">K</span><div><h2>Luxury Gold</h2><p>Near-black + gold hairlines, Cormorant serif, "Maison" framing, roman-numeral rows.</p><div class="sw"><i style="background:#0c0b09"></i><i style="background:#c9a86a"></i><i style="background:#e9e4d8"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-s-artdeco.html"><span class="let">S</span><div><h2>Art Deco</h2><p>Deep green + gold, sunburst fan ornament, Marcellus capitals, 1920s gallery.</p><div class="sw"><i style="background:#101a16"></i><i style="background:#c9a24b"></i><i style="background:#efe9d6"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-l-vaporwave.html"><span class="let">L</span><div><h2>Vaporwave</h2><p>Retro sun, grid horizon, purple-pink sky, katakana labels, italic serif accents.</p><div class="sw"><i style="background:#2b0a4e"></i><i style="background:#ff71ce"></i><i style="background:#01cdfe"></i></div></div></a>
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="grp-h">□ LIGHT FAMILY</div>
+    <div class="grid">
+      <a class="opt" href="devproflow-landing-concept-b-minimal.html"><span class="let">B</span><div><h2>Clean Minimal</h2><p>Off-white, hairlines, product index as numbered table, deep-green accent. Stripe-like.</p><div class="sw"><i style="background:#fafaf7"></i><i style="background:#141412"></i><i style="background:#0f5c46"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-e-swiss.html"><span class="let">E</span><div><h2>Swiss International</h2><p>Strict 12-col grid, Helvetica-style, red #e30613 accents, meta column labels.</p><div class="sw"><i style="background:#ffffff"></i><i style="background:#e30613"></i><i style="background:#111111"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-o-aurora.html"><span class="let">O</span><div><h2>Aurora Glass Light</h2><p>Floating gradient blobs, frosted glass pills/cards, airy, soft mint-lilac palette.</p><div class="sw"><i style="background:#f4f7f5"></i><i style="background:#7ef0c8"></i><i style="background:#a855f7"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-m-zen.html"><span class="let">M</span><div><h2>Japanese Zen</h2><p>Warm off-white, enso mark, vertical Japanese labels, Cormorant serif, sparse.</p><div class="sw"><i style="background:#f6f4ee"></i><i style="background:#2a2822"></i><i style="background:#9a3b2e"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-n-newspaper.html"><span class="let">N</span><div><h2>Broadsheet</h2><p>"The DevProFlow Gazette" — masthead, drop cap, 2-col justified text, classified ads.</p><div class="sw"><i style="background:#f4efe3"></i><i style="background:#191512"></i><i style="background:#8f1d1d"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-v-corporate.html"><span class="let">V</span><div><h2>Corporate</h2><p>Navy topbar, snapshot panel, portfolio table, status pills — enterprise SaaS look.</p><div class="sw"><i style="background:#f5f6f8"></i><i style="background:#0b2a4a"></i><i style="background:#0b5fff"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-t-organic.html"><span class="let">T</span><div><h2>Organic Nature</h2><p>Sage/cream/clay, blob shapes, "grown not assembled", Fraunces serif, leaf marks.</p><div class="sw"><i style="background:#eef1e8"></i><i style="background:#4a6b3a"></i><i style="background:#c97b4a"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-r-eink.html"><span class="let">R</span><div><h2>E-Ink Ledger</h2><p>Grayscale only, dithered textures, unit registry table, device-firmware aesthetic.</p><div class="sw"><i style="background:#e8e6e1"></i><i style="background:#1c1c1c"></i><i style="background:#b8b5ae"></i></div></div></a>
+    </div>
+  </div>
+
+  <div class="grp">
+    <div class="grp-h">◆ EXPRESSIVE / NOVELTY</div>
+    <div class="grid">
+      <a class="opt" href="devproflow-landing-concept-d-brutalist.html"><span class="let">D</span><div><h2>Raw Brutalist</h2><p>3px black borders, zero radius, yellow marquee, inverted blocks, mono caps.</p><div class="sw"><i style="background:#ffffff"></i><i style="background:#000000"></i><i style="background:#ffe600"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-h-bauhaus.html"><span class="let">H</span><div><h2>Bauhaus</h2><p>Primary red/blue/yellow geometric shapes on cream, rotated triangles, grid cells.</p><div class="sw"><i style="background:#efe9dc"></i><i style="background:#d3311e"></i><i style="background:#1e4fa3"></i><i style="background:#e8a90c"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-j-neubrutalism.html"><span class="let">J</span><div><h2>Neubrutalism Pop</h2><p>Yellow canvas, thick borders, hard offset shadows, tilted sticker cards, chunky.</p><div class="sw"><i style="background:#ffd335"></i><i style="background:#ff6b9d"></i><i style="background:#4d7fff"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-u-maximalist.html"><span class="let">U</span><div><h2>Maximalist Collage</h2><p>Tape strips, starburst, dashed stamps, highlighter marks, mixed type chaos.</p><div class="sw"><i style="background:#fdfaf2"></i><i style="background:#e63946"></i><i style="background:#ffc800"></i><i style="background:#8338ec"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-q-candy.html"><span class="let">Q</span><div><h2>Candy Pop</h2><p>Pastel pink/mint/lilac, super-rounded, soft shadows, "fresh batch" framing.</p><div class="sw"><i style="background:#fff5f8"></i><i style="background:#ff8fb8"></i><i style="background:#7ee8c7"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-w-y2k.html"><span class="let">W</span><div><h2>Y2K Chrome</h2><p>Chrome text, iridescent gel buttons, pearl orbs, sparkles, lowercase italic.</p><div class="sw"><i style="background:#dcdcf0"></i><i style="background:#a8c0ff"></i><i style="background:#f7b8ff"></i></div></div></a>
+      <a class="opt" href="devproflow-landing-concept-c-editorial.html"><span class="let">C</span><div><h2>Editorial Bold</h2><p>Warm paper, massive Playfair italic headline, numbered collection, ink footer.</p><div class="sw"><i style="background:#f3efe7"></i><i style="background:#16130e"></i><i style="background:#c2410c"></i></div></div></a>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Fixed constraints (all concepts):</b> legal footer (Uji Bramita · NIB 1110260001499), landscape-lock mobile UX, real product statuses (11 live / 6 building / 1 hold), SEO (canonical, og, JSON-LD) carried over to implementation. Copy restructure allowed — final copy can be remixed from any concept.
+  </div>
+</div>
+</body>
+</html>

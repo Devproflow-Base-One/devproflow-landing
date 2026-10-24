@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — Concept V · Corporate</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f8;--nav:#0b2a4a;--ink:#1a2430;--mut:#5f6b7a;--line:#dfe3e9;--acc:#0b5fff;--grn:#0f7a45;--amb:#8a5f0a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 36px}
+.mono{font-family:'JetBrains Mono',monospace}
+
+.topbar{background:var(--nav);color:#c8d6e8;font-size:12px}
+.topbar .wrap{display:flex;justify-content:space-between;height:36px;align-items:center}
+.topbar .dot{color:#4ade80}
+nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav-in{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:700;font-size:17px}
+.logo i{width:30px;height:30px;border-radius:6px;background:var(--nav);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.logo small{font-weight:400;color:var(--mut);font-size:11px;display:block}
+.nav-links{display:flex;gap:28px}
+.nav-links a{color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:500}
+.nav-links a:hover{color:var(--acc)}
+.btn-a{padding:10px 22px;background:var(--acc);color:#fff;border-radius:6px;text-decoration:none;font-size:13.5px;font-weight:600}
+.btn-a:hover{background:#004ecc}
+
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;padding:84px 0 70px;align-items:center}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc)}
+h1{font-size:clamp(40px,5vw,62px);font-weight:700;letter-spacing:-.03em;line-height:1.08}
+h1 span{color:var(--acc)}
+.hero p{margin-top:24px;font-size:16.5px;line-height:1.7;color:var(--mut);max-width:52ch}
+.hero p b{color:var(--ink)}
+.cta{display:flex;gap:12px;margin-top:34px}
+.btn-p{padding:14px 28px;background:var(--acc);color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:14.5px}
+.btn-p:hover{background:#004ecc}
+.btn-s{padding:14px 28px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;background:#fff}
+.btn-s:hover{border-color:#b9c2cd}
+.hero-panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hp-h{padding:14px 20px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;display:flex;justify-content:space-between}
+.hp-h b{color:var(--grn)}
+.hp-r{display:flex;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);font-size:13.5px}
+.hp-r:last-child{border-bottom:none}
+.hp-r .k{color:var(--mut)}
+.hp-r .v{font-weight:700}
+.hp-r .v.g{color:var(--grn)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:70px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.stat .n{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.stat .n.b{color:var(--acc)}
+.stat .l{font-size:12px;color:var(--mut);margin-top:6px}
+.stat .d{font-family:'JetBrains Mono',monospace;font-size:10.5px;margin-top:12px;color:var(--grn)}
+
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:20px;border-bottom:1px solid var(--ink)}
+.sec-h h2{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.sec-h span{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--mut)}
+.plist{margin-bottom:20px}
+.plrow{display:grid;grid-template-columns:56px 1.1fr 1.5fr .9fr 90px 30px;gap:20px;align-items:center;background:#fff;padding:18px 22px;border:1px solid var(--line);border-top:none;font-size:14px;text-decoration:none;color:var(--ink);transition:.12s}
+.plrow:first-child{border-top:1px solid var(--line);border-radius:10px 10px 0 0}
+.plrow:last-child{border-radius:0 0 10px 10px}
+.plrow:hover{border-color:var(--acc);position:relative}
+.plrow .no{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut)}
+.plrow .nm{font-weight:600;font-size:15px}
+.plrow .ds{color:var(--mut);font-size:13px}
+.plrow .sk{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mut)}
+.badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;text-align:center}
+.badge.live{background:#e3f5ea;color:var(--grn)}
+.badge.bld{background:#fdf3dd;color:var(--amb)}
+.plrow .go{color:var(--mut)}
+.plrow:hover .go{color:var(--acc)}
+.more{padding:6px 0 70px}
+.more a{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--acc);text-decoration:none}
+
+footer{background:#fff;border-top:1px solid var(--line);padding:34px 0 44px;margin-top:30px}
+.f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+.f .b{font-weight:700;font-size:14px}
+.f .lg{font-size:12px;color:var(--mut);margin-top:4px}
+.f .st{font-size:12px;color:var(--grn);font-weight:600;display:flex;align-items:center;gap:7px}
+.f .st i{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.tag{position:fixed;bottom:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--nav);color:#fff;padding:8px 12px;border-radius:6px}
+.tag a{color:#7eb8ff;text-decoration:none;margin-left:8px}
+@media(max-width:860px){.nav-links{display:none}.hero{grid-template-columns:1fr;gap:36px}.stats{grid-template-columns:repeat(2,1fr)}.plrow{grid-template-columns:44px 1fr 80px}.plrow .ds,.plrow .sk{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>DevProFlow Ecosystem — Lumina Labs</span><span><span class="dot">●</span> Status: All systems operational</span></div></div>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#"><i>D</i><span>DevProFlow<small>by Lumina Labs</small></span></a>
+  <div class="nav-links"><a href="#p">Products</a><a href="#">Platform</a><a href="#">Services</a><a href="#">Company</a></div>
+  <a class="btn-a" href="#">Start a Project</a>
+</div></nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Product Ecosystem — 2026</div>
+      <h1>One platform core.<br><span>Eighteen products.</span></h1>
+      <p>DevProFlow operates a portfolio of eighteen commercial products on a shared, production-hardened core — <b>authentication, payments, automation and observability</b>. Eleven products are live in production today.</p>
+      <div class="cta"><a class="btn-p" href="#p">View the portfolio</a><a class="btn-s" href="#">About Lumina Labs</a></div>
+    </div>
+    <div class="hero-panel">
+      <div class="hp-h"><span>ECOSYSTEM SNAPSHOT</span><b>● LIVE</b></div>
+      <div class="hp-r"><span class="k">Products in portfolio</span><span class="v">18</span></div>
+      <div class="hp-r"><span class="k">In production</span><span class="v g">11 live</span></div>
+      <div class="hp-r"><span class="k">In active build</span><span class="v">6</span></div>
+      <div class="hp-r"><span class="k">Browser extensions</span><span class="v">300+</span></div>
+      <div class="hp-r"><span class="k">Operations</span><span class="v g">24/7 automated</span></div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><div class="n">18</div><div class="l">Products in ecosystem</div><div class="d">▲ shared core</div></div>
+    <div class="stat"><div class="n b">11</div><div class="l">Live in production</div><div class="d">▲ serving users</div></div>
+    <div class="stat"><div class="n">300+</div><div class="l">Browser extensions</div><div class="d">▲ 8 categories</div></div>
+    <div class="stat"><div class="n">24/7</div><div class="l">Automated operations</div><div class="d">▲ self-healing</div></div>
+  </div>
+
+  <div class="sec-h" id="p"><h2>Product portfolio</h2><span>18 PRODUCTS · 11 LIVE</span></div>
+  <div class="plist">
+    <a class="plrow" href="#"><span class="no">01</span><span class="nm">MarktBit</span><span class="ds">Crypto + global stock signals</span><span class="sk">Next.js · Node · PG</span><span class="badge live">Live</span><span class="go">→</span></a>
+    <a class="plrow" href="#"><span class="no">02</span><span class="nm">PayBridge</span><span class="ds">PayPal bridge — QRIS, VA, e-wallet</span><span class="sk">Next.js · PayPal</span><span class="badge live">Live</span><span class="go">→</span></a>
+    <a class="plrow" href="#"><span class="no">03</span><span class="nm">Mosquemu</span><span class="ds">Mosque management, 14 languages</span><span class="sk">Next.js · RN</span><span class="badge live">Live</span><span class="go">→</span></a>
+    <a class="plrow" href="#"><span class="no">04</span><span class="nm">Extension Factory</span><span class="ds">300+ Chrome extensions</span><span class="sk">TS · Vite · MV3</span><span class="badge bld">97%</span><span class="go">→</span></a>
+    <a class="plrow" href="#"><span class="no">05</span><span class="nm">NutriGo</span><span class="ds">Nutrition platform, Indonesia</span><span class="sk">Next.js · FastAPI</span><span class="badge live">Live</span><span class="go">→</span></a>
+    <a class="plrow" href="#"><span class="no">06</span><span class="nm">DriveX Pro</span><span class="ds">Automotive ecosystem</span><span class="sk">Next.js · FastAPI</span><span class="badge bld">85%</span><span class="go">→</span></a>
+  </div>
+  <div class="more"><a href="#">VIEW FULL PORTFOLIO — 18 PRODUCTS →</a></div>
+</div>
+
+<footer><div class="wrap"><div class="f">
+  <div><div class="b">DevProFlow — Lumina Ecosystem</div><div class="lg">© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com</div></div>
+  <div class="st"><i></i>All systems operational</div>
+</div></div></footer>
+<div class="tag">CONCEPT V · CORPORATE<a href="devproflow-landing-concepts-index.html">↩</a></div>
+</body>
+</html>

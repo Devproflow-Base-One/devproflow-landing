@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — Concept T · Organic</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1e8;--ink:#24301f;--mut:#6f7a63;--line:#d5dccb;--acc:#4a6b3a;--clay:#c97b4a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Fraunces',Georgia,serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1160px;margin:0 auto;padding:0 36px}
+.blobsh{border-radius:58% 42% 55% 45% / 48% 55% 45% 52%}
+
+nav{padding:24px 0}
+.nav-in{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.logo .lf{width:30px;height:30px;background:var(--acc);border-radius:50% 50% 50% 4px;transform:rotate(-45deg)}
+.logo .w{font-family:'Fraunces',serif;font-size:22px;font-weight:600}
+.nav-links{display:flex;gap:28px}
+.nav-links a{color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:500}
+.nav-links a:hover{color:var(--acc)}
+.btn-o{padding:11px 24px;background:var(--ink);color:var(--bg);border-radius:999px;text-decoration:none;font-size:13px;font-weight:600}
+.btn-o:hover{background:var(--acc)}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;padding:90px 0 80px;align-items:center;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:28px}
+.eyebrow::before{content:"";width:10px;height:10px;background:var(--clay);border-radius:50% 50% 50% 4px}
+h1{font-family:'Fraunces',serif;font-size:clamp(48px,6.2vw,84px);font-weight:500;line-height:1.04;letter-spacing:-.015em}
+h1 i{color:var(--acc)}
+.hero p{margin-top:28px;max-width:480px;font-size:16.5px;line-height:1.75;color:var(--mut)}
+.hero p b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:14px;margin-top:36px;align-items:center}
+.btn-g{padding:15px 30px;background:var(--acc);color:#fff;border-radius:999px 999px 999px 6px;text-decoration:none;font-weight:600;font-size:14.5px}
+.btn-g:hover{background:#3a5630}
+.btn-t{padding:15px 8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;border-bottom:1.5px solid var(--clay)}
+.hero-visual{position:relative;height:380px}
+.hv1{position:absolute;width:240px;height:240px;background:var(--acc);top:10px;right:40px;opacity:.9}
+.hv2{position:absolute;width:160px;height:160px;background:var(--clay);bottom:20px;right:170px;border-radius:50%}
+.hv3{position:absolute;width:90px;height:90px;border:3px solid var(--ink);border-radius:50%;top:60px;right:270px;background:transparent}
+.hv-label{position:absolute;bottom:34px;right:60px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--bg);background:var(--ink);padding:6px 12px;border-radius:999px 999px 999px 4px}
+
+.mets{display:grid;grid-template-columns:repeat(4,1fr);padding:0;border-bottom:1px solid var(--line)}
+.met{padding:34px 26px;border-right:1px solid var(--line)}
+.met:last-child{border-right:none}
+.met .n{font-family:'Fraunces',serif;font-size:44px;font-weight:500}
+.met .n.a{color:var(--acc);font-style:italic}
+.met .n.c{color:var(--clay)}
+.met .l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:8px}
+
+.grove{padding:80px 0 30px}
+.grove .kh{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--acc);text-transform:uppercase}
+.grove h2{font-family:'Fraunces',serif;font-size:40px;font-weight:500;margin:14px 0 40px}
+.grove h2 i{color:var(--clay)}
+.plot{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pl{border:1.5px solid var(--line);border-radius:40px 40px 40px 8px;background:#f6f8f1;padding:28px;transition:.2s}
+.pl:hover{border-color:var(--acc);transform:translateY(-4px)}
+.pl .ic{width:44px;height:44px;border-radius:50% 50% 50% 6px;display:grid;place-items:center;color:#fff;font-family:'Fraunces',serif;font-size:19px;margin-bottom:32px}
+.pl:nth-child(1) .ic{background:var(--acc)}
+.pl:nth-child(2) .ic{background:var(--clay)}
+.pl:nth-child(3) .ic{background:#6b8e5a}
+.pl:nth-child(4) .ic{background:#8a9b4a}
+.pl:nth-child(5) .ic{background:var(--ink)}
+.pl:nth-child(6) .ic{background:#a35f38}
+.pl .st{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:10px}
+.pl .st.live{color:var(--acc)}
+.pl .st.bld{color:var(--clay)}
+.pl h3{font-family:'Fraunces',serif;font-size:23px;font-weight:600}
+.pl .d{font-size:13px;color:var(--mut);margin-top:6px}
+.more{padding:34px 0 70px}
+.more a{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--clay);padding-bottom:2px}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px}
+.f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+.f .b{font-family:'Fraunces',serif;font-weight:600;font-size:16px}
+.f .lg{font-size:12px;color:var(--mut);margin-top:4px}
+.f .st{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--acc)}
+.tag{position:fixed;bottom:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:12px 12px 12px 3px}
+.tag a{color:var(--clay);text-decoration:none;margin-left:8px}
+@media(max-width:860px){.nav-links{display:none}.hero{grid-template-columns:1fr}.hero-visual{display:none}.mets{grid-template-columns:repeat(2,1fr)}.met{border-bottom:1px solid var(--line)}.plot{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#"><span class="lf"></span><span class="w">DevProFlow</span></a>
+  <div class="nav-links"><a href="#g">Grove</a><a href="#">Studio</a><a href="#">About</a></div>
+  <a class="btn-o" href="#">Plant a project</a>
+</div></nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Grown by Lumina Labs</div>
+      <h1>Grown, not<br><i>assembled.</i></h1>
+      <p>Eighteen products cultivated on a single hardened core — <b>auth, payments, automation, observability</b>. Eleven are already bearing fruit in production.</p>
+      <div class="cta"><a class="btn-g" href="#g">Walk the grove</a><a class="btn-t" href="#">About the lab</a></div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv1 blobsh"></div><div class="hv2"></div><div class="hv3"></div>
+      <div class="hv-label">◉ 11 FRUITING</div>
+    </div>
+  </section>
+
+  <div class="mets">
+    <div class="met"><div class="n">18</div><div class="l">Planted</div></div>
+    <div class="met"><div class="n a">11</div><div class="l">Fruiting</div></div>
+    <div class="met"><div class="n c">300+</div><div class="l">Extensions</div></div>
+    <div class="met"><div class="n">24/7</div><div class="l">Tended</div></div>
+  </div>
+
+  <div class="grove" id="g">
+    <div class="kh">01 — The Grove</div>
+    <h2>Eighteen plots, <i>eleven fruiting.</i></h2>
+    <div class="plot">
+      <div class="pl"><div class="ic">M</div><span class="st live">● Fruiting</span><h3>MarktBit</h3><div class="d">Crypto + stock signals</div></div>
+      <div class="pl"><div class="ic">P</div><span class="st live">● Fruiting</span><h3>PayBridge</h3><div class="d">PayPal bridge · QRIS · VA</div></div>
+      <div class="pl"><div class="ic">M</div><span class="st live">● Fruiting</span><h3>Mosquemu</h3><div class="d">Mosque management · 14 langs</div></div>
+      <div class="pl"><div class="ic">E</div><span class="st bld">◐ Ripening · 97%</span><h3>Ext-Factory</h3><div class="d">300+ Chrome extensions</div></div>
+      <div class="pl"><div class="ic">N</div><span class="st live">● Fruiting</span><h3>NutriGo</h3><div class="d">Nutrition platform (ID)</div></div>
+      <div class="pl"><div class="ic">D</div><span class="st bld">◐ Ripening · 85%</span><h3>DriveX Pro</h3><div class="d">Automotive ecosystem</div></div>
+    </div>
+    <div class="more"><a href="#">THE FULL GROVE — 18 PLOTS →</a></div>
+  </div>
+
+  <footer><div class="f">
+    <div><div class="b">DevProFlow — Lumina Ecosystem</div><div class="lg">© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com</div></div>
+    <div class="st">◉ ALL SYSTEMS OPERATIONAL</div>
+  </div></footer>
+</div>
+<div class="tag">CONCEPT T · ORGANIC<a href="devproflow-landing-concepts-index.html">↩</a></div>
+</body>
+</html>

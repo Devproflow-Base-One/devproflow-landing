@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — Concept A · Dark Futuristic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06060a;
+  --bg2:#0a0a12;
+  --ink:#f4f4f6;
+  --muted:#9a9aa8;
+  --dim:#5d5d6e;
+  --line:rgba(255,255,255,.08);
+  --glass:rgba(255,255,255,.035);
+  --cyan:#22d3ee;
+  --violet:#a78bfa;
+  --grad:linear-gradient(92deg,#22d3ee 0%,#818cf8 55%,#c084fc 100%);
+  --live:#34d399;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* ambient layers */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+}
+.glow{
+  position:fixed;z-index:0;pointer-events:none;border-radius:50%;
+  filter:blur(120px);opacity:.35;
+}
+.glow-a{width:640px;height:640px;background:#1e3a8a;top:-260px;left:50%;transform:translateX(-70%)}
+.glow-b{width:420px;height:420px;background:#4c1d95;top:8%;right:-140px;opacity:.28}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 32px}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* nav */
+nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(6,6,10,.6);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.logo-mark{
+  width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  background:var(--grad);color:#06060a;font-weight:800;font-size:15px;
+  box-shadow:0 0 24px rgba(129,140,248,.45);
+}
+.nav-links{display:flex;gap:28px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500;transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  font-weight:600;font-size:13.5px;border-radius:10px;transition:.2s;
+}
+.btn-primary{
+  padding:9px 18px;color:#06060a;background:var(--ink);
+}
+.btn-primary:hover{background:#fff;box-shadow:0 0 28px rgba(255,255,255,.25)}
+
+/* hero */
+.hero{padding:120px 0 72px;text-align:left;max-width:1240px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:7px 15px;background:var(--glass);margin-bottom:34px;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 10px var(--live);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{
+  font-size:clamp(52px,7.2vw,96px);line-height:.98;letter-spacing:-.04em;font-weight:800;
+  margin-bottom:28px;
+}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{
+  font-size:18px;line-height:1.65;color:var(--muted);max-width:560px;margin-bottom:40px;
+}
+.hero p.sub b{color:var(--ink);font-weight:600}
+.cta-row{display:flex;gap:14px;align-items:center}
+.btn-hero{padding:14px 28px;font-size:15px;border-radius:12px}
+.btn-hero.primary{background:var(--grad);color:#06060a;box-shadow:0 8px 40px rgba(129,140,248,.35)}
+.btn-hero.primary:hover{transform:translateY(-2px);box-shadow:0 12px 48px rgba(129,140,248,.5)}
+.btn-hero.ghost{color:var(--ink);border:1px solid var(--line);background:var(--glass)}
+.btn-hero.ghost:hover{border-color:rgba(255,255,255,.25)}
+
+/* stats */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin:80px 0 0;
+}
+.stat{
+  border:1px solid var(--line);border-radius:16px;padding:24px 26px;
+  background:var(--glass);backdrop-filter:blur(8px);
+  transition:.25s;
+}
+.stat:hover{border-color:rgba(255,255,255,.18);transform:translateY(-3px)}
+.stat .num{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat .num em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+
+/* section label */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:110px 0 36px;border-bottom:1px solid var(--line);padding-bottom:22px}
+.sec-head .kick{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.sec-head h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;font-weight:700}
+.sec-head .hint{font-size:12.5px;color:var(--dim)}
+
+/* product rail */
+.rail{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+  position:relative;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  padding:26px;overflow:hidden;transition:.25s;cursor:pointer;
+}
+.card::before{
+  content:"";position:absolute;inset:0;opacity:0;transition:.3s;
+  background:radial-gradient(500px 200px at 20% -10%,rgba(129,140,248,.14),transparent 60%);
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(129,140,248,.35)}
+.card:hover::before{opacity:1}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:44px}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+.badge.live{color:var(--live);background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3)}
+.badge.build{color:#fbbf24;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25)}
+.card h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.card .cat{font-size:13px;color:var(--muted);margin-bottom:14px}
+.card .stack{display:flex;gap:6px;flex-wrap:wrap}
+.card .stack span{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.card .arrow{position:absolute;top:24px;right:24px;color:var(--dim);transition:.2s}
+.card:hover .arrow{color:var(--cyan);transform:translate(3px,-3px)}
+.rail-more{margin-top:16px;text-align:center}
+.rail-more a{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.08em;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--dim);padding-bottom:2px}
+.rail-more a:hover{color:var(--ink)}
+
+/* marquee */
+.marquee{
+  margin-top:110px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  overflow:hidden;padding:20px 0;white-space:nowrap;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+.marquee-in{display:inline-flex;gap:44px;animation:scroll 32s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee span{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim);letter-spacing:.06em}
+.marquee span:hover{color:var(--cyan)}
+
+/* footer */
+footer{margin-top:110px;border-top:1px solid var(--line);padding:44px 0 56px}
+.foot-in{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px}
+.foot-l{display:flex;flex-direction:column;gap:8px}
+.foot-l .brand{font-weight:700;font-size:15px}
+.foot-l .legal{font-size:12px;color:var(--dim)}
+.foot-r{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:8px}
+.foot-r .ok{width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 8px var(--live)}
+
+.concept-tag{
+  position:fixed;bottom:18px;right:18px;z-index:99;
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;
+  background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.4);color:var(--violet);
+  padding:8px 14px;border-radius:8px;backdrop-filter:blur(10px);
+}
+.concept-tag a{color:var(--cyan);text-decoration:none;margin-left:8px}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .rail{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#"><span class="logo-mark">D</span>DevProFlow</a>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#stack">Stack</a>
+      <a href="#">About</a>
+      <a href="#">Studio</a>
+    </div>
+    <a class="btn btn-primary" href="#">Start a Project →</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span>ECOSYSTEM.LIVE · 11 PRODUCTS IN PRODUCTION</div>
+    <h1>One core.<br><span class="grad">Infinite products.</span></h1>
+    <p class="sub">DevProFlow is the product ecosystem by <b>Lumina Labs</b> — every launch inherits the same hardened core: auth, payments, automation and observability. New products start at enterprise baseline, not zero.</p>
+    <div class="cta-row">
+      <a class="btn btn-hero primary" href="#products">Explore the ecosystem</a>
+      <a class="btn btn-hero ghost" href="#">About Lumina Labs</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">18</div><div class="lbl">Products in ecosystem</div></div>
+      <div class="stat"><div class="num"><em>11</em></div><div class="lbl">Live in production</div></div>
+      <div class="stat"><div class="num">300+</div><div class="lbl">Browser extensions</div></div>
+      <div class="stat"><div class="num">24/7</div><div class="lbl">Automated operations</div></div>
+    </div>
+  </section>
+
+  <div class="sec-head" id="products">
+    <div>
+      <div class="kick">01 — THE COLLECTION</div>
+      <h2>Explore the ecosystem</h2>
+    </div>
+    <div class="hint mono">11 live · 6 building · 1 on hold</div>
+  </div>
+
+  <div class="rail">
+    <div class="card">
+      <div class="top"><span class="badge live">● Live</span></div>
+      <h3>MarktBit</h3>
+      <div class="cat">Crypto + Stocks Signals</div>
+      <div class="stack"><span>Next.js 15</span><span>Node.js</span><span>PostgreSQL</span></div>
+      <span class="arrow">↗</span>
+    </div>
+    <div class="card">
+      <div class="top"><span class="badge live">● Live</span></div>
+      <h3>PayBridge</h3>
+      <div class="cat">PayPal Bridge · QRIS · VA</div>
+      <div class="stack"><span>Next.js</span><span>PayPal API</span><span>Xendit</span></div>
+      <span class="arrow">↗</span>
+    </div>
+    <div class="card">
+      <div class="top"><span class="badge live">● Live</span></div>
+      <h3>Mosquemu</h3>
+      <div class="cat">Digital Mosque Management</div>
+      <div class="stack"><span>Next.js 14</span><span>React Native</span><span>Supabase</span></div>
+      <span class="arrow">↗</span>
+    </div>
+    <div class="card">
+      <div class="top"><span class="badge build">◐ 97%</span></div>
+      <h3>Extension Factory</h3>
+      <div class="cat">300+ Chrome extensions, 8 categories</div>
+      <div class="stack"><span>TypeScript</span><span>Vite</span><span>Chrome MV3</span></div>
+      <span class="arrow">↗</span>
+    </div>
+    <div class="card">
+      <div class="top"><span class="badge live">● Live</span></div>
+      <h3>ArtistForge</h3>
+      <div class="cat">Artist Growth Engine</div>
+      <div class="stack"><span>AI Automation</span><span>Booking</span><span>Polygon</span></div>
+      <span class="arrow">↗</span>
+    </div>
+    <div class="card">
+      <div class="top"><span class="badge build">◐ 85%</span></div>
+      <h3>DriveX Pro</h3>
+      <div class="cat">Automotive Platform</div>
+      <div class="stack"><span>Next.js</span><span>FastAPI</span><span>Multi-App</span></div>
+      <span class="arrow">↗</span>
+    </div>
+  </div>
+  <div class="rail-more"><a href="#">VIEW ALL 18 PRODUCTS →</a></div>
+
+  <div class="marquee">
+    <div class="marquee-in">
+      <span>NEXT.JS</span><span>REACT</span><span>TYPESCRIPT</span><span>PYTHON</span><span>NODE.JS</span><span>POSTGRESQL</span><span>SUPABASE</span><span>REDIS</span><span>DOCKER</span><span>TAILWIND</span><span>CLOUDFLARE</span><span>POLYGON</span><span>ELECTRON</span><span>TURBOREPO</span>
+      <span>NEXT.JS</span><span>REACT</span><span>TYPESCRIPT</span><span>PYTHON</span><span>NODE.JS</span><span>POSTGRESQL</span><span>SUPABASE</span><span>REDIS</span><span>DOCKER</span><span>TAILWIND</span><span>CLOUDFLARE</span><span>POLYGON</span><span>ELECTRON</span><span>TURBOREPO</span>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <div class="foot-l">
+        <div class="brand">D DevProFlow — Lumina Ecosystem</div>
+        <div class="legal">© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com</div>
+      </div>
+      <div class="foot-r"><span class="ok"></span>ALL SYSTEMS OPERATIONAL</div>
+    </div>
+  </footer>
+</div>
+
+<div class="concept-tag">CONCEPT A · DARK<a href="devproflow-landing-concepts-index.html">↩ index</a></div>
+</body>
+</html>

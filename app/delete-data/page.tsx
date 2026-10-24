@@ -75,7 +75,9 @@ export default function DataDeletion() {
       </section>
 
       <footer className="mt-16 pt-8 border-t border-zinc-800 text-zinc-500 text-sm">
-        <p>&copy; 2026 DevProFlow · Lumina Labs. All rights reserved.</p>
+        <p>
+          &copy; 2026 DevProFlow · Lumina Labs. All rights reserved.
+        </p>
       </footer>
     </main>
   );

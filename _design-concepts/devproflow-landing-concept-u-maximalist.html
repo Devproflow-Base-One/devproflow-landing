@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — Concept U · Maximalist Collage</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@500;700;900&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfaf2;--ink:#141210;--rd:#e63946;--bl:#2a6fdb;--yl:#ffc800;--gr:#2a9d5c;--pr:#8338ec}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1220px;margin:0 auto;padding:0 32px;position:relative}
+.serif{font-family:'Playfair Display',serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.tape{position:absolute;background:rgba(255,200,0,.75);width:90px;height:26px;transform:rotate(-8deg);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.hl-y{background:linear-gradient(transparent 55%,var(--yl) 55%)}
+.hl-p{background:linear-gradient(transparent 55%,#ffc8dd 55%)}
+.hl-g{background:linear-gradient(transparent 55%,#b8f0cd 55%)}
+
+nav{padding:20px 0}
+.nav-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{text-decoration:none;color:var(--ink);font-weight:900;font-size:22px;letter-spacing:-.02em;transform:rotate(-1deg);display:inline-block}
+.logo span{background:var(--ink);color:var(--yl);padding:2px 10px}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.nav-links a{padding:8px 15px;text-decoration:none;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:12px;color:var(--ink);border:2px solid var(--ink);background:#fff}
+.nav-links a:nth-child(1){transform:rotate(-2deg);background:var(--yl)}
+.nav-links a:nth-child(2){transform:rotate(1.5deg);background:#ffd6da}
+.nav-links a:nth-child(3){transform:rotate(-1deg);background:#cfe3ff}
+.nav-links a:nth-child(4){transform:rotate(2deg);background:var(--ink);color:#fff}
+.nav-links a:hover{transform:rotate(0) scale(1.06)}
+
+.hero{position:relative;padding:70px 0 60px;min-height:560px}
+.stamp{position:absolute;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:10.5px;letter-spacing:.1em;border:2.5px dashed var(--rd);color:var(--rd);padding:10px 14px;transform:rotate(9deg);text-transform:uppercase}
+.stamp.s1{top:50px;right:8%}
+.stamp.s2{bottom:70px;right:2%;transform:rotate(-7deg);border-color:var(--bl);color:var(--bl)}
+.starburst{position:absolute;top:120px;right:22%;width:110px;height:110px;background:var(--rd);clip-path:polygon(50% 0,61% 18%,82% 8%,79% 32%,100% 36%,84% 52%,95% 72%,71% 68%,61% 92%,50% 72%,30% 90%,29% 66%,5% 70%,17% 50%,0 34%,24% 31%,22% 7%,41% 19%);display:grid;place-items:center}
+.starburst span{color:#fff;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:11px;text-align:center;transform:rotate(-12deg);line-height:1.3}
+.kick{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--bl);text-transform:uppercase;margin-bottom:26px}
+h1{font-size:clamp(52px,8vw,108px);line-height:.96;letter-spacing:-.03em}
+h1 .a{font-family:'Playfair Display',serif;font-weight:900;font-style:italic}
+h1 .b{font-family:'Inter',sans-serif;font-weight:900;text-transform:uppercase;color:var(--rd);display:inline-block;transform:rotate(-1.5deg)}
+h1 .c{font-family:'JetBrains Mono',monospace;font-weight:800}
+.hero .sub{margin-top:34px;max-width:560px;font-size:16.5px;line-height:1.75;font-weight:500;background:#fff;border:2px solid var(--ink);padding:22px 26px;box-shadow:7px 7px 0 var(--pr);transform:rotate(-.5deg)}
+.cta{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-block;padding:16px 30px;font-weight:900;font-size:15px;text-transform:uppercase;text-decoration:none;color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:.12s}
+.btn:hover{transform:translate(3px,3px) rotate(-1deg);box-shadow:3px 3px 0 var(--ink)}
+.btn.a{background:var(--rd);color:#fff}
+.btn.b{background:#fff}
+
+.bignums{display:flex;gap:14px;flex-wrap:wrap;margin:60px 0 0}
+.bn{padding:20px 26px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.bn:nth-child(1){background:var(--yl);transform:rotate(-1.5deg)}
+.bn:nth-child(2){background:#ffd6da;transform:rotate(1deg)}
+.bn:nth-child(3){background:#cfe3ff;transform:rotate(-.8deg)}
+.bn:nth-child(4){background:var(--gr);color:#fff;transform:rotate(1.5deg)}
+.bn .n{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;line-height:1}
+.bn .l{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:6px;opacity:.75}
+
+.sec{position:relative;padding:70px 0 30px}
+.sec-h{display:flex;align-items:center;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.sec-h h2{font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:clamp(32px,4vw,52px)}
+.sec-h .sc{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;background:var(--ink);color:var(--yl);padding:7px 14px;transform:rotate(2deg)}
+.clash{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cl{border:3px solid var(--ink);padding:24px;box-shadow:6px 6px 0 var(--ink);transition:.15s;position:relative}
+.cl:hover{transform:rotate(1deg) translateY(-3px)}
+.cl:nth-child(1){background:#fff;transform:rotate(-1deg)}
+.cl:nth-child(2){background:var(--yl);transform:rotate(1.2deg)}
+.cl:nth-child(3){background:#ffd6da;transform:rotate(-.7deg)}
+.cl:nth-child(4){background:#cfe3ff;transform:rotate(.9deg)}
+.cl:nth-child(5){background:#fff;transform:rotate(-1.3deg)}
+.cl:nth-child(6){background:#d6f5e3;transform:rotate(.6deg)}
+.cl .st{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:10.5px;letter-spacing:.12em;display:inline-block;border:2px solid var(--ink);padding:3px 9px;margin-bottom:30px;background:#fff}
+.cl h3{font-family:'Playfair Display',serif;font-weight:900;font-size:24px}
+.cl .d{font-family:'JetBrains Mono',monospace;font-size:11.5px;margin-top:7px}
+.more{padding:36px 0 60px}
+.more a{display:inline-block;background:var(--pr);color:#fff;padding:15px 32px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:13px;letter-spacing:.1em;text-decoration:none;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transform:rotate(-1deg)}
+
+footer{border-top:3px solid var(--ink);padding:34px 0 46px}
+.f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+.f .b{font-family:'Playfair Display',serif;font-weight:900;font-size:18px}
+.f .lg{font-family:'JetBrains Mono',monospace;font-size:10.5px;margin-top:5px;color:#555}
+.f .st{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;background:var(--gr);color:#fff;padding:8px 14px;border:2px solid var(--ink);transform:rotate(-1deg)}
+.tag{position:fixed;bottom:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;background:var(--rd);color:#fff;border:3px solid var(--ink);padding:8px 12px;transform:rotate(-2deg)}
+.tag a{color:var(--yl);margin-left:8px}
+@media(max-width:860px){.nav-links{display:none}.clash{grid-template-columns:1fr}.stamp.s1{right:2%}.starburst{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#">DEV<span>PRO</span>FLOW!</a>
+  <div class="nav-links"><a href="#c">PRODUCTS!</a><a href="#">STUDIO!</a><a href="#">ABOUT!</a><a href="#">START!</a></div>
+</div></nav>
+
+<div class="wrap">
+  <div class="tape" style="top:10px;left:42%"></div>
+  <section class="hero">
+    <div class="stamp s1">★ CERTIFIED ECOSYSTEM</div>
+    <div class="stamp s2">NO. 018 — FULL SET</div>
+    <div class="starburst"><span>11<br>LIVE!</span></div>
+    <div class="kick">// PRODUCT OVERLOAD IMMINENT //</div>
+    <h1><span class="a">ONE</span> <span class="b">CORE.</span><br><span class="c hl-y">INFINITE</span><br><span class="a hl-p">PRODUCTS!</span></h1>
+    <div class="sub">DevProFlow = <b>18 PRODUCTS</b> by <b>LUMINA LABS</b>, all riding ONE hardened core: auth · payments · automation · observability. <span class="hl-g">Eleven live RIGHT NOW.</span></div>
+    <div class="cta"><a class="btn a" href="#c">SEE ALL THE THINGS</a><a class="btn b" href="#">ABOUT THE LAB</a></div>
+    <div class="bignums">
+      <div class="bn"><div class="n">18</div><div class="l">Products!!</div></div>
+      <div class="bn"><div class="n">11</div><div class="l">LIVE!!!</div></div>
+      <div class="bn"><div class="n">300+</div><div class="l">Extensions</div></div>
+      <div class="bn"><div class="n">24/7</div><div class="l">Ops 4ever</div></div>
+    </div>
+  </section>
+
+  <div class="sec" id="c">
+    <div class="tape" style="top:56px;left:-20px;transform:rotate(14deg)"></div>
+    <div class="sec-h"><h2>THE WHOLE SHEBANG</h2><span class="sc">18 ITEMS · GRAB 'EM ALL</span></div>
+    <div class="clash">
+      <div class="cl"><span class="st">● LIVE</span><h3>MarktBit!</h3><div class="d">crypto + stock signals</div></div>
+      <div class="cl"><span class="st">● LIVE</span><h3>PayBridge!</h3><div class="d">paypal bridge · qris</div></div>
+      <div class="cl"><span class="st">● LIVE</span><h3>Mosquemu!</h3><div class="d">mosque mgmt · 14 langs</div></div>
+      <div class="cl"><span class="st">◐ 97%</span><h3>Ext-Factory!</h3><div class="d">300+ chrome extensions</div></div>
+      <div class="cl"><span class="st">● LIVE</span><h3>NutriGo!</h3><div class="d">nutrition platform</div></div>
+      <div class="cl"><span class="st">◐ 85%</span><h3>DriveX Pro!</h3><div class="d">automotive ecosystem</div></div>
+    </div>
+    <div class="more"><a href="#">GIMME ALL 18 →</a></div>
+  </div>
+
+  <footer><div class="f">
+    <div><div class="b">DevProFlow — Lumina Ecosystem</div><div class="lg">© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com</div></div>
+    <div class="st">● ALL SYSTEMS OPERATIONAL!!</div>
+  </div></footer>
+</div>
+<div class="tag">CONCEPT U · MAXIMALIST<a href="devproflow-landing-concepts-index.html">↩</a></div>
+</body>
+</html>

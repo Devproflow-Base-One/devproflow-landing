@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — Concept R · E-Ink Ledger</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#e8e6e1;--ink:#1c1c1c;--dim:#6f6f6f;--line:#b8b5ae}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:'JetBrains Mono',monospace;-webkit-font-smoothing:antialiased;
+  background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.015) 0 2px,transparent 2px 4px);
+}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+.dith{background-image:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 5px)}
+.dith2{background-image:repeating-linear-gradient(-45deg,var(--ink) 0 1px,transparent 1px 7px)}
+
+nav{border-bottom:2px solid var(--ink)}
+.nav-in{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;font-size:16px;letter-spacing:.06em;text-decoration:none;color:var(--ink)}
+.logo b{background:var(--ink);color:var(--paper);padding:2px 7px}
+.nav-links{display:flex;gap:22px}
+.nav-links a{color:var(--dim);text-decoration:none;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
+.nav-links a:hover{color:var(--ink);text-decoration:underline}
+.btn-e{border:2px solid var(--ink);color:var(--ink);padding:9px 18px;text-decoration:none;font-size:11.5px;font-weight:700;letter-spacing:.08em}
+.btn-e:hover{background:var(--ink);color:var(--paper)}
+
+.hero{padding:80px 0 60px;border-bottom:2px solid var(--ink)}
+.sysrow{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-bottom:40px}
+h1{font-size:clamp(48px,7.5vw,100px);font-weight:800;letter-spacing:-.04em;line-height:.96;text-transform:uppercase}
+h1 .inv{background:var(--ink);color:var(--paper);padding:0 10px}
+h1 .dithtxt{position:relative;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.hero .sub{display:grid;grid-template-columns:1fr 300px;gap:50px;margin-top:44px}
+.hero .sub p{font-size:14px;line-height:1.9;color:#3c3c3c;max-width:52ch}
+.hero .sub p b{background:var(--ink);color:var(--paper);padding:0 5px;font-weight:500}
+.spec{border:2px solid var(--ink);padding:18px;font-size:11px;line-height:2.1;color:var(--dim)}
+.spec b{color:var(--ink);font-weight:700}
+.cta{display:flex;gap:14px;margin-top:36px}
+.btn-p{background:var(--ink);color:var(--paper);padding:15px 28px;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.06em}
+.btn-p:hover{opacity:.85}
+.btn-o{border:2px solid var(--ink);color:var(--ink);padding:15px 28px;text-decoration:none;font-weight:700;font-size:13px}
+.btn-o:hover{background:var(--ink);color:var(--paper)}
+
+.ledger{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);border-top:none}
+.led{padding:20px;border-right:2px solid var(--ink);text-align:center}
+.led:last-child{border-right:none}
+.led:nth-child(2){background:var(--ink);color:var(--paper)}
+.led .n{font-size:38px;font-weight:800}
+.led .l{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;margin-top:6px;opacity:.75}
+
+.sec-h{display:flex;justify-content:space-between;align-items:center;padding:56px 0 16px}
+.sec-h h2{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
+.sec-h span{font-size:10.5px;color:var(--dim);letter-spacing:.1em}
+table{width:100%;border-collapse:collapse;border:2px solid var(--ink);font-size:12.5px}
+th{text-align:left;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:12px 14px;border-bottom:2px solid var(--ink);background:var(--ink);color:var(--paper)}
+td{padding:13px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#dedbd4}
+td.nm{font-weight:800}
+td.st-live{font-weight:800}
+td.st-bld{color:var(--dim)}
+td.box::before{content:"■ ";font-size:9px}
+td.boxo::before{content:"□ ";font-size:9px}
+.more{padding:20px 0 60px;text-align:center}
+.more a{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--ink)}
+
+footer{border-top:2px solid var(--ink);padding:26px 0 44px}
+.f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:10.5px;color:var(--dim);letter-spacing:.06em}
+.f .ok{color:var(--ink);font-weight:800}
+.tag{position:fixed;bottom:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;background:var(--paper);border:2px solid var(--ink);color:var(--ink);padding:8px 12px;letter-spacing:.06em}
+.tag a{color:var(--ink);margin-left:8px}
+@media(max-width:860px){.nav-links{display:none}.hero .sub{grid-template-columns:1fr}.ledger{grid-template-columns:repeat(2,1fr)}.led{border-bottom:2px solid var(--ink)}td:nth-child(3),th:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#">DEVPROFLOW<b>.SYS</b></a>
+  <div class="nav-links"><a href="#r">Registry</a><a href="#">Specs</a><a href="#">About</a></div>
+  <a class="btn-e" href="#">START →</a>
+</div></nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="sysrow"><span>DEVPROFLOW.SYS v18.0</span><span>REGISTRY: 18 / LIVE: 11</span><span>PAGE 1 OF 1</span></div>
+    <h1>ONE CORE.<br><span class="inv">EIGHTEEN</span><br><span class="dithtxt">PRODUCTS.</span></h1>
+    <div class="sub">
+      <p>Product ecosystem operated by <b>LUMINA LABS</b>. Each registered unit draws from one hardened core — auth / payments / automation / observability. Print-legible, power-efficient, permanently operational.</p>
+      <div class="spec">FIRMWARE — SHARED.CORE v4<br>UNITS — 18 REGISTERED<br>LIVE — <b>11 UNITS</b><br>EXT — 300+ SHIPPED<br>DUTY — <b>24/7 CONTINUOUS</b></div>
+    </div>
+    <div class="cta"><a class="btn-p" href="#r">READ THE REGISTRY</a><a class="btn-o" href="#">ABOUT →</a></div>
+  </section>
+
+  <div class="ledger">
+    <div class="led"><div class="n">18</div><div class="l">Registered</div></div>
+    <div class="led"><div class="n">11</div><div class="l">Live</div></div>
+    <div class="led"><div class="n">300+</div><div class="l">Extensions</div></div>
+    <div class="led"><div class="n">24/7</div><div class="l">Duty</div></div>
+  </div>
+
+  <div class="sec-h" id="r"><h2>■ UNIT REGISTRY</h2><span>DISPLAY 6 / 18</span></div>
+  <table>
+    <thead><tr><th>REG</th><th>UNIT</th><th>FUNCTION</th><th>STATE</th></tr></thead>
+    <tbody>
+      <tr><td>001</td><td class="nm">MARKTBIT</td><td>crypto + equity signals</td><td class="st-live box">LIVE</td></tr>
+      <tr><td>002</td><td class="nm">PAYBRIDGE</td><td>paypal bridge · qris · va</td><td class="st-live box">LIVE</td></tr>
+      <tr><td>003</td><td class="nm">MOSQUEMU</td><td>mosque mgmt · 14 langs</td><td class="st-live box">LIVE</td></tr>
+      <tr><td>004</td><td class="nm">EXT-FACTORY</td><td>300+ chrome extensions</td><td class="st-bld boxo">97%</td></tr>
+      <tr><td>005</td><td class="nm">NUTRIGO</td><td>nutrition platform (ID)</td><td class="st-live box">LIVE</td></tr>
+      <tr><td>006</td><td class="nm">DRIVEX-PRO</td><td>automotive ecosystem</td><td class="st-bld boxo">85%</td></tr>
+    </tbody>
+  </table>
+  <div class="more"><a href="#">FULL REGISTRY — 18 UNITS →</a></div>
+
+  <footer><div class="f">
+    <span>© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com</span>
+    <span class="ok">■ ALL SYSTEMS OPERATIONAL</span>
+  </div></footer>
+</div>
+<div class="tag">CONCEPT R · E-INK<a href="devproflow-landing-concepts-index.html">↩</a></div>
+</body>
+</html>

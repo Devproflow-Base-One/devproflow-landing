@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — Concept J · Neubrutalism Pop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd335;--ink:#111;--pink:#ff6b9d;--bl:#4d7fff;--grn:#3ddc84;--prp:#b28dff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.hard{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.mono{font-family:'JetBrains Mono',monospace}
+
+nav{padding:18px 0}
+.nav-in{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:21px}
+.logo i{display:grid;place-items:center;width:34px;height:34px;background:var(--pink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-style:normal;transform:rotate(-4deg)}
+.nav-links{display:flex;gap:10px}
+.nav-links a{padding:8px 16px;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);color:var(--ink);text-decoration:none;font-weight:800;font-size:12.5px;text-transform:uppercase;transition:.12s}
+.nav-links a:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.nav-links a.cta{background:var(--ink);color:#ffd335}
+
+.hero{padding:70px 0 80px}
+.sticker{display:inline-block;background:var(--grn);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:8px 18px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-2deg);margin-bottom:34px}
+h1{font-size:clamp(54px,8vw,108px);font-weight:900;line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+h1 .a{background:#fff;padding:0 14px;border:3px solid var(--ink);display:inline-block;transform:rotate(-1deg);box-shadow:6px 6px 0 var(--ink)}
+h1 .b{color:var(--bl);text-shadow:4px 4px 0 var(--ink)}
+.hero p{margin-top:36px;max-width:520px;font-size:17px;font-weight:600;line-height:1.6}
+.hero p b{background:var(--pink);padding:0 6px;border:2px solid var(--ink)}
+.cta{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-block;padding:16px 32px;border:3px solid var(--ink);font-weight:900;font-size:15px;text-transform:uppercase;text-decoration:none;color:var(--ink);box-shadow:6px 6px 0 var(--ink);transition:.12s}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.btn.a{background:var(--bl);color:#fff}
+.btn.b{background:#fff}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+.st{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:22px;background:#fff;transition:.12s}
+.st:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.st:nth-child(1){background:var(--pink);transform:rotate(-1deg)}
+.st:nth-child(2){background:var(--grn);transform:rotate(1deg)}
+.st:nth-child(3){background:var(--prp);transform:rotate(-.6deg)}
+.st:nth-child(4){background:#fff;transform:rotate(.8deg)}
+.st .n{font-size:42px;font-weight:900;letter-spacing:-.03em}
+.st .l{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+
+.sec{margin-top:80px}
+.sec-h{display:inline-block;background:var(--ink);color:#ffd335;padding:12px 24px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-1deg);margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:#fff;padding:24px;transition:.12s;position:relative}
+.card:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.card .badge{position:absolute;top:-14px;right:16px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:11px;padding:5px 12px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.card .badge.live{background:var(--grn)}
+.card .badge.bld{background:var(--pink)}
+.card h3{font-size:22px;font-weight:900;text-transform:uppercase;margin-top:14px}
+.card .d{font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:8px;font-weight:500}
+.more{margin:30px 0 0;display:inline-block}
+.more a{display:inline-block;background:var(--ink);color:#ffd335;padding:14px 28px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:13px;letter-spacing:.1em;text-decoration:none;box-shadow:5px 5px 0 rgba(0,0,0,.35);text-transform:uppercase}
+.more a:hover{transform:translate(2px,2px)}
+
+footer{margin-top:90px;border-top:3px solid var(--ink);padding:36px 0 46px}
+.f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
+.f .b{font-weight:900;text-transform:uppercase}
+.f .lg{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;margin-top:5px}
+.f .ok{background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800}
+.tag{position:fixed;bottom:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:800;background:var(--pink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 12px}
+.tag a{color:var(--ink);margin-left:8px}
+@media(max-width:860px){.nav-links{display:none}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#"><i>D</i>DevProFlow</a>
+  <div class="nav-links"><a href="#p">Products</a><a href="#">About</a><a href="#">Studio</a><a class="cta" href="#">Start!</a></div>
+</div></nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="sticker">★ 11 PRODUCTS LIVE RIGHT NOW</div>
+    <h1><span class="a">ONE CORE.</span><br><span class="b">18 PRODUCTS.</span><br>NO NONSENSE.</h1>
+    <p>Every DevProFlow product ships with the same hardened core — <b>auth, payments, automation, observability</b>. Built by Lumina Labs.</p>
+    <div class="cta"><a class="btn a" href="#p">See the products</a><a class="btn b" href="#">About the lab</a></div>
+    <div class="stats">
+      <div class="st"><div class="n">18</div><div class="l">Products</div></div>
+      <div class="st"><div class="n">11</div><div class="l">Live!</div></div>
+      <div class="st"><div class="n">300+</div><div class="l">Extensions</div></div>
+      <div class="st"><div class="n">24/7</div><div class="l">Ops</div></div>
+    </div>
+  </section>
+
+  <div class="sec" id="p">
+    <div class="sec-h">★ THE LINE-UP</div>
+    <div class="cards">
+      <div class="card"><span class="badge live">● LIVE</span><h3>MarktBit</h3><div class="d">crypto + stock signals</div></div>
+      <div class="card"><span class="badge live">● LIVE</span><h3>PayBridge</h3><div class="d">paypal bridge · qris · va</div></div>
+      <div class="card"><span class="badge live">● LIVE</span><h3>Mosquemu</h3><div class="d">mosque mgmt · 14 langs</div></div>
+      <div class="card"><span class="badge bld">◐ 97%</span><h3>Ext-Factory</h3><div class="d">300+ chrome extensions</div></div>
+      <div class="card"><span class="badge live">● LIVE</span><h3>NutriGo</h3><div class="d">nutrition platform</div></div>
+      <div class="card"><span class="badge bld">◐ 85%</span><h3>DriveX Pro</h3><div class="d">automotive ecosystem</div></div>
+    </div>
+    <div class="more"><a href="#">ALL 18 PRODUCTS →</a></div>
+  </div>
+
+  <footer><div class="f">
+    <div><div class="b">DevProFlow — Lumina Ecosystem</div><div class="lg">© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com</div></div>
+    <div class="ok">● ALL SYSTEMS OPERATIONAL</div>
+  </div></footer>
+</div>
+<div class="tag">CONCEPT J · NEUBRUTALISM<a href="devproflow-landing-concepts-index.html">↩</a></div>
+</body>
+</html>

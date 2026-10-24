@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — Concept C · Editorial Bold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3efe7;
+  --ink:#16130e;
+  --muted:#6b655a;
+  --faint:#a29a8b;
+  --line:#d8d2c4;
+  --accent:#c2410c;
+  --accent-soft:#e05a1f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1280px;margin:0 auto;padding:0 44px}
+
+/* nav */
+nav{border-bottom:1.5px solid var(--ink)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.logo .word{font-family:'Playfair Display',serif;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.logo .tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;position:relative}
+.nav-links a:hover{color:var(--accent)}
+.btn-cta{
+  padding:10px 22px;background:var(--ink);color:var(--paper);border-radius:999px;
+  text-decoration:none;font-size:13.5px;font-weight:600;transition:.15s;
+}
+.btn-cta:hover{background:var(--accent)}
+
+/* hero */
+.hero{padding:88px 0 0;border-bottom:1.5px solid var(--ink)}
+.hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
+.est{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.live-chip{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;color:var(--accent)}
+.live-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+h1{
+  font-family:'Playfair Display',serif;font-weight:700;
+  font-size:clamp(64px,10vw,150px);line-height:.92;letter-spacing:-.02em;
+}
+h1 .ital{font-style:italic;font-weight:600;color:var(--accent)}
+h1 .thin{font-weight:500}
+.hero-bottom{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  margin-top:64px;padding:36px 0 44px;border-top:1px solid var(--line);
+}
+.hero-bottom p{font-size:16.5px;line-height:1.7;color:var(--muted);max-width:52ch}
+.hero-bottom p b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;gap:26px;align-items:center;justify-content:flex-end;align-self:center}
+.btn-big{font-family:'Playfair Display',serif;font-style:italic;font-size:19px;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:3px}
+.btn-big:hover{color:var(--accent)}
+.btn-plain{font-size:14px;color:var(--muted);text-decoration:none;font-weight:500}
+.btn-plain:hover{color:var(--ink)}
+
+/* stat band */
+.band{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1.5px solid var(--ink)}
+.band .cell{padding:34px 36px;border-right:1px solid var(--line)}
+.band .cell:last-child{border-right:none}
+.band .n{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.band .n i{font-style:italic;color:var(--accent)}
+.band .l{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:12px}
+
+/* collection — editorial list */
+.sec-title{display:flex;align-items:baseline;gap:22px;padding:80px 0 34px}
+.sec-title .no{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint);letter-spacing:.14em}
+.sec-title h2{font-family:'Playfair Display',serif;font-size:clamp(34px,4vw,54px);font-weight:700;font-style:italic;letter-spacing:-.01em}
+.sec-title .tail{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--faint)}
+.entries{border-top:1.5px solid var(--ink)}
+.entry{
+  display:grid;grid-template-columns:70px 1.1fr 1.6fr .7fr auto;gap:24px;align-items:center;
+  padding:26px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:.15s;
+}
+.entry:hover{background:#ede8dc;padding-left:18px}
+.entry .no{font-family:'Playfair Display',serif;font-style:italic;font-size:26px;color:var(--faint)}
+.entry:hover .no{color:var(--accent)}
+.entry .nm{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;letter-spacing:-.01em}
+.entry .ds{font-size:13.5px;color:var(--muted);line-height:1.5}
+.entry .st{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.entry .st.live{color:var(--accent)}
+.entry .st.build{color:var(--muted)}
+.entry .arw{font-size:22px;color:var(--faint)}
+.entry:hover .arw{color:var(--accent);transform:translateX(4px)}
+.entries-more{padding:30px 8px 90px;border-bottom:1.5px solid var(--ink)}
+.entries-more a{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--accent)}
+
+/* dark footer */
+footer{background:var(--ink);color:var(--paper)}
+.foot-in{padding:64px 0 56px}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;padding-bottom:40px;border-bottom:1px solid rgba(243,239,231,.15)}
+.foot-brand{font-family:'Playfair Display',serif;font-size:30px;font-weight:700}
+.foot-brand i{color:var(--accent-soft)}
+.foot-status{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--faint);display:flex;align-items:center;gap:9px}
+.foot-status .ok{width:8px;height:8px;border-radius:50%;background:#4ade80}
+.foot-legal{padding-top:26px;font-size:12px;color:#8f887a}
+
+.concept-tag{
+  position:fixed;bottom:18px;right:18px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;
+  background:var(--ink);border:1px solid var(--accent);color:var(--accent-soft);
+  padding:8px 14px;border-radius:8px;
+}
+.concept-tag a{color:var(--paper);text-decoration:none;margin-left:8px}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero-bottom{grid-template-columns:1fr;gap:28px}
+  .hero-cta{justify-content:flex-start}
+  .band{grid-template-columns:repeat(2,1fr)}
+  .band .cell:nth-child(2){border-right:none}
+  .entry{grid-template-columns:50px 1fr auto;grid-template-rows:auto auto}
+  .entry .ds{grid-column:2}
+  .entry .st{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#"><span class="word">DevProFlow</span><span class="tag">by Lumina Labs</span></a>
+    <div class="nav-links">
+      <a href="#collection">Collection</a>
+      <a href="#">Capabilities</a>
+      <a href="#">Journal</a>
+      <a href="#">Studio</a>
+      <a href="#">About</a>
+    </div>
+    <a class="btn-cta" href="#">Start a Project</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <span class="est">A product ecosystem — est. by Lumina Labs</span>
+      <span class="live-chip">11 LIVE IN PRODUCTION</span>
+    </div>
+    <h1><span class="thin">One core,</span><br><span class="ital">infinite products.</span></h1>
+    <div class="hero-bottom">
+      <p>Every product in the DevProFlow collection inherits the same production-hardened core — <b>auth, payments, automation, observability</b>. Eighteen platforms spanning fintech, music, community and infrastructure. Each new launch starts at enterprise baseline, not from zero.</p>
+      <div class="hero-cta">
+        <a class="btn-big" href="#collection">Browse the collection →</a>
+        <a class="btn-plain" href="#">About Lumina Labs</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="cell"><div class="n">18</div><div class="l">Products in ecosystem</div></div>
+    <div class="cell"><div class="n"><i>11</i></div><div class="l">Live in production</div></div>
+    <div class="cell"><div class="n">300+</div><div class="l">Browser extensions</div></div>
+    <div class="cell"><div class="n">24/7</div><div class="l">Automated operations</div></div>
+  </div>
+
+  <div class="sec-title" id="collection">
+    <span class="no">№ 01</span>
+    <h2>The Collection</h2>
+    <span class="tail">18 entries — updated continuously</span>
+  </div>
+
+  <div class="entries">
+    <div class="entry">
+      <span class="no">01</span>
+      <span class="nm">MarktBit</span>
+      <span class="ds">Hybrid crypto + global stock signal dashboard with smart real-time analysis.</span>
+      <span class="st live">● Live</span>
+      <span class="arw">→</span>
+    </div>
+    <div class="entry">
+      <span class="no">02</span>
+      <span class="nm">PayBridge</span>
+      <span class="ds">Top-up PayPal, withdraw to bank, pay CC-only subscriptions — QRIS, VA, e-wallet.</span>
+      <span class="st live">● Live</span>
+      <span class="arw">→</span>
+    </div>
+    <div class="entry">
+      <span class="no">03</span>
+      <span class="nm">Mosquemu</span>
+      <span class="ds">Complete digital mosque management — 14 languages, payments, role-based access.</span>
+      <span class="st live">● Live</span>
+      <span class="arw">→</span>
+    </div>
+    <div class="entry">
+      <span class="no">04</span>
+      <span class="nm">Extension Factory</span>
+      <span class="ds">Mass-production system for Chrome extensions — 300+ across 8 categories.</span>
+      <span class="st build">◐ 97%</span>
+      <span class="arw">→</span>
+    </div>
+    <div class="entry">
+      <span class="no">05</span>
+      <span class="nm">ASEAN Sportainment</span>
+      <span class="ds">Social-sports hub — padel, pickleball, food court, VIP billiards, karaoke, golf sims.</span>
+      <span class="st live">● Live</span>
+      <span class="arw">→</span>
+    </div>
+    <div class="entry">
+      <span class="no">06</span>
+      <span class="nm">NutriGo</span>
+      <span class="ds">Nutrition fulfilment & meal-planning platform for Indonesia — B2C + B2B vendor portal.</span>
+      <span class="st live">● Live</span>
+      <span class="arw">→</span>
+    </div>
+  </div>
+  <div class="entries-more"><a href="#">Read the full index — eighteen entries →</a></div>
+</div>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-top">
+      <div class="foot-brand">DevPro<i>Flow</i></div>
+      <div class="foot-status"><span class="ok"></span>ALL SYSTEMS OPERATIONAL</div>
+    </div>
+    <div class="foot-legal">© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com</div>
+  </div>
+</footer>
+
+<div class="concept-tag">CONCEPT C · EDITORIAL<a href="devproflow-landing-concepts-index.html">↩ index</a></div>
+</body>
+</html>

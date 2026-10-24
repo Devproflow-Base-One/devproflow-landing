@@ -5,10 +5,10 @@ import { useState, useEffect, useCallback } from 'react';
 /* ── Data ────────────────────────────────────────────── */
 
 const stats = [
-  { value: '14+', label: 'Products Built', sub: 'Commercial & enterprise' },
+  { value: '18', label: 'Products in Ecosystem', sub: 'One shared core' },
+  { value: '11', label: 'Live in Production', sub: 'Serving real users today' },
   { value: '300+', label: 'Browser Extensions', sub: '8 categories, production-ready' },
-  { value: '10', label: 'Industries Served', sub: 'Fintech to Infrastructure' },
-  { value: '∞', label: 'Global Reach', sub: 'Multi-region, scalable' },
+  { value: '24/7', label: 'Automated Operations', sub: 'Self-healing infrastructure' },
 ];
 
 const marqueeItems = [
@@ -64,30 +64,20 @@ const products = [
     tech: ['Next.js 14', 'React Native', 'Supabase'],
   },
   {
-    name: 'MusicVerse',
-    tagline: 'Music Marketplace',
+    name: 'DriveX Pro',
+    tagline: 'Automotive Platform',
     description:
-      'Marketplace where producers and engineers connect. Blockchain copyright protection and automatic royalty splits.',
-    icon: 'M9 18V5l12-2v13M9 9l12-2M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-3a3 3 0 11-6 0 3 3 0 016 0z',
-    status: 'Live',
-    url: 'https://musicverse.devproflow.com',
-    tech: ['Next.js 14', 'Supabase', 'Polygon', 'R2'],
-  },
-  {
-    name: 'Automotive Ecosystem',
-    tagline: 'B2C + B2B Platform',
-    description:
-      'Automotive platform with B2C vehicle marketplace and B2B fleet management. Smart marketing tools.',
-    icon: 'M5 11l1.5-4.5h11L19 11M5 11h14v6H5v-6z',
-    status: '70%',
-    url: '/coming-soon?name=Automotive+Ecosystem',
-    tech: ['Python', 'FastAPI', 'Next.js'],
+      'Enterprise automotive ecosystem — B2C marketplace, B2B fleet management, autocare service and marketing engine.',
+    icon: 'M5 11l1.5-4.5h11L19 11M5 11h14v6H5v-6zM7.5 17a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm9 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z',
+    status: '85%',
+    url: '/coming-soon?name=DriveX+Pro',
+    tech: ['Next.js', 'FastAPI', 'Multi-App'],
   },
   {
     name: 'Live Speak',
     tagline: 'Voice & Streaming Platform',
     description:
-      'Voice cloning and neural streaming. Chrome extension + Desktop + Mobile. Real-time synthesis.',
+      'Voice cloning and low-latency streaming. Chrome extension + Desktop + Mobile. Real-time synthesis.',
     icon: 'M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3z M19 11a7 7 0 01-14 0M12 18v4',
     status: 'On Hold',
     url: '/coming-soon?name=Live+Speak',
@@ -135,12 +125,12 @@ const products = [
   },
   {
     name: 'PayBridge',
-    tagline: 'PayPal Bridge for Indonesia',
+    tagline: 'PayPal Bridge',
     description:
       'Top-up PayPal, withdraw to bank, and pay CC-only subscriptions without a credit card. QRIS, VA, and e-wallet payments accepted.',
     icon: 'M3 10h18M3 14h18M7 6h10v12H7V6z',
-    status: 'Concept',
-    url: '/coming-soon?name=PayBridge',
+    status: 'Live',
+    url: 'https://paybridge.devproflow.com',
     tech: ['Next.js', 'PayPal API', 'Xendit'],
   },
   {
@@ -161,36 +151,46 @@ const products = [
     icon: 'M12 21s-7-4.35-9.5-8.5C.5 8 3 4.5 6.5 4.5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 4.5 23.5 8 21.5 12.5 19 16.65 12 21 12 21z',
     status: 'Live',
     url: 'https://nutrigo.devproflow.com',
-    tech: ['Next.js', 'FastAPI', 'AI Assistant'],
+    tech: ['Next.js', 'FastAPI', 'Smart Assistant'],
   },
   {
     name: 'The Calastia Terrace',
     tagline: 'Premium Property Showcase',
     description:
-      'Exclusive housing showcase with mini CRM, auto-campaign, virtual tour, unit comparison, mortgage simulator, and AI chat.',
+      'Exclusive housing showcase with mini CRM, auto-campaign, virtual tour, unit comparison, mortgage simulator, and smart chat.',
     icon: 'M3 12l9-9 9 9M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10',
     status: 'Live',
     url: 'https://calastia.devproflow.com',
-    tech: ['Next.js', 'i18n ID/EN', 'AI Chat'],
+    tech: ['Next.js', 'i18n ID/EN', 'Smart Chat'],
   },
   {
     name: 'ArtistForge',
     tagline: 'Artist Growth Engine',
     description:
-      'AI-powered growth and monetization engine for artists — automated content, brand-deal radar, gig booking, fan club, and copyright protection.',
+      'Automated growth and monetization engine for artists — automated content, brand-deal radar, gig booking, fan club, and copyright protection.',
     icon: 'M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z',
     status: 'Live',
     url: 'https://artistforge.devproflow.com',
-    tech: ['AI Automation', 'Booking', 'Polygon'],
+    tech: ['Smart Automation', 'Booking', 'Polygon'],
   },
   {
     name: 'LuminaFlix',
     tagline: 'Streaming Platform',
     description: 'Enterprise movie & TV series streaming platform.',
     icon: 'M6 4l14 8-14 8V4z',
-    status: '40%',
-    url: '/coming-soon?name=LuminaFlix',
+    status: 'Live',
+    url: 'https://luminaflix.devproflow.com',
     tech: ['Next.js', 'Streaming', 'Catalog'],
+  },
+  {
+    name: 'Lumina PDF Studio',
+    tagline: 'PDF Editor & Toolkit',
+    description:
+      'Full-featured PDF editor — view, annotate, forms, signatures, redaction and OCR, in the browser.',
+    icon: 'M7 3h8l4 4v14a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z',
+    status: 'Early Access',
+    url: 'https://pdfstudio.devproflow.com',
+    tech: ['Next.js', 'PDFium WASM', 'Tauri'],
   },
   {
     name: 'SewaGo',
@@ -212,36 +212,26 @@ const products = [
     url: '/coming-soon?name=Urban+Pit+Stop',
     tech: ['FastAPI', 'Next.js', 'Enterprise'],
   },
-  {
-    name: 'Lumina AI Marketplace',
-    tagline: 'Multi-Provider AI API',
-    description:
-      'OpenAI-compatible AI API marketplace — 25+ models with auto-fallback across 8 providers.',
-    icon: 'M6 9a3 3 0 100-6 3 3 0 000 6zm12 12a3 3 0 100-6 3 3 0 000 6zm-12 0a3 3 0 100-6 3 3 0 000 6zm12-12a3 3 0 100-6 3 3 0 000 6z',
-    status: '50%',
-    url: '/coming-soon?name=AI+Marketplace',
-    tech: ['Unified API', '25+ Models', 'Auto-Fallback'],
-  },
 ];
 
 const capabilities = [
   {
-    title: 'Scalable Infrastructure',
+    title: 'Shared Platform Core',
     description:
-      'High-performance infrastructure with seamless failover. Built for enterprise-grade reliability.',
+      'Authentication, payments, notifications, audit logging and observability ship with every product — built once, hardened everywhere.',
+    icon: 'M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z',
+  },
+  {
+    title: 'Self-Healing Operations',
+    description:
+      'Health checks, automatic restarts and queue-based recovery keep services alive around the clock — incidents are detected and resolved without manual intervention.',
     icon: 'M13 10V3L4 14h7v7l9-11h-7z',
   },
   {
-    title: 'Seamless Workflows',
+    title: 'Event-Driven Automation',
     description:
-      'A coordinated system where every product works together. Scalable workflows across the entire ecosystem.',
+      'Workers, schedulers and webhooks coordinate every workflow across the ecosystem — from content pipelines to transaction processing.',
     icon: 'M12 2a10 10 0 100 20 10 10 0 000-20zM12 7v5l3 3',
-  },
-  {
-    title: 'Modular Architecture',
-    description:
-      'A modular architecture with plug-and-play integrations. Add new capabilities in minutes, not months.',
-    icon: 'M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z',
   },
   {
     title: 'Enterprise Compliance',
@@ -249,10 +239,16 @@ const capabilities = [
     icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
   },
   {
-    title: 'Omnichannel Automation',
+    title: 'Omnichannel Delivery',
     description:
-      'WhatsApp, Telegram, Discord, Email, Push. Multi-channel automation with CRM integration.',
+      'Email, Telegram, WhatsApp, Discord and push — every product ships with multi-channel notifications and CRM-ready hooks.',
     icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z',
+  },
+  {
+    title: 'Zero-Trust Edge',
+    description:
+      'Cloudflare-fronted delivery with TLS everywhere, token-gated internal services, CSP headers and per-route access policy.',
+    icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
   },
 ];
 
@@ -260,7 +256,7 @@ const faqs = [
   {
     question: 'What is DevProFlow?',
     answer:
-      'DevProFlow is a product ecosystem by Lumina Labs — a collection of 14+ commercial products spanning fintech, music, community, automotive, lifestyle, and infrastructure. Every product is powered by the same proven core, ensuring enterprise-grade reliability and rapid delivery.',
+      'DevProFlow is a product ecosystem by Lumina Labs — 18 commercial products spanning fintech, music, community, automotive, lifestyle, and infrastructure. Every product inherits the same production-hardened core, ensuring enterprise-grade reliability and rapid delivery.',
   },
   {
     question: 'How does the shared core work?',
@@ -270,12 +266,7 @@ const faqs = [
   {
     question: 'Are the products production-ready?',
     answer:
-      'Several products are already deployed and serving users (MarktBit, AuroraToday, Mosquemu, MusicVerse, NutriGo). Others are in active development with clear completion percentages shown on each product card.',
-  },
-  {
-    question: 'Can I use the Lumina AI Marketplace for my own projects?',
-    answer:
-      'The Lumina AI Marketplace provides an OpenAI-compatible unified API for 25+ models with auto-fallback across 8 providers. It is currently in development — contact hello@devproflow.com for early access.',
+      'Eleven products are live in production today — MarktBit, Mosquemu, AuroraToday, ASEAN Bakery, ASEAN Sportainment, Lumina Webmail, NutriGo, The Calastia Terrace, ArtistForge, PayBridge and LuminaFlix. The rest are in active development with completion percentages shown on each card.',
   },
   {
     question: 'What industries does DevProFlow serve?',
@@ -286,6 +277,11 @@ const faqs = [
     question: 'Is DevProFlow open source?',
     answer:
       'DevProFlow is a commercial product ecosystem. Some components and tools may be open-sourced in the future. Contact us at hello@devproflow.com for partnership or licensing inquiries.',
+  },
+  {
+    question: 'Can DevProFlow build something for us?',
+    answer:
+      'Yes — DevProFlow Studio is our engineering services arm. We deliver automation, integrations and infrastructure under fixed-scope engagements, operated to production standard. See devproflow.com/freelance or email hello@devproflow.com.',
   },
 ];
 
@@ -317,8 +313,17 @@ function ProductIcon({ path, className }: { path: string; className: string }) {
   );
 }
 
+const navLinks = [
+  { href: '#products', label: 'Products' },
+  { href: '#capabilities', label: 'Capabilities' },
+  { href: '#stack', label: 'Tech Stack' },
+  { href: '/about', label: 'About' },
+  { href: '/freelance', label: 'Services' },
+];
+
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -329,7 +334,7 @@ function Nav() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-black/80 backdrop-blur-xl border-b border-[#292d30]' : 'bg-transparent'
+        scrolled || open ? 'bg-black/90 backdrop-blur-xl border-b border-[#292d30]' : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -340,31 +345,63 @@ function Nav() {
           <span className="text-sm font-bold tracking-tight text-white">DevProFlow</span>
         </a>
         <div className="hidden md:flex items-center gap-8 text-sm text-[#a1a4a5]">
-          <a href="#products" className="hover:text-white transition-colors">
-            Products
-          </a>
-          <a href="#capabilities" className="hover:text-white transition-colors">
-            Capabilities
-          </a>
-          <a href="#stack" className="hover:text-white transition-colors">
-            Tech Stack
-          </a>
-          <a href="/about" className="hover:text-white transition-colors">
-            About
-          </a>
+          {navLinks.map((l) => (
+            <a key={l.href} href={l.href} className="hover:text-white transition-colors">
+              {l.label}
+            </a>
+          ))}
         </div>
         <div className="flex items-center gap-3">
           <a
-            href="/products"
-            className="hidden sm:block text-xs text-[#6e727a] hover:text-white transition-colors"
+            href="/freelance"
+            className="hidden sm:inline-flex btn-white-pill text-xs !py-2 !px-4"
           >
-            All Products
+            Start a Project
           </a>
-          <a href="/about" className="btn-ghost text-xs">
-            About
-          </a>
+          <button
+            onClick={() => setOpen(!open)}
+            className="md:hidden w-9 h-9 rounded-lg border border-[#292d30] bg-[#0a0a0c] flex items-center justify-center"
+            aria-label="Toggle menu"
+          >
+            <svg
+              className="w-4 h-4 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+            >
+              {open ? (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
+      {open && (
+        <div className="md:hidden border-t border-[#292d30] bg-black/95 backdrop-blur-xl">
+          <div className="px-4 py-4 flex flex-col gap-1">
+            {navLinks.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="text-sm text-[#a1a4a5] hover:text-white py-2.5 px-2 rounded-lg hover:bg-white/5 transition-colors"
+              >
+                {l.label}
+              </a>
+            ))}
+            <a
+              href="/freelance"
+              onClick={() => setOpen(false)}
+              className="btn-white-pill text-xs text-center mt-2 !py-2.5"
+            >
+              Start a Project
+            </a>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }
@@ -372,6 +409,8 @@ function Nav() {
 function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+      <div className="absolute inset-0 hero-grid opacity-40" />
+      <div className="absolute inset-0 noise-overlay" />
       <div className="absolute inset-0 spotlight-halo opacity-30" />
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-[#9281f7]/8 blur-[150px] animate-glow-pulse" />
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
@@ -379,18 +418,20 @@ function Hero() {
           <span className="inline-block w-2 h-2 rounded-full bg-[#3ad389] animate-pulse" />
           <span className="font-mono-label">ecosystem.live</span>
           <span className="text-[#464a4d]">·</span>
-          <span>14+ products · 300+ extensions</span>
+          <span>11 products in production · 18 shipped</span>
         </div>
         <h1 className="text-5xl sm:text-7xl lg:text-8xl font-serif-display tracking-tight mb-6 animate-fade-up text-[#fcfdff]">
-          Built to lead.
+          One core.
           <br />
-          <span className="text-iris">Born for scale.</span>
+          <span className="text-iris">Infinite products.</span>
         </h1>
         <p
           className="text-base sm:text-xl text-[#a1a4a5] max-w-2xl mx-auto leading-relaxed mb-10 animate-fade-up"
           style={{ animationDelay: '0.1s' }}
         >
-          An all-in-one product ecosystem — powered by a high-performance core.
+          DevProFlow is a product ecosystem by Lumina Labs — every product inherits the
+          same hardened core: auth, payments, automation and observability. Ten platforms
+          already run on it in production.
         </p>
         <div
           className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up"
@@ -435,6 +476,33 @@ function Hero() {
         >
           <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
         </svg>
+      </div>
+    </section>
+  );
+}
+
+function PulseStrip() {
+  const pulse = [
+    { label: 'Live in production', value: 11, color: 'bg-[#3ad389]' },
+    { label: 'In active build', value: 6, color: 'bg-[#ffca16]' },
+    { label: 'On hold', value: 1, color: 'bg-[#6e727a]' },
+  ];
+  return (
+    <section className="relative border-b border-[#292d30] bg-[#050506]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10">
+        <div className="flex items-center gap-2 font-mono-label text-[11px] uppercase tracking-[0.2em] text-[#464a4d]">
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#3ad389] animate-pulse" />
+          Ecosystem pulse
+        </div>
+        <div className="flex items-center gap-6 sm:gap-10">
+          {pulse.map((p) => (
+            <div key={p.label} className="flex items-center gap-2.5">
+              <span className={`inline-block w-2 h-2 rounded-full ${p.color}`} />
+              <span className="text-lg font-semibold text-white">{p.value}</span>
+              <span className="text-xs text-[#6e727a]">{p.label}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -491,7 +559,7 @@ function CoverflowCarousel() {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#292d30] bg-[#0a0a0c] text-xs text-[#a1a4a5] mb-4">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#9281f7]" />
-            <span className="font-mono-label">The Collection</span>
+            <span className="font-mono-label">01 — The Collection</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-serif-display tracking-tight mb-4 text-[#fcfdff]">
             Explore the <span className="text-iris">ecosystem</span>
@@ -604,6 +672,21 @@ function CoverflowCarousel() {
                     ))}
                   </div>
 
+                  {product.status.endsWith('%') && (
+                    <div className="mb-2">
+                      <div className="flex items-center justify-between text-[10px] font-mono-label text-[#6e727a] mb-1.5">
+                        <span>build progress</span>
+                        <span>{product.status}</span>
+                      </div>
+                      <div className="h-1 rounded-full bg-[#1a1d20] overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#9281f7] to-[#3ad389] transition-all duration-700"
+                          style={{ width: product.status }}
+                        />
+                      </div>
+                    </div>
+                  )}
+
                   <div className="absolute bottom-6 left-6 right-6">
                     <div className="flex items-center gap-1 text-xs text-iris">
                       <span>{isActive ? 'Visit' : '—'}</span>
@@ -652,13 +735,14 @@ function Capabilities() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#292d30] bg-[#0a0a0c] text-xs text-[#a1a4a5] mb-4">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#9281f7]" />
-            Platform Capabilities
+            02 — Platform Capabilities
           </div>
           <h2 className="text-3xl sm:text-5xl font-serif-display tracking-tight mb-4 text-[#fcfdff]">
             Engineered for <span className="text-iris">scale and resilience</span>
           </h2>
           <p className="text-[#a1a4a5] text-sm sm:text-base max-w-2xl mx-auto">
-            Every product is powered by the same proven core.
+            Every product inherits the same production-hardened core — so each new
+            launch starts at enterprise baseline, not from zero.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -681,6 +765,50 @@ function Capabilities() {
   );
 }
 
+function ServicesBand() {
+  return (
+    <section className="relative py-20 border-b border-[#292d30]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="rounded-2xl border border-[#292d30] bg-gradient-to-br from-[#0a0a0c] to-[#101014] p-10 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="max-w-2xl">
+            <div className="font-mono-label text-[11px] text-iris uppercase tracking-[0.2em] mb-3">
+              DevProFlow Studio — engineering services
+            </div>
+            <h3 className="text-2xl sm:text-4xl font-serif-display tracking-tight text-[#fcfdff] mb-3">
+              The same engineering, <span className="text-iris">for your business</span>
+            </h3>
+            <p className="text-sm sm:text-base text-[#a1a4a5] leading-relaxed">
+              Process automation, smart conversational systems, cloud infrastructure and data
+              pipelines — delivered under fixed-scope engagements and operated to the
+              standard of our own production fleet.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row lg:flex-col gap-3 flex-shrink-0">
+            <a href="/freelance" className="btn-white-pill inline-flex items-center gap-2">
+              View Services
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+            <a
+              href="mailto:hello@devproflow.com?subject=Engineering%20engagement"
+              className="btn-ghost inline-flex items-center justify-center text-xs"
+            >
+              hello@devproflow.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function TechStack() {
   return (
     <section id="stack" className="relative py-24 scroll-mt-16">
@@ -688,7 +816,7 @@ function TechStack() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#292d30] bg-[#0a0a0c] text-xs text-[#a1a4a5] mb-4">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#9281f7]" />
-            Tech Stack
+            03 — Tech Stack
           </div>
           <h2 className="text-3xl sm:text-5xl font-serif-display tracking-tight mb-4 text-[#fcfdff]">
             Powered by <span className="text-iris">modern tools</span>
@@ -729,7 +857,7 @@ function FAQ() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#292d30] bg-[#0a0a0c] text-xs text-[#a1a4a5] mb-4">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#9281f7]" />
-            <span className="font-mono-label">Questions? Answers.</span>
+            <span className="font-mono-label">04 — Questions? Answers.</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-serif-display tracking-tight mb-4 text-[#fcfdff]">
             Frequently asked <span className="text-iris">questions</span>
@@ -808,31 +936,77 @@ function CTA() {
 }
 
 function Footer() {
+  const cols = [
+    {
+      title: 'Ecosystem',
+      links: [
+        { label: 'All Products', href: '/products' },
+        { label: 'Live Platforms', href: '/#products' },
+        { label: 'Capabilities', href: '/#capabilities' },
+      ],
+    },
+    {
+      title: 'Studio',
+      links: [
+        { label: 'Engineering Services', href: '/freelance' },
+        { label: 'Start a Project', href: 'mailto:hello@devproflow.com?subject=Project%20inquiry' },
+        { label: 'About Lumina Labs', href: '/about' },
+      ],
+    },
+    {
+      title: 'Legal',
+      links: [
+        { label: 'Privacy', href: '/privacy' },
+        { label: 'Data Deletion', href: '/delete-data' },
+        { label: 'Contact', href: 'mailto:hello@devproflow.com' },
+      ],
+    },
+  ];
   return (
-    <footer className="relative border-t border-[#292d30] py-12">
+    <footer className="relative border-t border-[#292d30] pt-14 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg border border-[#292d30] bg-[#0a0a0c] flex items-center justify-center">
-              <span className="text-sm font-bold text-white">D</span>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+          <div className="col-span-2">
+            <div className="flex items-center gap-2.5 mb-4">
+              <div className="w-8 h-8 rounded-lg border border-[#292d30] bg-[#0a0a0c] flex items-center justify-center">
+                <span className="text-sm font-bold text-white">D</span>
+              </div>
+              <div>
+                <div className="text-sm font-bold text-white">DevProFlow</div>
+                <div className="text-xs text-[#6e727a]">Lumina Ecosystem</div>
+              </div>
             </div>
-            <div>
-              <div className="text-sm font-bold text-white">DevProFlow</div>
-              <div className="text-xs text-[#6e727a]">Lumina Ecosystem</div>
+            <p className="text-xs text-[#6e727a] leading-relaxed max-w-xs">
+              A product ecosystem on a shared, production-hardened core — built,
+              deployed and operated by Lumina Labs.
+            </p>
+          </div>
+          {cols.map((c) => (
+            <div key={c.title}>
+              <div className="font-mono-label text-[10px] uppercase tracking-[0.2em] text-[#464a4d] mb-4">
+                {c.title}
+              </div>
+              <ul className="space-y-2.5">
+                {c.links.map((l) => (
+                  <li key={l.label}>
+                    <a
+                      href={l.href}
+                      className="text-xs text-[#6e727a] hover:text-white transition-colors"
+                    >
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-          <div className="flex items-center gap-6 text-xs text-[#6e727a]">
-            <a href="/products" className="hover:text-white transition-colors">
-              Products
-            </a>
-            <a href="/about" className="hover:text-white transition-colors">
-              About
-            </a>
-            <a href="https://www.devproflow.com" className="hover:text-white transition-colors">
-              Website
-            </a>
-          </div>
+          ))}
+        </div>
+        <div className="border-t border-[#1a1d20] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="text-xs text-[#464a4d]">© 2026 Lumina Labs · devproflow.com</div>
+          <div className="flex items-center gap-2 text-[10px] font-mono-label text-[#464a4d]">
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#3ad389]" />
+            all systems operational
+          </div>
         </div>
       </div>
     </footer>
@@ -844,9 +1018,11 @@ export default function Home() {
     <main className="min-h-screen bg-black text-white">
       <Nav />
       <Hero />
+      <PulseStrip />
       <Marquee />
       <CoverflowCarousel />
       <Capabilities />
+      <ServicesBand />
       <TechStack />
       <FAQ />
       <CTA />

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — Concept W · Y2K Chrome</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2b45;--mut:#7a7a99;--sil:#e8e8f2;--irid:linear-gradient(115deg,#a8c0ff,#f7b8ff 30%,#b8ffd9 60%,#fff3a8)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100vh;color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:linear-gradient(180deg,#dcdcf0 0%,#eef 40%,#d5d5ec 100%);
+}
+.sparkle{position:fixed;pointer-events:none;z-index:1;color:#fff;text-shadow:0 0 10px #b8c8ff,0 0 20px #f7b8ff;font-size:20px;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+.wrap{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:0 32px}
+.mono{font-family:'JetBrains Mono',monospace}
+.chrome{
+  background:linear-gradient(180deg,#fff 0%,#c9c9e8 38%,#8f8fc0 50%,#e5e5ff 62%,#a5a5d0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(43,43,69,.4));
+}
+.gel{border-radius:999px;border:1px solid rgba(255,255,255,.9);background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(220,220,245,.65));box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(90,90,160,.2);backdrop-filter:blur(8px)}
+
+nav{padding:20px 0}
+.nav-in{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .orb{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#a8c0ff 45%,#7a7ad0 80%,#5a5aa8);box-shadow:inset 0 -3px 6px rgba(80,80,160,.5),0 4px 12px rgba(90,90,160,.35)}
+.logo .w{font-weight:900;font-size:19px;letter-spacing:-.02em;font-style:italic}
+.logo .w em{font-style:italic}
+.nav-links{display:flex;gap:8px}
+.nav-links a{padding:9px 18px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;background:linear-gradient(180deg,#fff,#dcdcf5);border:1px solid rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(90,90,160,.18)}
+.nav-links a:hover{background:linear-gradient(180deg,#fff,#c8f0ff)}
+.nav-links a.cta{background:var(--irid)}
+
+.hero{text-align:center;padding:90px 0 70px}
+.badge-y{display:inline-flex;align-items:center;gap:8px;padding:9px 22px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.14em;color:#7a4a9e}
+h1{font-size:clamp(52px,8vw,108px);font-weight:900;letter-spacing:-.03em;line-height:.98;font-style:italic}
+.hero p{max-width:540px;margin:28px auto 0;font-size:16.5px;line-height:1.75;color:var(--mut);font-weight:500}
+.hero p b{color:var(--ink)}
+.cta{display:flex;gap:14px;justify-content:center;margin-top:38px}
+.btn-a{padding:16px 34px;border-radius:999px;background:var(--irid);color:var(--ink);font-weight:800;font-size:15px;text-decoration:none;border:1px solid #fff;box-shadow:0 10px 30px rgba(180,150,255,.5);font-style:italic}
+.btn-a:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(180,150,255,.7)}
+.btn-b{padding:16px 34px;border-radius:999px;background:linear-gradient(180deg,#fff,#dcdcf5);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;border:1px solid #fff;box-shadow:0 8px 22px rgba(90,90,160,.2)}
+
+.pearls{display:flex;justify-content:center;gap:18px;margin-top:64px;flex-wrap:wrap}
+.pearl{width:150px;height:150px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 32% 26%,#fff,#e8e8ff 40%,#b8b8e8 75%,#9a9ad0);
+  box-shadow:inset 0 -8px 18px rgba(90,90,160,.3),0 12px 30px rgba(90,90,160,.3)}
+.pearl .n{font-size:32px;font-weight:900;font-style:italic;color:var(--ink)}
+.pearl .l{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;margin-top:4px}
+
+.sec{padding:50px 0 20px;text-align:center}
+.sec .kick{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.2em;color:#7a4a9e}
+.sec h2{font-size:36px;font-weight:900;font-style:italic;letter-spacing:-.02em;margin-top:10px}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;text-align:left}
+.dc{border-radius:28px;padding:24px;transition:.2s}
+.dc:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 18px 44px rgba(120,120,200,.35)}
+.dc .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.dc .gem{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#c8d8ff 45%,#8f8fd0);box-shadow:inset 0 -3px 6px rgba(90,90,160,.4)}
+.dc .badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.1em;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.8)}
+.dc .badge.live{color:#0e7a50}
+.dc .badge.bld{color:#9a6a10}
+.dc h3{font-size:20px;font-weight:800;font-style:italic}
+.dc .d{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--mut);margin-top:6px}
+.more{padding:34px 0 70px}
+.more a{display:inline-block;padding:14px 32px;border-radius:999px;background:var(--irid);color:var(--ink);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;letter-spacing:.08em;text-decoration:none;border:1px solid #fff;box-shadow:0 10px 28px rgba(180,150,255,.45)}
+
+footer{padding:0 0 46px}
+.f{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:22px 30px}
+.f .b{font-weight:900;font-style:italic}
+.f .lg{font-size:12px;color:var(--mut);margin-top:4px}
+.f .st{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#0e7a50}
+.tag{position:fixed;bottom:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;background:rgba(255,255,255,.85);border:1px solid #c8b8ff;color:#7a4a9e;padding:8px 12px;border-radius:999px;backdrop-filter:blur(8px)}
+.tag a{color:var(--ink);text-decoration:none;margin-left:8px}
+@media(max-width:860px){.nav-links{display:none}.deck{grid-template-columns:1fr}.pearl{width:130px;height:130px}}
+</style>
+</head>
+<body>
+<span class="sparkle" style="top:14%;left:8%">✦</span>
+<span class="sparkle" style="top:22%;right:10%;animation-delay:.8s">✧</span>
+<span class="sparkle" style="top:55%;left:4%;animation-delay:1.4s">✦</span>
+<span class="sparkle" style="top:70%;right:6%;animation-delay:.4s">✧</span>
+<span class="sparkle" style="top:38%;left:46%;animation-delay:2s">✦</span>
+
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#"><span class="orb"></span><span class="w"><em>devproflow_2k</em></span></a>
+  <div class="nav-links"><a href="#d">products</a><a href="#">studio</a><a href="#">about</a><a class="cta" href="#">✦ start!</a></div>
+</div></nav>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="badge-y gel">◈ 11 PRODUCTS ONLINE · EST 2025 ◈</span>
+    <h1><span class="chrome">ONE CORE.</span><br>infinite products</h1>
+    <p>devproflow is a product ecosystem by <b>lumina labs</b> — eighteen platforms on one hardened core. auth. payments. automation. <b>observability. welcome 2 the future.</b></p>
+    <div class="cta"><a class="btn-a" href="#d">enter the ecosystem ✦</a><a class="btn-b" href="#">about_us.html</a></div>
+    <div class="pearls">
+      <div class="pearl"><div class="n">18</div><div class="l">Products</div></div>
+      <div class="pearl"><div class="n">11</div><div class="l">Live</div></div>
+      <div class="pearl"><div class="n">300+</div><div class="l">Extensions</div></div>
+      <div class="pearl"><div class="n">24/7</div><div class="l">Ops</div></div>
+    </div>
+  </section>
+
+  <div class="sec" id="d">
+    <div class="kick">✧ product zone ✧</div>
+    <h2 class="chrome">browse the set</h2>
+    <div class="deck">
+      <div class="dc gel"><div class="top"><span class="gem"></span><span class="badge live">● LIVE</span></div><h3>marktbit</h3><div class="d">crypto + stock signals</div></div>
+      <div class="dc gel"><div class="top"><span class="gem"></span><span class="badge live">● LIVE</span></div><h3>paybridge</h3><div class="d">paypal bridge · qris</div></div>
+      <div class="dc gel"><div class="top"><span class="gem"></span><span class="badge live">● LIVE</span></div><h3>mosquemu</h3><div class="d">mosque mgmt · 14 langs</div></div>
+      <div class="dc gel"><div class="top"><span class="gem"></span><span class="badge bld">◐ 97%</span></div><h3>ext_factory</h3><div class="d">300+ chrome extensions</div></div>
+      <div class="dc gel"><div class="top"><span class="gem"></span><span class="badge live">● LIVE</span></div><h3>nutrigo</h3><div class="d">nutrition platform</div></div>
+      <div class="dc gel"><div class="top"><span class="gem"></span><span class="badge bld">◐ 85%</span></div><h3>drivex_pro</h3><div class="d">automotive ecosystem</div></div>
+    </div>
+    <div class="more"><a href="#">view all 18 →</a></div>
+  </div>
+
+  <footer><div class="f gel">
+    <div><div class="b">devproflow_2k</div><div class="lg">© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com</div></div>
+    <div class="st">✦ ALL SYSTEMS OPERATIONAL</div>
+  </div></footer>
+</div>
+<div class="tag">CONCEPT W · Y2K<a href="devproflow-landing-concepts-index.html">↩</a></div>
+</body>
+</html>

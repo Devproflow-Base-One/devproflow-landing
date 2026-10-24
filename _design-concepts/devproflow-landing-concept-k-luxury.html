@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — Concept K · Luxury Gold</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0b09;--gold:#c9a86a;--gold-dim:#8a744a;--ink:#e9e4d8;--mut:#9a927f;--line:rgba(201,168,106,.22)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1160px;margin:0 auto;padding:0 40px}
+
+nav{border-bottom:1px solid var(--line)}
+.nav-in{display:flex;justify-content:space-between;align-items:center;height:84px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.logo .m{width:34px;height:34px;border:1px solid var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold)}
+.logo .w{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.nav-links{display:flex;gap:34px}
+.nav-links a{color:var(--mut);text-decoration:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+.nav-links a:hover{color:var(--gold)}
+.btn-g{border:1px solid var(--gold);color:var(--gold);padding:11px 26px;text-decoration:none;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;transition:.25s}
+.btn-g:hover{background:var(--gold);color:var(--bg)}
+
+.hero{padding:120px 0 100px;text-align:center;position:relative}
+.hero::before{content:"";position:absolute;top:0;left:50%;width:1px;height:60px;background:linear-gradient(var(--gold),transparent)}
+.eyebrow{font-size:11.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:44px}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,7.5vw,110px);font-weight:400;line-height:1.02;letter-spacing:.01em}
+h1 i{color:var(--gold);font-weight:500}
+.rule{display:flex;align-items:center;justify-content:center;gap:18px;margin:44px 0}
+.rule::before,.rule::after{content:"";width:120px;height:1px;background:var(--line)}
+.rule i{color:var(--gold);font-style:normal;font-size:13px;letter-spacing:.3em;font-family:'JetBrains Mono',monospace}
+.hero p{max-width:600px;margin:0 auto;font-size:16px;line-height:1.9;color:var(--mut)}
+.hero p b{color:var(--ink);font-weight:500}
+.cta{margin-top:50px;display:flex;gap:22px;justify-content:center}
+.btn-s{padding:16px 40px;background:var(--gold);color:var(--bg);text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.btn-s:hover{background:var(--ink)}
+.btn-t{padding:16px 40px;color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.btn-t:hover{border-color:var(--gold);color:var(--gold)}
+
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fg{padding:44px 20px;text-align:center;border-right:1px solid var(--line)}
+.fg:last-child{border-right:none}
+.fg .n{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:400;color:var(--ink)}
+.fg .n.g{color:var(--gold);font-style:italic}
+.fg .l{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-top:12px}
+
+.coll{padding:90px 0 20px;text-align:center}
+.coll .kick{font-size:11px;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+.coll h2{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:400;font-style:italic}
+.prow{
+  display:grid;grid-template-columns:80px 1fr auto;gap:30px;align-items:center;
+  padding:30px 0;border-bottom:1px solid var(--line);text-align:left;transition:.25s;
+}
+.prow:first-of-type{border-top:1px solid var(--line);margin-top:44px}
+.prow:hover{padding-left:12px}
+.prow .no{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;color:var(--gold-dim)}
+.prow .nm{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;letter-spacing:.02em}
+.prow .ds{font-size:13px;color:var(--mut);margin-top:4px;letter-spacing:.04em}
+.prow .st{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+.prow .st.live{color:var(--gold)}
+.coll-more{padding:40px 0 90px}
+.coll-more a{color:var(--gold);text-decoration:none;font-size:12px;letter-spacing:.28em;text-transform:uppercase;border-bottom:1px solid var(--gold-dim);padding-bottom:4px}
+
+footer{border-top:1px solid var(--line);padding:50px 0 60px;text-align:center}
+.f-b{font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.f-l{font-size:11.5px;letter-spacing:.08em;color:var(--mut)}
+.f-s{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:var(--gold);margin-top:20px}
+.tag{position:fixed;bottom:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--bg);border:1px solid var(--gold);color:var(--gold);padding:8px 12px}
+.tag a{color:var(--ink);text-decoration:none;margin-left:8px}
+@media(max-width:860px){.nav-links{display:none}.figs{grid-template-columns:repeat(2,1fr)}.fg{border-bottom:1px solid var(--line)}.prow{grid-template-columns:50px 1fr auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#"><span class="m">D</span><span class="w">DevProFlow</span></a>
+  <div class="nav-links"><a href="#c">Collection</a><a href="#">Atelier</a><a href="#">Maison</a><a href="#">Contact</a></div>
+  <a class="btn-g" href="#">Commission</a>
+</div></nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">The Lumina Collection · Est. 2025</div>
+    <h1>One foundation.<br><i>Eighteen instruments.</i></h1>
+    <div class="rule"><i>EST · MMXXVI</i></div>
+    <p>Each piece in the collection is built upon a single, production-hardened core — <b>authentication, payments, automation, observability</b>. Eleven instruments currently in service.</p>
+    <div class="cta">
+      <a class="btn-s" href="#c">View the Collection</a>
+      <a class="btn-t" href="#">The Maison</a>
+    </div>
+  </section>
+
+  <div class="figs">
+    <div class="fg"><div class="n">18</div><div class="l">Pieces</div></div>
+    <div class="fg"><div class="n g">11</div><div class="l">In service</div></div>
+    <div class="fg"><div class="n">300+</div><div class="l">Extensions</div></div>
+    <div class="fg"><div class="n">24/7</div><div class="l">Attendance</div></div>
+  </div>
+
+  <div class="coll" id="c">
+    <div class="kick">№ 1 — The Collection</div>
+    <h2>Selected Works</h2>
+    <div class="prow"><span class="no">i.</span><div><div class="nm">MarktBit</div><div class="ds">Crypto & equity signal instrumentation</div></div><span class="st live">In Service</span></div>
+    <div class="prow"><span class="no">ii.</span><div><div class="nm">PayBridge</div><div class="ds">PayPal bridge — QRIS, VA, e-wallet settlement</div></div><span class="st live">In Service</span></div>
+    <div class="prow"><span class="no">iii.</span><div><div class="nm">Mosquemu</div><div class="ds">Digital mosque administration, fourteen languages</div></div><span class="st live">In Service</span></div>
+    <div class="prow"><span class="no">iv.</span><div><div class="nm">Extension Factory</div><div class="ds">Three hundred Chrome instruments, eight classes</div></div><span class="st">97% Complete</span></div>
+    <div class="prow"><span class="no">v.</span><div><div class="nm">NutriGo</div><div class="ds">Nutrition fulfilment & meal planning, Indonesia</div></div><span class="st live">In Service</span></div>
+    <div class="prow"><span class="no">vi.</span><div><div class="nm">DriveX Pro</div><div class="ds">Automotive ecosystem — B2C, fleet, autocare</div></div><span class="st">85% Complete</span></div>
+    <div class="coll-more"><a href="#">THE COMPLETE COLLECTION — XVIII PIECES →</a></div>
+  </div>
+
+  <footer>
+    <div class="f-b">DevProFlow</div>
+    <div class="f-l">© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com</div>
+    <div class="f-s">— ALL SYSTEMS OPERATIONAL —</div>
+  </footer>
+</div>
+<div class="tag">CONCEPT K · LUXURY<a href="devproflow-landing-concepts-index.html">↩</a></div>
+</body>
+</html>

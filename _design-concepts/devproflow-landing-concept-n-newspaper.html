@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevProFlow — Concept N · Broadsheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,500;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4efe3;--ink:#191512;--mut:#6d6455;--line:#c9c0ab;--red:#8f1d1d}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1140px;margin:0 auto;padding:0 36px}
+
+/* masthead */
+.mast{padding:26px 0 0;text-align:center}
+.mast .top{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;color:var(--mut);border-bottom:1px solid var(--ink);padding-bottom:10px}
+.mast h1.mh{font-family:'Playfair Display',serif;font-size:clamp(48px,7vw,92px);font-weight:900;letter-spacing:-.01em;padding:18px 0 12px;line-height:1}
+.mast .sub{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:8px 0;letter-spacing:.06em}
+.mast .sub b{color:var(--red)}
+
+.navrow{display:flex;justify-content:center;gap:0;border-bottom:1px solid var(--ink)}
+.navrow a{padding:12px 26px;color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border-right:1px solid var(--line)}
+.navrow a:first-child{border-left:1px solid var(--line)}
+.navrow a:hover{background:var(--ink);color:var(--paper)}
+
+/* headline block */
+.lede{display:grid;grid-template-columns:1.9fr 1fr;gap:36px;padding:44px 0;border-bottom:1px solid var(--ink)}
+.lede .hl .kick{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--red);text-transform:uppercase;margin-bottom:16px}
+.lede .hl h2{font-family:'Playfair Display',serif;font-size:clamp(38px,4.6vw,60px);font-weight:800;line-height:1.02;letter-spacing:-.015em}
+.lede .hl h2 i{font-style:italic;font-weight:700;color:var(--red)}
+.lede .hl .by{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mut);margin:18px 0;letter-spacing:.1em}
+.lede .hl p{font-size:15.5px;line-height:1.8;color:#3a342b;column-count:2;column-gap:28px;column-rule:1px solid var(--line);text-align:justify}
+.lede .hl p::first-letter{font-family:'Playfair Display',serif;font-size:52px;font-weight:800;float:left;line-height:.8;padding:4px 10px 0 0;color:var(--red)}
+.lede .side{border-left:1px solid var(--line);padding-left:28px}
+.lede .side .box{border:1px solid var(--ink);padding:18px;margin-bottom:16px}
+.lede .side .box .t{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.lede .side .box .n{font-family:'Playfair Display',serif;font-size:34px;font-weight:800;line-height:1}
+.lede .side .box .l{font-size:11.5px;color:var(--mut);margin-top:6px}
+.lede .side .cta{display:block;text-align:center;background:var(--ink);color:var(--paper);padding:14px;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.lede .side .cta:hover{background:var(--red)}
+
+/* classifieds */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;padding:40px 0 18px;border-bottom:3px double var(--ink)}
+.sec-h h3{font-family:'Playfair Display',serif;font-size:30px;font-weight:800;font-style:italic}
+.sec-h span{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--mut)}
+.classifieds{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--ink)}
+.ad{border:1px solid var(--line);border-top:none;margin:0 -0.5px;padding:22px;transition:.15s}
+.ad:hover{background:#ece5d3}
+.ad .cat{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.2em;color:var(--red);text-transform:uppercase;margin-bottom:12px}
+.ad h4{font-family:'Playfair Display',serif;font-size:21px;font-weight:800;margin-bottom:6px}
+.ad p{font-size:12.5px;line-height:1.6;color:var(--mut)}
+.ad .st{margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em}
+.ad .st.live{color:var(--red);font-weight:600}
+.more{padding:24px 0 60px;text-align:center}
+.more a{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink)}
+
+footer{border-top:3px double var(--ink);padding:26px 0 40px;text-align:center}
+footer .fb{font-family:'Playfair Display',serif;font-weight:800;font-size:18px}
+footer .fl{font-size:11.5px;color:var(--mut);margin-top:8px}
+footer .fs{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--mut);margin-top:14px}
+footer .fs b{color:var(--red)}
+.tag{position:fixed;bottom:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--ink);color:var(--paper);padding:8px 12px}
+.tag a{color:#ffd166;text-decoration:none;margin-left:8px}
+@media(max-width:860px){.lede{grid-template-columns:1fr}.lede .hl p{column-count:1}.lede .side{border-left:none;padding-left:0}.classifieds{grid-template-columns:1fr}.navrow a{padding:12px 14px;font-size:10.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mast">
+    <div class="top"><span>VOL. II — № 18</span><span>devproflow.com</span><span>PRICE: FREE</span></div>
+    <h1 class="mh">The DevProFlow Gazette</h1>
+    <div class="sub"><span>LUMINA LABS PUBLISHING CO.</span><span><b>◉ LATE EDITION — 11 PLATFORMS LIVE</b></span><span>EST. 2025</span></div>
+  </div>
+  <div class="navrow"><a href="#ads">The Collection</a><a href="#">Capabilities</a><a href="#">The Studio</a><a href="#">About the House</a></div>
+
+  <section class="lede">
+    <div class="hl">
+      <div class="kick">SPECIAL REPORT — TECHNOLOGY DESK</div>
+      <h2>One core.<br><i>Infinite products,</i><br>say engineers.</h2>
+      <div class="by">BY THE LUMINA STAFF · PUBLISHED CONTINUOUSLY SINCE 2025</div>
+      <p>DevProFlow, the product ecosystem operated by Lumina Labs, confirmed today that every one of its eighteen commercial products now ships upon a shared, production-hardened core — authentication, payments, automation and observability among the provisions. Eleven platforms are reported live in production, serving real users across fintech, community, automotive and beyond. Observers note the approach allows each new launch to commence at enterprise baseline rather than from zero — a development described by one analyst as "products built the way infrastructure is built."</p>
+    </div>
+    <div class="side">
+      <div class="box"><div class="t">Ecosystem Ledger</div><div class="n">18 <span style="font-size:16px">products</span></div><div class="l">catalogued to date</div></div>
+      <div class="box"><div class="t">In Production</div><div class="n" style="color:var(--red)">11 <span style="font-size:16px">live</span></div><div class="l">serving real users today</div></div>
+      <div class="box"><div class="t">Extensions</div><div class="n">300+</div><div class="l">across eight categories</div></div>
+      <a class="cta" href="#ads">READ THE COLLECTION →</a>
+    </div>
+  </section>
+
+  <div class="sec-h" id="ads"><h3>The Collection — Notices</h3><span>18 ENTRIES · UPDATED DAILY</span></div>
+  <div class="classifieds">
+    <div class="ad"><div class="cat">Fintech · Signals</div><h4>MarktBit</h4><p>Hybrid signal dashboard — real-time crypto and global equity intelligence. Now serving subscribers.</p><div class="st live">● NOW IN PRODUCTION</div></div>
+    <div class="ad"><div class="cat">Payments</div><h4>PayBridge</h4><p>Top-up PayPal, withdraw to bank, pay CC-only subscriptions — QRIS, VA and e-wallet accepted.</p><div class="st live">● NOW IN PRODUCTION</div></div>
+    <div class="ad"><div class="cat">Community</div><h4>Mosquemu</h4><p>Complete digital mosque management — fourteen languages, secure payments, role-based access.</p><div class="st live">● NOW IN PRODUCTION</div></div>
+    <div class="ad"><div class="cat">Extensions</div><h4>Extension Factory</h4><p>Mass-production line for Chrome extensions — three hundred units across eight categories.</p><div class="st">◐ 97% COMPLETE</div></div>
+    <div class="ad"><div class="cat">Nutrition</div><h4>NutriGo</h4><p>Nutrition fulfilment and meal-planning for Indonesia — consumer app plus B2B vendor portal.</p><div class="st live">● NOW IN PRODUCTION</div></div>
+    <div class="ad"><div class="cat">Automotive</div><h4>DriveX Pro</h4><p>Enterprise automotive ecosystem — B2C marketplace, B2B fleet, autocare, marketing engine.</p><div class="st">◐ 85% COMPLETE</div></div>
+  </div>
+  <div class="more"><a href="#">FULL CLASSIFIED INDEX — 18 NOTICES →</a></div>
+
+  <footer>
+    <div class="fb">The DevProFlow Gazette</div>
+    <div class="fl">© 2026 Lumina Labs · Operated by Uji Bramita (NIB 1110260001499) · devproflow.com</div>
+    <div class="fs"><b>◉</b> ALL SYSTEMS OPERATIONAL — PRESSES RUNNING 24/7</div>
+  </footer>
+</div>
+<div class="tag">CONCEPT N · BROADSHEET<a href="devproflow-landing-concepts-index.html">↩</a></div>
+</body>
+</html>

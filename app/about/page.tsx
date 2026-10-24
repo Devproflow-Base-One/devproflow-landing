@@ -14,10 +14,13 @@ const profile = {
     'A technology enterprise building scalable web, mobile, and enterprise platforms — spanning fintech, music, community, automotive, and more.',
   email: 'hello@devproflow.com',
   website: 'https://devproflow.com',
+  legalName: 'Lumina Labs',
+  legalId: 'Registered business entity',
+  legalAddress: 'Remote-first · operating worldwide',
 };
 
 const stats = [
-  { label: 'Products Built', value: '14+' },
+  { label: 'Products Built', value: '18' },
   { label: 'Browser Extensions', value: '300+' },
   { label: 'Industries Served', value: '10' },
   { label: 'Years Experience', value: '3' },
@@ -64,12 +67,12 @@ const projects = [
     url: '/coming-soon?name=Chrome+Extension+Factory',
   },
   {
-    name: 'Lumina MusicVerse',
+    name: 'Lumina PDF Studio',
     description:
-      'Music marketplace where producers and engineers connect. Protect your copyright, split royalties automatically, and get paid securely.',
-    tech: ['Marketplace', 'Blockchain Copyright', 'Royalty System'],
-    status: 'Deployed',
-    url: 'https://musicverse.devproflow.com',
+      'Full-featured PDF editor — view, annotate, forms, signatures, redaction and OCR, in the browser.',
+    tech: ['PDFium WASM', 'Tauri Desktop', 'OCR'],
+    status: 'Early Access',
+    url: 'https://pdfstudio.devproflow.com',
   },
   {
     name: 'Mosquemu',
@@ -80,12 +83,12 @@ const projects = [
     url: 'https://mosquemu.devproflow.com',
   },
   {
-    name: 'Automotive Ecosystem',
+    name: 'DriveX Pro',
     description:
-      'Automotive accessories marketplace with custom modification tools for workshops. Manage inventory and reach more customers.',
-    tech: ['Accessories Marketplace', 'Customization Tools', 'Workshop Tools'],
-    status: '70% Complete',
-    url: '/coming-soon?name=Automotive+Ecosystem',
+      'Enterprise automotive ecosystem — B2C marketplace, B2B fleet management, autocare service and marketing engine.',
+    tech: ['Multi-App Ecosystem', 'B2C + B2B', 'Marketing Engine'],
+    status: '85% Complete',
+    url: '/coming-soon?name=DriveX+Pro',
   },
   {
     name: 'Live Speak',
@@ -132,8 +135,8 @@ const projects = [
     description:
       'Top-up PayPal, withdraw to bank, and pay CC-only subscriptions without a credit card. QRIS, VA, and e-wallet payments accepted.',
     tech: ['PayPal API', 'QRIS', 'E-Wallet'],
-    status: 'In Development',
-    url: '/coming-soon?name=PayBridge',
+    status: 'Deployed',
+    url: 'https://paybridge.devproflow.com',
   },
   {
     name: 'Lumina Webmail',
@@ -147,23 +150,23 @@ const projects = [
     name: 'Lumina NutriGo',
     description:
       'Nutrition fulfillment and meal-planning platform for Indonesia. Consumer app, B2B vendor portal, and nutrition engine with local food data.',
-    tech: ['Meal Planning', 'B2B Portal', 'AI Assistant'],
+    tech: ['Meal Planning', 'B2B Portal', 'Smart Assistant'],
     status: 'Deployed',
     url: 'https://nutrigo.devproflow.com',
   },
   {
     name: 'The Calastia Terrace',
     description:
-      'Exclusive housing showcase with mini CRM, auto-campaign, virtual tour, unit comparison, mortgage simulator, and AI chat.',
-    tech: ['Mini CRM', 'Virtual Tour', 'AI Chat'],
+      'Exclusive housing showcase with mini CRM, auto-campaign, virtual tour, unit comparison, mortgage simulator, and smart chat.',
+    tech: ['Mini CRM', 'Virtual Tour', 'Smart Chat'],
     status: 'Deployed',
     url: 'https://calastia.devproflow.com',
   },
   {
     name: 'ArtistForge',
     description:
-      'AI-powered growth and monetization engine for artists — automated content, brand-deal radar, gig booking, fan club, and copyright protection.',
-    tech: ['AI Automation', 'Booking', 'Polygon'],
+      'Automated growth and monetization engine for artists — automated content, brand-deal radar, gig booking, fan club, and copyright protection.',
+    tech: ['Smart Automation', 'Booking', 'Polygon'],
     status: 'Deployed',
     url: 'https://artistforge.devproflow.com',
   },
@@ -171,8 +174,8 @@ const projects = [
     name: 'LuminaFlix',
     description: 'Enterprise movie & TV series streaming platform.',
     tech: ['Streaming', 'Catalog', 'Next.js'],
-    status: 'In Development',
-    url: '/coming-soon?name=LuminaFlix',
+    status: 'Deployed',
+    url: 'https://luminaflix.devproflow.com',
   },
   {
     name: 'SewaGo',
@@ -189,14 +192,6 @@ const projects = [
     tech: ['Lifestyle Hub', 'Community', 'Enterprise API'],
     status: 'In Development',
     url: '/coming-soon?name=Urban+Pit+Stop',
-  },
-  {
-    name: 'Lumina AI Marketplace',
-    description:
-      'OpenAI-compatible AI API marketplace — 25+ models with auto-fallback across 8 providers.',
-    tech: ['Unified API', '25+ Models', 'Auto-Fallback'],
-    status: 'In Development',
-    url: '/coming-soon?name=AI+Marketplace',
   },
 ];
 
@@ -482,6 +477,14 @@ export default function AboutPage() {
                 <div className="text-sm text-white">{profile.website.replace('https://', '')}</div>
               </div>
             </a>
+          </div>
+          <div className="mt-4 rounded-lg border border-[#292d30] bg-[#0a0a0c] p-4 text-xs text-[#6e727a] leading-relaxed">
+            <div className="text-sm font-bold text-white mb-1">Legal entity</div>
+            <div>
+              {profile.name} is operated by <span className="text-white">{profile.legalName}</span> (
+              {profile.legalId}).
+            </div>
+            <div>{profile.legalAddress}</div>
           </div>
         </Section>
 
