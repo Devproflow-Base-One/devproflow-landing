@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import LangSwitcher from '../../components/lang-switcher';
+import { getT } from '../../lib/i18n';
 
 export const metadata: Metadata = {
   title: 'Products — DevProFlow Lumina',
@@ -76,7 +78,7 @@ const products: Product[] = [
     name: 'Mosquemu',
     tagline: 'Digital mosque management platform',
     description:
-      'Complete mosque management platform. Prayer schedules, events, and announcements — all in one place. Available in 14 languages.',
+      'Mosque management platform serving a global network — prayer schedules, events, and announcements in one place. Available in 14 languages.',
     category: 'Religious & Community',
     tech: ['Web + Mobile', 'Multi-Language', 'Prayer Schedule', 'Event Management'],
     features: [
@@ -131,7 +133,7 @@ const products: Product[] = [
       'Multi-device sync',
     ],
     status: 'High',
-    statusLabel: 'On Hold',
+    statusLabel: 'Built · On Hold',
     completion: 100,
     url: '/coming-soon?name=Live+Speak',
     deploy: 'TBD',
@@ -232,16 +234,16 @@ const products: Product[] = [
   {
     id: 'paybridge',
     name: 'PayBridge',
-    tagline: 'PayPal bridge for Indonesia',
+    tagline: 'PayPal withdrawal fee comparator',
     description:
-      'Top-up PayPal, withdraw to bank, and pay CC-only subscriptions without a credit card. QRIS, VA, and e-wallet payments accepted.',
+      'Non-custodial remittance comparison across global payout corridors — estimated fees, live FX rates and payout speed across six channels, before you pick a provider.',
     category: 'Fintech & Payments',
-    tech: ['PayPal API', 'QRIS', 'Virtual Account', 'E-Wallet'],
+    tech: ['Fee Comparison', 'Live FX Rates', 'Non-Custodial', '6 Channels'],
     features: [
-      'Top-up PayPal with IDR via QRIS/VA',
-      'Withdraw PayPal to Indonesian bank',
-      'Pay CC-only subscriptions without credit card',
-      'Multi-channel comparison for best rates',
+      'Compare PayPal Direct, Wise and regional payout channels side-by-side',
+      'Live FX rates with explicit source & fetch time',
+      'Auto-ranking by withdrawal amount',
+      'No account, no KYC, no funds handled — free to use',
     ],
     status: 'Deployed',
     statusLabel: 'Live',
@@ -279,11 +281,11 @@ const products: Product[] = [
     name: 'Lumina NutriGo',
     tagline: 'Nutrition & meal-planning platform',
     description:
-      'Nutrition fulfillment and meal-planning platform for Indonesia. Consumer app, B2B vendor portal, and nutrition engine with local food data.',
+      'Client deployment for a Southeast Asian nutrition program — meal planning on national data (AKG/TKPI), consumer app, B2B vendor portal, nutrition engine.',
     category: 'Health & Nutrition',
     tech: ['Meal Planning', 'B2B Vendor Portal', 'Smart Assistant', 'Nutrition Engine'],
     features: [
-      'Meal planning with Indonesian nutrition data (AKG/TKPI)',
+      'Meal planning on national nutrition data (AKG/TKPI)',
       'Consumer web app + vendor/dapur B2B portal',
       'Smart assistant with multi-turn context',
       'Admin dashboard and ops suite',
@@ -321,11 +323,54 @@ const products: Product[] = [
     accent: 'from-stone-500 to-amber-700',
   },
   {
+    id: 'green-dalung',
+    name: 'Green Dalung Serang',
+    tagline: 'Residential project showcase — Serang, Banten',
+    description:
+      'Public showcase site for the Green Dalung Serang residential project — project information and sales-inquiry handoff.',
+    category: 'Real Estate',
+    tech: ['Showcase Site', 'Project Info', 'Sales Inquiry'],
+    features: [
+      'Residential project showcase',
+      'Project information hub',
+      'Sales-inquiry handoff',
+    ],
+    status: 'Deployed',
+    statusLabel: 'Live',
+    completion: 100,
+    url: 'https://green-dalung.devproflow.com',
+    deploy: 'VPS',
+    icon: 'M3 12l9-9 9 9M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10',
+    accent: 'from-emerald-500 to-green-700',
+  },
+  {
+    id: 'emerald-village',
+    name: 'Emerald Village',
+    tagline: 'Residential project showcase — Kramatwatu, Serang',
+    description:
+      'Public showcase site for the Emerald Village residential project — approved unit information, provisional pricing, and sales inquiries.',
+    category: 'Real Estate',
+    tech: ['Showcase Site', 'Unit Info', 'Sales Inquiry'],
+    features: [
+      'Residential project showcase',
+      'Approved unit information',
+      'Provisional pricing display',
+      'Sales-inquiry handoff',
+    ],
+    status: 'Deployed',
+    statusLabel: 'Live',
+    completion: 100,
+    url: 'https://emerald-village.devproflow.com',
+    deploy: 'VPS',
+    icon: 'M3 12l9-9 9 9M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10',
+    accent: 'from-teal-500 to-emerald-700',
+  },
+  {
     id: 'artistforge',
     name: 'ArtistForge',
-    tagline: 'Artist growth & monetization engine',
+    tagline: 'Reusable artist-site engine',
     description:
-      'Automated growth and monetization engine for artists — automated content, brand-deal radar, gig booking, fan club, and copyright protection.',
+      'Deploy-ready artist platform — swap one profile config to launch a new artist site. Automated content, brand-deal radar, gig booking, paid fan club, Polygon copyright.',
     category: 'Creator Economy',
     tech: ['Smart Automation', 'Booking', 'Polygon', 'Fan Club'],
     features: [
@@ -423,13 +468,126 @@ const products: Product[] = [
       'Redaction & OCR',
       'Web app + desktop wrapper',
     ],
-    status: 'Mid',
-    statusLabel: 'Early Access',
-    completion: 60,
+    status: 'Deployed',
+    statusLabel: 'Live',
+    completion: 100,
     url: 'https://pdfstudio.devproflow.com',
     deploy: 'VPS',
     icon: 'M7 3h8l4 4v14a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z',
     accent: 'from-slate-500 to-gray-600',
+  },
+  {
+    id: 'siteplan-revenue',
+    name: 'Siteplan Revenue',
+    tagline: 'Property siteplan & cashflow suite',
+    description:
+      'Browser-based 2D siteplan editor (CAD-like canvas) with a real Excel cashflow engine — multi-site zoning, public parcel overlays, and revenue simulation for property developers.',
+    category: 'PropTech',
+    tech: ['Canvas Editor', 'Excel Engine', 'Geo Overlays', 'Multi-Site'],
+    features: [
+      'CAD-like 2D siteplan editor in the browser',
+      'Native Excel cashflow workbook evaluator',
+      'Typed zoning with public parcel overlays',
+      'Multi-site portfolio management',
+      'Revenue & scenario simulation',
+    ],
+    status: 'Deployed',
+    statusLabel: 'Live',
+    completion: 100,
+    url: 'https://siteplan-revenue.devproflow.com',
+    deploy: 'VPS',
+    icon: 'M3 3h18v18H3zM9 3v18M3 9h18',
+    accent: 'from-emerald-500 to-green-700',
+  },
+  {
+    id: 'goodsbooks',
+    name: 'GoodsBooks',
+    tagline: 'Restaurant inventory platform',
+    description:
+      'Inventory layer for restaurants — anti-negative stock ledger, demand forecast from POS sales, physical count variance and procurement with receiving QC. Sits on top of Square/Clover/Toast.',
+    category: 'Food Tech & B2B',
+    tech: ['Stock Ledger', 'POS Sync', 'Forecasting', 'Procurement'],
+    features: [
+      'Anti-negative stock ledger',
+      'Demand forecast from POS sales data',
+      'Physical count + variance tracking',
+      'Procurement and receiving QC',
+      'Runs above existing POS — not a replacement',
+    ],
+    status: 'Deployed',
+    statusLabel: 'Live',
+    completion: 100,
+    url: 'https://goodsbooks.devproflow.com',
+    deploy: 'VPS',
+    icon: 'M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8',
+    accent: 'from-yellow-500 to-amber-600',
+  },
+  {
+    id: 'aman-cafe',
+    name: 'Aman Cafe',
+    tagline: 'F&B venue platform — client deployment',
+    description:
+      'Cafe & restaurant platform — digital menu, QR/WhatsApp ordering, reservations and a full admin suite for orders, menu and venue settings. Live client deployment.',
+    category: 'Food & Hospitality',
+    tech: ['Digital Menu', 'QR Ordering', 'Reservations', 'Admin Suite'],
+    features: [
+      'Public venue site + digital menu',
+      'QR table ordering via WhatsApp',
+      'Reservation management',
+      'Orders, menu CRUD and settings admin',
+      'Live client deployment',
+    ],
+    status: 'Deployed',
+    statusLabel: 'Live',
+    completion: 100,
+    url: 'https://aman-cafe.devproflow.com',
+    deploy: 'VPS',
+    icon: 'M17 8h1a4 4 0 010 8h-1M3 8h14v7a4 4 0 01-4 4H7a4 4 0 01-4-4V8zM7 2v2M11 2v2M15 2v2',
+    accent: 'from-orange-500 to-red-600',
+  },
+  {
+    id: 'musicverse',
+    name: 'Lumina MusicVerse',
+    tagline: 'Music marketplace & engine',
+    description:
+      'Automated music marketplace with dual-engine smart system — provider-chained generation, event-driven architecture and a self-evolving layer.',
+    category: 'Music & Creator',
+    tech: ['Dual-Engine', 'Prisma', 'Event-Driven', 'Monorepo'],
+    features: [
+      'Dual-engine music system',
+      'Provider-chained generation pipeline',
+      'Event-driven architecture',
+      'Self-evolving content layer',
+    ],
+    status: 'Mid',
+    statusLabel: 'In Development',
+    completion: 40,
+    url: '/coming-soon?name=Lumina+MusicVerse',
+    deploy: 'VPS',
+    icon: 'M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z',
+    accent: 'from-violet-500 to-purple-600',
+  },
+  {
+    id: 'caelum',
+    name: 'Lumina Caelum',
+    tagline: 'Enterprise CRM platform',
+    description:
+      'Enterprise CRM product line — marketing surface plus API, admin, portal and replica components on the shared core.',
+    category: 'Business & CRM',
+    tech: ['Next.js 15', 'Multi-App', 'Enterprise', 'API Replica'],
+    features: [
+      'CRM landing, pricing and features',
+      'API + replica failover',
+      'Admin dashboard & partner portal',
+      'Built on the shared platform core',
+    ],
+    status: 'Early',
+    statusLabel: 'Early Stage',
+    completion: 10,
+    url: '/coming-soon?name=Lumina+Caelum',
+    deploy: 'VPS',
+    icon: 'M17.5 19a4.5 4.5 0 100-9 6 6 0 00-11.5 1.5A4 4 0 007.5 19h10z',
+    accent: 'from-sky-500 to-blue-600',
   },
 ];
 
@@ -456,7 +614,7 @@ function ProductIcon({ path, className }: { path: string; className: string }) {
   );
 }
 
-function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product, t }: { product: Product; t: import('../../lib/i18n').Dict }) {
   return (
     <div className="group rounded-lg border border-[#292d30] bg-[#0a0a0c] p-6 transition-colors hover:border-[#3a3f44]">
       <div className="flex items-start justify-between mb-5">
@@ -483,7 +641,7 @@ function ProductCard({ product }: { product: Product }) {
 
       <div className="mb-5">
         <div className="flex items-center justify-between mb-1">
-          <span className="text-[11px] text-[#6e727a]">Completion</span>
+          <span className="text-[11px] text-[#6e727a]">{t.productsPage.completion}</span>
           <span className="text-[11px] font-mono-label text-white">{product.completion}%</span>
         </div>
         <div className="h-1.5 rounded-full bg-[#1a1c22] overflow-hidden">
@@ -495,7 +653,7 @@ function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="mb-5">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-[#464a4d] mb-3">Key Features</p>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-[#464a4d] mb-3">{t.productsPage.keyFeatures}</p>
         <ul className="space-y-1.5">
           {product.features.slice(0, 5).map((feature, i) => (
             <li key={i} className="flex items-start gap-2 text-xs text-[#a1a4a5]">
@@ -504,7 +662,7 @@ function ProductCard({ product }: { product: Product }) {
             </li>
           ))}
           {product.features.length > 5 && (
-            <li className="text-xs text-[#6e727a] pl-4">+{product.features.length - 5} more</li>
+            <li className="text-xs text-[#6e727a] pl-4">+{product.features.length - 5} {t.productsPage.more}</li>
           )}
         </ul>
       </div>
@@ -528,7 +686,7 @@ function ProductCard({ product }: { product: Product }) {
             rel={product.url.startsWith('/') ? undefined : 'noopener noreferrer'}
             className="flex items-center gap-1 text-white"
           >
-            Visit
+            {t.productsPage.visit}
             <svg
               className="w-3 h-3"
               fill="none"
@@ -545,7 +703,8 @@ function ProductCard({ product }: { product: Product }) {
   );
 }
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const { t } = await getT();
   const sorted = [...products].sort((a, b) => b.completion - a.completion);
 
   const totalProducts = products.length;
@@ -555,8 +714,26 @@ export default function ProductsPage() {
   const highProgress = products.filter((p) => p.status === 'High').length;
   const categories = [...new Set(products.map((p) => p.category))];
 
+  const itemListJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'DevProFlow Product Ecosystem',
+    itemListElement: products
+      .filter((p) => p.url.startsWith('https://'))
+      .map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: p.name,
+        url: p.url,
+      })),
+  };
+
   return (
     <main className="min-h-screen bg-black text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <div className="fixed inset-0 spotlight-halo opacity-20 pointer-events-none" />
 
       <nav className="z-10 border-b border-[#292d30] bg-black/80 backdrop-blur-xl sticky top-0">
@@ -572,9 +749,13 @@ export default function ProductsPage() {
               Home
             </a>
             <a href="/about" className="hover:text-white transition-colors">
-              About
+              {t.nav.about}
             </a>
-            <span className="text-white">Products</span>
+            <a href="/invest" className="hover:text-white transition-colors">
+              {t.nav.invest}
+            </a>
+            <span className="text-white">{t.nav.products}</span>
+            <LangSwitcher compact />
           </div>
         </div>
       </nav>
@@ -583,32 +764,29 @@ export default function ProductsPage() {
         <div className="text-center space-y-6 animate-fade-in">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#292d30] bg-[#0a0a0c] text-xs text-[#a1a4a5]">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-iris" />
-            Products in the ecosystem
+            {t.productsPage.sub}
           </div>
           <h1 className="text-4xl sm:text-5xl font-serif-display text-white">
-            Lumina Product Index
+            {t.productsPage.title}
           </h1>
-          <p className="text-sm text-[#a1a4a5] max-w-2xl mx-auto">
-            Each product is powered by the same proven core — spanning fintech, music, community,
-            automotive, and beyond.
-          </p>
+          <p className="text-sm text-[#a1a4a5] max-w-2xl mx-auto">{t.about.aboutDesc}</p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="rounded-lg border border-[#292d30] bg-[#0a0a0c] p-4">
               <div className="text-xs text-[#6e727a] font-mono-label uppercase tracking-wide">
-                products
+                {t.productsPage.statProducts}
               </div>
               <div className="text-2xl font-semibold text-white">{totalProducts}</div>
             </div>
             <div className="rounded-lg border border-[#292d30] bg-[#0a0a0c] p-4">
               <div className="text-xs text-[#6e727a] font-mono-label uppercase tracking-wide">
-                production ready
+                {t.productsPage.statReady}
               </div>
               <div className="text-2xl font-semibold text-[#3ad389]">{deployed}</div>
             </div>
             <div className="rounded-lg border border-[#292d30] bg-[#0a0a0c] p-4">
               <div className="text-xs text-[#6e727a] font-mono-label uppercase tracking-wide">
-                categories
+                {t.productsPage.statCategories}
               </div>
               <div className="text-2xl font-semibold text-white">{categories.length}</div>
             </div>
@@ -617,7 +795,7 @@ export default function ProductsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-up">
           {sorted.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} t={t} />
           ))}
         </div>
 
