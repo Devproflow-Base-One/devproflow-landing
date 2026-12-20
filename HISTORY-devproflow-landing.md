@@ -9,6 +9,39 @@ Scope: devproflow-landing (Next.js 16 standalone → VPS1 :3002 ← VPS2 edge ng
 
 ## Perubahan Terkini
 
+### 2026-12-21 (lanjutan) — Race-fix maskot + CSP ezoic + CMP export-fix + audit keamanan
+
+**Race condition maskot (`66acbb1`):** deploy pertama gagal render di production —
+mount melempar `three.min.js belum dimuat` karena `lazyOnload` tidak menjamin
+urutan eksekusi vs efek React, dan retry loop mati oleh exception pertama.
+Fix: wrapper double-gate + retry survive-throw. Ter-verifikasi live: canvas
+300x300 termount di https://devproflow.com.
+
+**CSP edge VPS2 dibuka untuk ezoic (lumina-project `3385d8816`):** CSP apex
+`script-src 'self' 'unsafe-inline'` memblokir SEMUA script ezoic — fitur
+ads/consent tidak pernah berfungsi live. Di-whitelist berbasis bukti integrasi
+intensional di layout.tsx: `www.ezojs.com`, `cmp./the./privacy.gatekeeperconsent.com`,
+`highrevenueformat.com` (adsterra srcdoc iframe), `ezoicanalytics.com`, `g.ezoic.net`.
+Dua iterasi deploy+reload nginx VPS2, live-verified. Catatan: error CORS pada
+`g.ezoic.net/sacountry.go` = perilaku server-side ezoic, di luar kendali kita.
+
+**CMP fatal-fix (`399ab0a`):** `public/lumina-cmp.js` memuat 5 keyword `export`
+ESM padahal dimuat sebagai classic script — SELURUH CMP gagal parse dan tidak
+pernah berjalan di production sejak ship. Fix: strip export (konsumen hanya
+via window.__luminaCmp auto-install). Deploy ulang, verified live:
+`window.__luminaCmp` terinstall, error parse hilang.
+
+**Audit keamanan routes invest/owner (verdict: aman, tidak ada yang dinonaktifkan):**
+- `/api/owner*` — POST-only, gate `DEVPROFLOW_LANDING_OWNER_ACCESS_CODE` dengan
+  timingSafeEqual + delay 800ms anti-bruteforce + 503 bila env tidak diset;
+  auth material (salt/hash) di-strip sebelum serialisasi
+- `/api/investor/*` — cookie HMAC-signed 12 jam, passcode sha256+salt timing-safe,
+  rate-limit per-IP + delay 600ms
+- `/api/participate` — rate-limit per-IP, validasi email/amount
+- `/go/paypal-signup` — redirect target fixed/env, bukan open-redirect
+- Probe live: semua endpoint owner -> 401 tanpa/dengan code salah (bukan 503 —
+  env terkonfigurasi di production); halaman publik /invest/* + /owner 200 sesuai desain
+
 ### 2026-12-21 — Ship WIP lanes (i18n/ads/invest/consent) + Kunang mascot — owner verdict
 
 Commit `cffb6f6`. Owner verdict "kerjakan saja" — pemicu: pemasangan maskot Kunang
