@@ -22,7 +22,7 @@ const LUMINA_CMP_TCF_POLICY_VERSION = 5; // TCF v2.2 policies v5
 const LUMINA_CMP_PUBLISHER_CC = 'ID';
 
 /** Parity with CORE/lumina-overmind-adstack/src/constants.js. */
-export const LUMINA_CMP_CONSENT_REGIONS = new Set([
+const LUMINA_CMP_CONSENT_REGIONS = new Set([
   'EU',
   'EEA',
   'GB',
@@ -89,7 +89,7 @@ class LuminaCmpBitWriter {
  * No GVL vendors are declared (vendor range is empty) — the segment still
  * decodes as a structurally valid v2.2 core string.
  */
-export function luminaCmpEncodeTcString({
+function luminaCmpEncodeTcString({
   purposes = LUMINA_CMP_ALL_PURPOSES,
   lang = 'EN',
   publisherCC = LUMINA_CMP_PUBLISHER_CC,
@@ -131,7 +131,7 @@ export function luminaCmpEncodeTcString({
  *   script[data-region] → <meta name="lumina-region|country"> → 'ID'
  * US sub-region comes from data-subregion / LUMINA_CMP_SUBREGION.
  */
-export function luminaCmpResolveRegion({ win, doc, region, subregion } = {}) {
+function luminaCmpResolveRegion({ win, doc, region, subregion } = {}) {
   win = win || (typeof window !== 'undefined' ? window : null);
   doc = doc || (typeof document !== 'undefined' ? document : null);
   let country = region || (win && (win.LUMINA_CMP_REGION || win.__luminaCmpRegion)) || '';
@@ -162,7 +162,7 @@ export function luminaCmpResolveRegion({ win, doc, region, subregion } = {}) {
   return country;
 }
 
-export function luminaCmpRequiresConsent(regionToken) {
+function luminaCmpRequiresConsent(regionToken) {
   const t = String(regionToken || 'ID').toUpperCase();
   return LUMINA_CMP_CONSENT_REGIONS.has(t) || LUMINA_CMP_EEA.has(t) || t === 'EU';
 }
@@ -371,7 +371,7 @@ function luminaCmpShowBanner(doc, { lang, current, onDone }) {
  * resolved region requires consent and no fresh record exists.
  * Returns the api surface {state, show, onChange}.
  */
-export function luminaCmpInstall(win, opts = {}) {
+function luminaCmpInstall(win, opts = {}) {
   win = win || (typeof window !== 'undefined' ? window : null);
   if (!win) return null;
   const doc = opts.doc || win.document || (typeof document !== 'undefined' ? document : null);
