@@ -9,6 +9,36 @@ Scope: devproflow-landing (Next.js 16 standalone → VPS1 :3002 ← VPS2 edge ng
 
 ## Perubahan Terkini
 
+### 2026-12-21 — Ship WIP lanes (i18n/ads/invest/consent) + Kunang mascot — owner verdict
+
+Commit `cffb6f6`. Owner verdict "kerjakan saja" — pemicu: pemasangan maskot Kunang
+terblokir karena HEAD broken-unbuildable sejak bulk-commit `16c18dc` (`app/products/page.tsx`
+mengimpor `components/lang-switcher` + `lib/i18n` yang belum pernah ter-commit; file-nya
+hanya ada di working tree). Satu-satunya jalan build = ikut men-ship WIP lane
+i18n/ads/invest/consent yang sudah 1-2 bulan mengendap uncommitted.
+
+**Yang ter-ship:**
+- **i18n** — `lib/i18n*` + dict en + `components/lang-switcher` + rewrite `components/home-page.tsx`
+  (page.tsx kini thin shell server → client i18n); stats copy 18/11 → 23/15
+- **invest/treasury** — route `/invest/*` (join/model/offer/terms/account/projection),
+  `/api/investor/*` (login/logout/me), `/api/participate`, `/api/owner*`, halaman `/owner`
+- **ads/consent** — `lumina-cmp.js` + `lumina-ads-client.global.js` + `/api/lumina-ads/*`
+  + `components/ads/LuminaAdSlot` + `/go/paypal-signup` + `/ads.txt` route
+- **kunang mascot** — `public/kunang/` (bundle canonical 67KB + three.min.js) +
+  `components/kunang-mascot.tsx` (client SSR-safe) + 2 Script lazyOnload di layout +
+  mount di hero (desktop-only, absolute kanan, bloom) — embed kit canonical dari
+  `packages/lumina-character-engine` (runbook kunang §14)
+
+**Verifikasi pra-ship (laptop):** `npm ci` + `next build` rc 0 (32 route, TS pass —
+turbopack cache harus di-clear sekali, error `@jridgewell/sourcemap-codec` palsu
+dari cache keracunan); preview smoke semua route utama 200; maskot render live
+di browser (canvas webgl aktif, tidak overlapping). Junk tidak ikut commit:
+`_deploy.tgz`, `preview*.log`, `tsconfig.tsbuildinfo`.
+
+**Deploy:** tarball `git archive` (bukan copy working tree — anti-campur) →
+clean-replace `/opt/lumina/lumina-project/devproflow-landing` di VPS1
+(backup `.bak-20261221` + `.env.local` dipreservasi) → docker compose build+up.
+
 ### 2026-11-11 — Adstack service token kosong → decide 401 (ads apex mati total)
 
 - **Bug**: container `lumina-devproflow-landing` punya `LUMINA_ADSTACK_SERVICE_TOKEN`
