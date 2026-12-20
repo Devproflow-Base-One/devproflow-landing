@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import LangSwitcher from '../../components/lang-switcher';
+import { getT } from '../../lib/i18n';
 
 export const metadata: Metadata = {
   title: 'About — Lumina Labs | DevProFlow',
@@ -7,26 +9,14 @@ export const metadata: Metadata = {
     'A technology enterprise building scalable web, mobile, and enterprise platforms — spanning fintech, music, community, automotive, and more.',
 };
 
-const profile = {
+const profileBase = {
   name: 'Lumina Labs',
-  title: 'Technology Enterprise',
-  tagline:
-    'A technology enterprise building scalable web, mobile, and enterprise platforms — spanning fintech, music, community, automotive, and more.',
   email: 'hello@devproflow.com',
   website: 'https://devproflow.com',
   legalName: 'Lumina Labs',
-  legalId: 'Registered business entity',
-  legalAddress: 'Remote-first · operating worldwide',
 };
 
-const stats = [
-  { label: 'Products Built', value: '18' },
-  { label: 'Browser Extensions', value: '300+' },
-  { label: 'Industries Served', value: '10' },
-  { label: 'Years Experience', value: '3' },
-];
-
-const skills = [
+const skillsBase = [
   {
     category: 'Web, Mobile & SaaS',
     items: ['Web Apps', 'Mobile Apps', 'Desktop Apps', 'CRM', 'Subscriptions', 'Multi-tenant'],
@@ -71,13 +61,13 @@ const projects = [
     description:
       'Full-featured PDF editor — view, annotate, forms, signatures, redaction and OCR, in the browser.',
     tech: ['PDFium WASM', 'Tauri Desktop', 'OCR'],
-    status: 'Early Access',
+    status: 'Deployed',
     url: 'https://pdfstudio.devproflow.com',
   },
   {
     name: 'Mosquemu',
     description:
-      'Complete mosque management platform. Prayer schedules, events, and announcements — all in one place. Available in 14 languages.',
+      'Mosque management platform serving a global network — prayer schedules, events, and announcements in one place. Available in 14 languages.',
     tech: ['Web + Mobile', 'Multi-Language', 'Prayer Schedule'],
     status: 'Deployed',
     url: 'https://mosquemu.devproflow.com',
@@ -133,8 +123,8 @@ const projects = [
   {
     name: 'PayBridge',
     description:
-      'Top-up PayPal, withdraw to bank, and pay CC-only subscriptions without a credit card. QRIS, VA, and e-wallet payments accepted.',
-    tech: ['PayPal API', 'QRIS', 'E-Wallet'],
+      'Top-up PayPal, withdraw to bank, and pay CC-only subscriptions without a credit card. Local bank, VA, and e-wallet rails supported.',
+    tech: ['PayPal API', 'Local Rails', 'E-Wallet'],
     status: 'Deployed',
     url: 'https://paybridge.devproflow.com',
   },
@@ -149,7 +139,7 @@ const projects = [
   {
     name: 'Lumina NutriGo',
     description:
-      'Nutrition fulfillment and meal-planning platform for Indonesia. Consumer app, B2B vendor portal, and nutrition engine with local food data.',
+      'Client deployment for a Southeast Asian nutrition program — meal planning on national data (AKG/TKPI), consumer app, B2B vendor portal, nutrition engine.',
     tech: ['Meal Planning', 'B2B Portal', 'Smart Assistant'],
     status: 'Deployed',
     url: 'https://nutrigo.devproflow.com',
@@ -165,7 +155,7 @@ const projects = [
   {
     name: 'ArtistForge',
     description:
-      'Automated growth and monetization engine for artists — automated content, brand-deal radar, gig booking, fan club, and copyright protection.',
+      'Deploy-ready artist-site engine — swap one profile config to launch a new artist. Automated content, brand-deal radar, gig booking, fan club, Polygon copyright.',
     tech: ['Smart Automation', 'Booking', 'Polygon'],
     status: 'Deployed',
     url: 'https://artistforge.devproflow.com',
@@ -192,6 +182,46 @@ const projects = [
     tech: ['Lifestyle Hub', 'Community', 'Enterprise API'],
     status: 'In Development',
     url: '/coming-soon?name=Urban+Pit+Stop',
+  },
+  {
+    name: 'Siteplan Revenue',
+    description:
+      'Browser-based 2D siteplan editor with a real Excel cashflow engine — multi-site zoning, public parcel overlays, and revenue simulation for property developers.',
+    tech: ['Canvas Editor', 'Excel Engine', 'Geo Overlays'],
+    status: 'Deployed',
+    url: 'https://siteplan-revenue.devproflow.com',
+  },
+  {
+    name: 'GoodsBooks',
+    description:
+      'Inventory layer for restaurants — anti-negative stock ledger, POS demand forecast, count variance and procurement QC. Runs above existing POS.',
+    tech: ['Stock Ledger', 'POS Sync', 'Forecasting'],
+    status: 'Deployed',
+    url: 'https://goodsbooks.devproflow.com',
+  },
+  {
+    name: 'Aman Cafe',
+    description:
+      'Cafe & restaurant platform — digital menu, QR/WhatsApp ordering, reservations and admin suite. Live client deployment.',
+    tech: ['Digital Menu', 'QR Ordering', 'Reservations'],
+    status: 'Deployed',
+    url: 'https://aman-cafe.devproflow.com',
+  },
+  {
+    name: 'Lumina MusicVerse',
+    description:
+      'Automated music marketplace — dual-engine smart system, provider-chained generation, event-driven architecture.',
+    tech: ['Dual-Engine', 'Prisma', 'Event-Driven'],
+    status: 'In Development',
+    url: '/coming-soon?name=Lumina+MusicVerse',
+  },
+  {
+    name: 'Lumina Caelum',
+    description:
+      'Enterprise CRM product line — marketing surface plus API, admin, portal and replica components on the shared core.',
+    tech: ['Next.js 15', 'Multi-App', 'Enterprise'],
+    status: 'Early Stage',
+    url: '/coming-soon?name=Lumina+Caelum',
   },
 ];
 
@@ -232,7 +262,17 @@ function Section({
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { t } = await getT();
+  const profile = {
+    ...profileBase,
+    title: t.about.title,
+    tagline: t.about.tagline,
+    legalId: t.about.regEntity,
+    legalAddress: t.about.remote,
+  };
+  const stats = t.about.stats;
+  const skills = skillsBase;
   return (
     <main className="min-h-screen bg-black text-white">
       <div className="fixed inset-0 spotlight-halo opacity-20 pointer-events-none" />
@@ -247,20 +287,21 @@ export default function AboutPage() {
           </a>
           <div className="flex items-center gap-4 text-xs text-[#a1a4a5]">
             <a href="/products" className="hover:text-white transition-colors">
-              Products
+              {t.nav.products}
             </a>
             <a href="#capabilities" className="hover:text-white transition-colors">
-              Capabilities
+              {t.nav.capabilities}
             </a>
             <a href="#projects" className="hover:text-white transition-colors">
-              Projects
+              {t.nav.projects}
             </a>
             <a href="#standards" className="hover:text-white transition-colors">
-              Standards
+              {t.nav.standards}
             </a>
             <a href="#contact" className="hover:text-white transition-colors">
-              Contact
+              {t.nav.contact}
             </a>
+            <LangSwitcher compact />
           </div>
         </div>
       </nav>
@@ -268,7 +309,7 @@ export default function AboutPage() {
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-16 space-y-16">
         <div className="text-center space-y-6 animate-fade-in">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#292d30] bg-[#0a0a0c] text-xs text-[#a1a4a5]">
-            Enterprise Profile
+            {t.about.badge}
           </div>
           <h1 className="text-4xl sm:text-5xl font-serif-display text-white">{profile.name}</h1>
           <p className="text-lg text-[#a1a4a5]">{profile.title}</p>
@@ -292,7 +333,7 @@ export default function AboutPage() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-[#a1a4a5]">
             <div className="rounded-full border border-[#292d30] px-4 py-2 flex items-center gap-2">
-              <span className="font-mono-label">email</span>
+              <span className="font-mono-label">{t.about.email}</span>
               <a
                 href={`mailto:${profile.email}`}
                 className="text-white hover:text-iris transition-colors"
@@ -305,30 +346,20 @@ export default function AboutPage() {
 
         <Section
           id="about"
-          title="About Lumina Labs"
-          description="We build DevProFlow — a growing ecosystem of products spanning fintech, music, community, automotive, and beyond."
+          title={t.about.aboutTitle}
+          description={t.about.aboutDesc}
         >
           <div className="space-y-4 text-sm text-[#a1a4a5] leading-relaxed">
-            <p>
-              Every product is powered by the same proven core — built for scale, reliability, and
-              speed. From cloud hosting to enterprise-grade security, each launch inherits the same
-              foundation.
-            </p>
-            <p>
-              Our team focuses on clean design, smart automation, and compliance-first development.
-              We treat user experience and performance as first-class citizens from day one.
-            </p>
-            <p>
-              The result: a composable ecosystem that can launch new products in record time — all
-              with one proven core.
-            </p>
+            <p>{t.about.aboutP1}</p>
+            <p>{t.about.aboutP2}</p>
+            <p>{t.about.aboutP3}</p>
           </div>
         </Section>
 
         <Section
           id="capabilities"
-          title="Capabilities"
-          description="What we bring across web, mobile, cloud, and security."
+          title={t.about.capTitle}
+          description={t.about.capDesc}
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {skills.map((skill) => (
@@ -351,8 +382,8 @@ export default function AboutPage() {
 
         <Section
           id="projects"
-          title="Featured Projects"
-          description="Flagship launches spanning fintech, music, community, automotive, and lifestyle."
+          title={t.about.projTitle}
+          description={t.about.projDesc}
         >
           <div className="grid grid-cols-1 gap-4">
             {projects.map((project) => (
@@ -402,15 +433,11 @@ export default function AboutPage() {
 
         <Section
           id="standards"
-          title="Compliance & Standards"
-          description="Security and accessibility are baked into everything we build."
+          title={t.about.stdTitle}
+          description={t.about.stdDesc}
         >
           <div className="py-2">
-            <p className="text-sm text-[#a1a4a5] mb-4">
-              Every product ships with enterprise-grade security, structured monitoring, and
-              zero-trust authentication. We reuse the same compliance foundation across all
-              launches.
-            </p>
+            <p className="text-sm text-[#a1a4a5] mb-4">{t.about.stdP}</p>
             <div className="flex flex-wrap gap-2">
               {certifications.map((cert) => (
                 <span
@@ -426,8 +453,8 @@ export default function AboutPage() {
 
         <Section
           id="contact"
-          title="Contact"
-          description="Let's build something great together. We're just a message away."
+          title={t.about.contactTitle}
+          description={t.about.contactDesc}
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a
@@ -479,18 +506,16 @@ export default function AboutPage() {
             </a>
           </div>
           <div className="mt-4 rounded-lg border border-[#292d30] bg-[#0a0a0c] p-4 text-xs text-[#6e727a] leading-relaxed">
-            <div className="text-sm font-bold text-white mb-1">Legal entity</div>
+            <div className="text-sm font-bold text-white mb-1">{t.about.legalEntity}</div>
             <div>
-              {profile.name} is operated by <span className="text-white">{profile.legalName}</span> (
-              {profile.legalId}).
+              {profile.name} {t.about.operatedBy}{' '}
+              <span className="text-white">{profile.legalName}</span> ({profile.legalId}).
             </div>
             <div>{profile.legalAddress}</div>
           </div>
         </Section>
 
-        <div className="text-center text-xs text-[#464a4d] pt-4">
-          Lumina Labs © 2026 · DevProFlow
-        </div>
+        <div className="text-center text-xs text-[#464a4d] pt-4">{t.about.copyright}</div>
       </div>
     </main>
   );

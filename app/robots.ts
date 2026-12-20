@@ -5,6 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      disallow: ['/owner', '/api/owner'],
     },
     sitemap: 'https://devproflow.com/sitemap.xml',
   };

@@ -1,5 +1,5 @@
 ﻿---
-last_updated: "2026-10-23 07:07"
+last_updated: "2026-11-09 01:08"
 name: lumina-global-rules
 description: Lumina Global Rules — single source of truth for naming, NO LOCALHOST, deployment, fast codebase search, fast linting, process resolution, product status reality, LLM infrastructure, security, i18n, AI operations, task management, and governance.
 trigger: model_decision
@@ -8,6 +8,8 @@ author: Lumina Team
 ---
 
 > ⚠️ **WAJIB baca dulu sebelum patch jobseeker/persona**: `/opt/lumina/jobseeker/JOBSEEKER-STATE.md` (manifest live). Senses bersama semua produk = `lumina-senses-gw` VPS1 `:11441` (§45). **DILARANG** hardcode identitas/cred persona — resolve via `jobseeker-persona-runtime.py` (§45.1).
+>
+> 🧠 **WAJIB baca persona produk sebelum build/upgrade/copy/UI** (§49): task pada produk X → `read` `CORE/lumina-cognitium/src/personas/<productId>.ts` dulu (dir `lumina-<id>` → productId `<id>`). **DILARANG** invent scope/tone/klaim sendiri — scope, SAFETY, tools di persona = source-of-truth. Produk tanpa persona → buat dulu atau tanya owner. Wiring chat **WAJIB** pola canonical (CognitiumChat + proxy → `cognitium.devproflow.com`), **DILARANG** localhost.
 
 # Lumina Global Rules
 
@@ -68,6 +70,14 @@ Dokumen ini adalah **single source of truth** untuk aturan-aturan global Lumina.
 41. [Automation Placement — VPS-Only — HARD RULE (SAKLEK)](#41-automation-placement--vps-only--hard-rule-saklek)
 42. [Redraw Build-From-Scratch — Dilarang Render dari File Bahan — HARD RULE (SAKLEK)](#42-redraw-build-from-scratch--dilarang-render-dari-file-bahan--hard-rule-saklek)
 43. [IP Protection — Jual Output/Akses, Bukan Resep/Source — HARD RULE (SAKLEK)](#43-ip-protection--jual-outputakses-bukan-resepsource--hard-rule-saklek)
+44. [Ad Raster Text Safe-Area — HARD RULE (SAKLEK)](#44-ad-raster-text-safe-area--hard-rule-saklek)
+45. [Persona Centralization + lumina-senses — HARD RULE (SAKLEK)](#45-persona-centralization--lumina-senses--hard-rule-saklek)
+46. [Canonical File Landing — HARD RULE (SAKLEK)](#46-canonical-file-landing--hard-rule-saklek)
+47. [Upstream Source Tracing — HARD RULE (SAKLEK)](#47-upstream-source-tracing--hard-rule-saklek)
+48. [Browser-Lane Real-Render — pola fetch anti-WAF universal](#48-browser-lane-real-render--pola-fetch-anti-waf-universal)
+49. [Cognitium Persona — Wajib Baca Sebelum Build/Upgrade Produk — HARD RULE (SAKLEK)](#49-cognitium-persona--wajib-baca-sebelum-buildupgrade-produk--hard-rule-saklek)
+50. [Publishing Language — English Default — HARD RULE (SAKLEK)](#50-publishing-language--english-default--hard-rule-saklek)
+51. [Account & Channel Provisioning Policy — HARD RULE (SAKLEK)](#51-account--channel-provisioning-policy--hard-rule-saklek)
 
 ---
 
@@ -88,7 +98,7 @@ Dokumen ini adalah **single source of truth** untuk aturan-aturan global Lumina.
 
 ---
 
-## 2. NO LOCALHOST Rule
+## 2. NO LOCALHOST Rule — HARD RULE (SAKLEK)
 
 **HARD RULE.** Dilarang gunakan `localhost`, `127.0.0.1`, `0.0.0.0`, atau `::1` untuk semua service, fallback, dan configuration.
 
@@ -100,6 +110,18 @@ Dokumen ini adalah **single source of truth** untuk aturan-aturan global Lumina.
 | 2.3 | Berlaku untuk .env, next.config, main.py, Docker compose, MCP config, product registry | — | Hard |
 | 2.4 | Exception: Docker internal DNS untuk inter-service container (`http://[service-name]:port`) | Hanya di `docker-compose.yml` | Hard |
 | 2.5 | Exception: local dev menggunakan env terpisah, tidak di-commit | `.env.local` di `.gitignore` | Hard |
+
+---
+
+## 2A. VPS Placement & No-Duplicate — HARD RULE (SAKLEK)
+
+> Ringkasan always-on dari §54 (canonical penuh di §54). Owner directive 2026-11-06.
+
+| No | Rule | Status |
+|---|---|---|
+| 2A.1 | **VPS3 = GPU-mandatory interaktif + egress-residential SAJA** — batch job, cold storage, durable output, model non-GPU-urgent **WAJIB** ke VPS2 (storage) / VPS1 (service CPU) | Hard |
+| 2A.2 | **DILARANG duplikat file model/asset** — satu copy canonical per host + symlink; cek `md5sum` sebelum copy. Durable output **DILARANG** parkir di VPS3 (`godgen/out` = staging → sync VPS2) | Hard |
+| 2A.3 | Deploy asset besar ke VPS3 **WAJIB** cek `df -h /mnt/lumina-vps3-data` (≥10GB free) + VRAM dulu | Hard |
 
 ---
 
@@ -132,6 +154,7 @@ Dokumen ini adalah **single source of truth** untuk aturan-aturan global Lumina.
 
 - Browser **wajib** `acquire_browser` (`core_modules/browser_runtime.py`) — **dilarang** `chromium.launch` langsung. VPS3 host **wajib** `/usr/bin/chromium` (`google-chrome` dilarang di host). OAuth **wajib** `session_vault` — **jangan** re-login berulang.
 - VPS3 triple-uplink di balik **CGNAT** → inbound **hanya IPv6** `/64` (prefix rotate, **jangan** hardcode). Alive-check **wajib** announce `lumina-vps3.jsonl` VPS1, age `>5 mnt` = down → WoL `10:7B:44:90:2D:76` (LAN saja — WiFi tidak bisa; suspend = NICs mati). Standing approvals §37: non-destruktif **wajib** langsung, **jangan** konfirmasi ulang.
+- VPS3 punya **GPU NVIDIA RTX 3060 Ti 8 GB** (driver 535.309.01) — node render/GPU utama. VPS1 & VPS2 **tidak** punya GPU (CPU-only). Detail §36.7.
 
 ### 4.10 Translation Service (`lumina-translate`) — live 2026-10-08
 
@@ -2562,7 +2585,18 @@ TIDAK BOLEH skip, TIDAK BOLEH langsung pakai web search/code search tanpa dulu m
 | `data_transformer` | JSON/CSV/XML convert |
 | `api_tester` | API testing |
 
-### 29.3 Yang Dilarang
+### 29.3 OSINT House — lumina-mcp-osint (canonical, :7334) — SAKLEK
+
+| No | Rule | Status |
+|---|---|---|
+| 29.3.1 | Pusat OSINT: `https://mcp-osint.devproflow.com` / `http://5.189.188.41:7334` — 103 tools (canonical `packages/lumina-mcp-osint`; `mcp-tools` = mirror, jangan patch langsung — sync via `scripts/lumina-mcp-osint-sync-check.js`) | Hard |
+| 29.3.2 | `data_mode` WAJIB dibaca: `real-api`=sumber nyata, `hybrid`, `ai-sim`=estimasi (jangan klaim fakta), `local` | Hard |
+| 29.3.3 | Breach/credential tools **DILARANG** output plaintext password — metadata only | Hard |
+| 29.3.4 | XSS/exposure tools hanya aset milik/authorized; dark-web tools clearnet-only (no .onion) | Hard |
+| 29.3.5 | Federation: `osintHttp` action `federate` / `POST /call` — jangan duplikat implementasi | Hard |
+Detail: SKILL.md §52 + `OSINT-MATRIX.md`/`OSINT-CODE-REVIEW.md`.
+
+### 29.4 Yang Dilarang
 
 1. **DILARANG** langsung pakai `search_web` tanpa dulu coba MCP Lumina tools
 2. **DILARANG** skip MCP tools karena "terlalu lambat" atau "pasti gagal"
@@ -2640,6 +2674,10 @@ ssh -S none -F "E:\Lumina Project\env-ssot\ssh\lumina-vps-ssh-config" lumina-vps
 - Diagram/chart
 - Thumbnail/preview
 - User eksplisit bilang "quick" atau "draft" atau "mockup"
+
+### 30.5 Copypack-First — Wajib untuk SEMUA Generasi — HARD RULE (SAKLEK)
+
+| 30.5.1 | **SEMUA generasi konten/aset/copy** (logo, emblem, avatar, cover, iklan, hero, flyer, caption, persona-image) **WAJIB resolve copypack** `tools/godgen/copypacks/<id>.copypack.json` SEBELUM menulis prompt/copy — motif/visual/klaim hanya dari isi pack (archetypes, `claims_allowed`, `prompt_negative_terms`) + persona §49. **DILARANG tema invent yang tidak nyambung bahan** (kasus nyata: emblem buku untuk SaaS inventory F&B = off-brand). Produk tanpa pack → **WAJIB buat pack dulu/eskalasi owner**. Istilah terlarang **DILARANG muncul di field manapun termasuk `neg`** (prompt guard mem-block frasa "no people" sekalipun). Detail penuh & enforcement: **§53** | Hard |
 
 ---
 
@@ -2847,7 +2885,7 @@ diinginkan (pola game mobile).**
 marktbit web, nutrigo web/admin/portal, artistforge web/admin, pdfstudio
 web + pdftools, overmind dashboard (HUD), singularity IDE web,
 auroratoday, paybridge web/admin/portal, aman-cafe, asean-bakery,
-asean-sportainment, ai-marketplace, calastia, webmail, flix, mosquemu
+asean-sportainment, calastia, webmail, flix, mosquemu
 web+website, musicverse admin/portal, drivexpro web, sewago,
 urban-pitstop, auto-life-diary, ext-chrome dashboards. Produk baru =
 wajib sejak scaffold.
@@ -2922,6 +2960,14 @@ python -m core_modules.session_vault list                        # sessions ters
 - **Suspend = NICs mati total** — v4+v6 semua diam. IPv6 **tidak bisa** wake. WoL hanya lewat kabel `enp4s0`.
 - nft inbound v6 dari global: hanya `:22`/`:9100`/`:11436` dari peers6 (VPS1 `2a02:c207:2342:849::1`, VPS2 `2a02:c207:2343:1889::1`).
 
+### 36.7 VPS3 GPU & Render Node (SAKLEK — fakta 2026-11-04)
+
+- **GPU**: NVIDIA GeForce RTX 3060 Ti, VRAM 8192 MiB, driver 535.309.01. Dilaporkan di announce `lumina-vps3.jsonl` (field `gpu`).
+- **Pemakai existing**: lane LLM llama-swap (`VPS-deploy/lumina-llm-vps3/llama-swap-vps3.yaml`, Vulkan). Saat cek 2026-11-04 VRAM terpakai ~5.3 GB, free ~2.9 GB.
+- **Aturan render GPU**: sebelum job GPU, cek `nvidia-smi --query-gpu=memory.free` via `ssh lumina-vps1 'lumina-vps3 "nvidia-smi ..."'`. **DILARANG** stop llama-swap atau unload model tanpa approval owner (lane LLM fleet ikut mati).
+- **Python GPU**: system python3 VPS3 **belum** punya torch. Render CUDA butuh venv terpisah dengan torch CUDA + diffusers (belum terpasang per 2026-11-04).
+- **VPS1 & VPS2**: CPU-only. Render SDXL di sana ±30 menit per gambar — jangan dipakai untuk job yang butuh GPU.
+
 ### 36.6 Camoufox engine (SAKLEK — fingerprint binary-level)
 
 > Ditambahkan 2026-10-08. Camoufox = Firefox fork di-patch di level C++
@@ -2945,14 +2991,14 @@ python -m core_modules.session_vault list                        # sessions ters
 
 | Service | Host/Port | Fungsi | Source |
 |---|---|---|---|
-| `lumina-camoufox-host` (systemd) | VPS1 `:3420` · VPS2 `:3450` · VPS3 `:3420` | HTTP `/cam/*` per-session Camoufox host untuk IDE live-browser (`cam:` upstream) — Bearer `LUMINA_CAM_TOKEN` **per-host** via `/etc/lumina/env.d/camoufox-host.env` (0600, beda tiap host sejak 2026-10-11). VPS3 headed di DISPLAY :99 (VNC-viewable, profiles `admin-devproflow`/`uji-bramitha`); VPS1/2 headless. | `fleet/lumina-camoufox-host.py`, unit template `fleet/systemd/` |
+| `lumina-camoufox-host` (systemd) | VPS1 `:3420` · VPS2 `:3450` · VPS3 `:3420` | HTTP `/cam/*` per-session Camoufox host untuk IDE live-browser (`cam:` upstream) — Bearer `LUMINA_CAM_TOKEN` **per-host** via `/etc/lumina/env.d/camoufox-host.env` (0600, beda tiap host sejak 2026-10-11). VPS3 headed di DISPLAY :99 (VNC-viewable, profiles `admin-devproflow`/`admin-devproflow-2`); VPS1/2 headless. | `fleet/lumina-camoufox-host.py`, unit template `fleet/systemd/` |
 | `lumina-vps3-camgw` (cron ×1mnt) | VPS1 gw `:3411` | socat supervisor `172.20.0.1:3411` → `[vps3-v6]:3420` — sibling dari browserless-gw, re-point saat /64 rotate | `monitoring/lumina-vps3-camgw.py` |
 | `lumina-cdp-relay` (systemd) | VPS1 `172.20.0.1:9224` | TCP forwarder → `127.0.0.1:9223` (jobseeker CDP lane, docker-subnet only) | `fleet/lumina-cdp-relay.py` |
 | `lumina-singularity-ide-browser` | container, docker-internal :3000 | default lane IDE live-browser — **bukan** pool umum | `ghcr.io/browserless/chromium:v2.57.0` (Chrome 153) — upgraded 2026-10-11; v1 kept stopped as `-v1` |
 | `lumina-singularity-ide-live-browser` | container, node:20-alpine | IDE live-browser server (raw CDP upstreams — v2 path `/chromium`); upstream env: `LUMINA_BROWSER_WS` (default → ide-browser `/chromium`), `_RES` (+socks5 :13003), `_ID` (:3010 → VPS3 browserless `/chromium`), `_JOBSEEKER` (:9224), `_CAM/_UJI/_ADMIN` (:3411 → VPS3 cam), `_CAMEU` (:3420 → VPS1 cam), `_CAMSG` (vps2 :3450 cam) | repo singularity-ide |
 | `lumina-browserless-pool` | VPS2 host-net `:3460` | Datacenter pool browserless v2 — second-chance lane via `LUMINA_BROWSER_LANES` (iptables ACCEPT dari VPS1 + wg-overlay saja; `:3000` = marktbit, jangan dipakai) | `ghcr.io/browserless/chromium:v2.57.0`, env `/etc/lumina/env.d/browserless-pool.env` (per-host token) |
 | `lumina-browser-lane@<acct>` (systemd) | VPS3 CDP loopback `:9333`/`:9334`/`:9222` | Persistent headed identity lanes — Chromium `/usr/bin/chromium` di DISPLAY :99, profile `/opt/lumina/browser-profiles/<acct>`; `Restart=always` (window-close = exit 0!), `--password-store=basic` (store deterministik tanpa keyring/DBUS), `MemoryMax=4G`, `env TZ=$LANE_TZ` | unit template `fleet/systemd/`; env `/etc/lumina/env.d/browser-lane-<acct>.env` (`LANE_CDP_PORT LANE_MCP_HOST LANE_MCP_PORT LANE_TZ`) |
-| `lumina-browser-mcp@<acct>` (systemd) | VPS3 `10.66.0.3:3471-3479` | `@playwright/mcp@0.0.83` Streamable-HTTP `/mcp` — agent-direct lane control. `PartOf=` lane unit (browser-WS cache basi saat lane restart → bounce otomatis). 3471 uji-bramitha, 3472 admin-devproflow, 3473 jobseeker-legacy | Node 24.21.0 `/opt/lumina/node`, pkg `/opt/lumina/browser-mcp`, unit `fleet/systemd/` |
+| `lumina-browser-mcp@<acct>` (systemd) | VPS3 `10.66.0.3:3471-3479` | `@playwright/mcp@0.0.83` Streamable-HTTP `/mcp` — agent-direct lane control. `PartOf=` lane unit (browser-WS cache basi saat lane restart → bounce otomatis). 3471 admin-devproflow-2, 3472 admin-devproflow, 3473 jobseeker-legacy | Node 24.21.0 `/opt/lumina/node`, pkg `/opt/lumina/browser-mcp`, unit `fleet/systemd/` |
 | `lumina-session-probe` (cron */30) | VPS3 | Deteksi sesi IdP mati SEBELUM job gagal — per lane CDP-attach → navigate `myaccount.google.com` → cek final URL → telemetry `browser.fleet.session_state` (1 ok / 0 dead) | `fleet/lumina-session-probe.py` |
 
 - **browserless v2**: pin `ghcr.io/browserless/chromium:v2.57.0` (Chrome 153) di SEMUA browserless (VPS3 `:3000`, VPS2 `:3460`, ide-browser). v1 `browserless/chrome` (Chrome 121) dimatikan 2026-10-11. Endpoint v2: wire `/chromium/playwright`, CDP `/chromium` — path v1 `/playwright`+root-ws MATI. Limits via env `CONCURRENT`/`QUEUED`/`TIMEOUT`/`HEALTH` (bukan nama v1).
@@ -2967,6 +3013,9 @@ python -m core_modules.session_vault list                        # sessions ters
 - **Egress tagging (2026-10-11):** tugas residential-required panggil `acquire_browser(..., require_residential=True)` (atau env `LUMINA_BROWSER_REQUIRE_RESIDENTIAL=1`/`strict`) — lanes diurut res-first, fallback ke dc/unknown tetap dilayani tapi emit telemetry `browser.fleet.lane_fallback`; `'strict'` menolak non-res sama sekali. Klasifikasi lane: tabel bawaan + override `LUMINA_BROWSER_LANE_CLASSES='substr:class,...'`; local launch pakai `LUMINA_LOCAL_EGRESS` (`/etc/environment`: VPS3=`res`, VPS1/2=`dc`). `egress_of(browser)` = kelas lane yang dipakai. Token di URL lane **tidak pernah** dikirim ke telemetry/log (di-sanitize).
 - **Lane geo-consistency (2026-10-12):** `LANE_TZ` di env lane WAJIB cocok geo egress (VPS3 `Asia/Jakarta`, VPS1 EU `Europe/Berlin`, VPS2 US `America/Chicago`) — `Intl.DateTimeFormat` yang melaporkan UTC di balik IP residential Jakarta adalah bot-tell. WebRTC di lane mengekspos IP publik yang sama dengan egress HTTP — konsisten, bukan leak; LAN IPs sudah ke-mask mDNS.
 - **MCP lane access (2026-10-12):** laptop meraih lanes lewat `.devin/mcp.json` entri `lumina-browser-uji|admin|jobseeker` (`npx mcp-remote <url>` stdio-bridge — bekerja di semua MCP client; endpoint WireGuard-only, tanpa auth internal → JANGAN pernah bind ke non-overlay IP atau tembus nginx). Gotcha: menutup window headed di VNC = browser exit(0) — `Restart=always` sudah wajib; MCP lama perlu restart (`PartOf=` menanganinya).
+
+### 36.8 Browser Escalation Cascade — script-first → manual-browser (SAKLEK)
+**Setiap task yang memang perlu browser, tanpa kecuali, WAJIB urutan ini:** ① script/batch dulu (Playwright/DOM — jalur tercepat); ② kalau script buntu/gagal/blocked → **WAJIB eskalasi manual-browser**: kendarai browser Lumina langkah-per-langkah (klik, navigasi, isi, tunggu render) via CDP/Playwright atomik dengan persistent profile/session-vault. **DILARANG** declare `blocked` sebelum manual-browser dicoba (bukti 31-Okt: script FB rename gagal → manual step-by-step sukses 8 avatar+3 reactivation). **Pengecualian**: medsos account-ops (§51.5.8) **DILARANG** step-1 — langsung manual/API resmi; posting drains & iklan resmi tetap otomatis. Detail penuh: §51.5.9.
 
 ---
 
@@ -3057,20 +3106,27 @@ python -m core_modules.session_vault list                        # sessions ters
 
 `check_geo(pg)` setelah new_page: assert `country==ID` + `Asia/Jakarta` + WebRTC no-leak → fail-fast lane geo-sensitive.
 
-### 39.2 Captcha cascade (urutan SAKLEK per tipe)
+### 39.2 Captcha cascade (urutan SAKLEK per tipe — FREE-ONLY)
+
+> **Direktif owner 2026-10-23 (SAKLEK): solver berbayar DILARANG TOTAL — CapSolver,
+> 2Captcha, NopeCHA, dsb. Tidak ada API key di manapun; JANGAN PERNAH cek
+> `CAPSOLVER_KEY`/`TWOCAPTCHA_KEY` di env — key tidak ada BUKAN blocker yang sah.
+> Satu-satunya jalur = cascade gratis `_solver.py`.**
 
 | Gate | Urutan |
 |---|---|
-| turnstile / cf-interstitial | auto-pass ≤15s → `camoufox-captcha` click (perlu `forceScopeAccess`+`disable_coop`) → solver token (`AntiCloudflareTurnstileTask`, kirim proxy+UA kita) → **user-gate** |
-| recaptcha v2 / hcaptcha | `CapSolver` token inject + callback `___grecaptcha_cfg` → fallback `2captcha` → user-gate |
-| recaptcha v3 / enterprise | persistent profile + Google cookies + dwell-warm 60-120s dulu → solver v3 (capture `pageAction` via `grecaptcha.execute` hook) → user-gate |
-| custom image (Dynata dsb) | `2captcha` ImageToText → user-gate |
+| turnstile / cf-interstitial | auto-pass ≤15s → `camoufox-captcha` click (`forceScopeAccess`+`disable_coop`) → `_solver.solve_cf_click(pg)` → camoufox escalation (cam1/cam3 residential) → **user-gate** |
+| recaptcha v2 / hcaptcha | `_solver.solve_recaptcha_audio(pg)` — klik checkbox → audio challenge → faster-whisper lokal → verify ($0) → image-grid via `_vlm_ask` (`lumina-senses-gw` `:11441/vision`, `prefer:"accuracy"`) → camoufox escalation → **user-gate** |
+| recaptcha v3 / enterprise | persistent profile + Google cookies + dwell-warm 60-120s → camoufox escalation → user-gate |
+| custom image (Dynata dsb) | VLM grid via `lumina-senses-gw` `:11441/vision` (`prefer:"accuracy"`) → user-gate |
 
-Solver surface tunggal: `_solver.py::solve_gate(pg)` — provider fallback internal. Trial budget ~$22 total (CapSolver $10 + 2Captcha $5 + IPRoyal 1GB).
+Solver surface tunggal: `_solver.py::solve_gate(pg)` — kaskade gratis:
+CF shadow-click → audio-whisper → VLM-grid → camoufox. Semua sudah terpasang —
+tidak ada yang perlu dibeli.
 
 ### 39.3 OTP ladder (urutan SAKLEK)
 
-1. `wait_code()` Gmail v2 — query `in:anywhere from:X after:<unix_ts>` (spam-inclusive, backoff 5s→15s→30s, window 10 mnt); plus-addressing `uji.bramitha+<lane>@` untuk dedup
+1. `wait_code()` Gmail v2 — query `in:anywhere from:X after:<unix_ts>` (spam-inclusive, backoff 5s→15s→30s, window 10 mnt); plus-addressing `admin.devproflow+<lane>@` untuk dedup
 2. `wait_cfmail(alias)` — CF Email Routing catch-all `*@jobs.devproflow.com` → Worker→KV → endpoint baca (domain sendiri, tak pernah spam)
 3. `wait_tempmail()` — disposable API (cadangan terakhir — banyak situs blacklist)
 
@@ -3086,7 +3142,7 @@ Camoufox headful di Xvfb + x11vnc + noVNC (bind IP VPS1, **bukan** localhost/0.0
 
 ### 39.6 Urutan implementasi yang disahkan
 
-ledger+geo+IPRoyal → `_solver.py` CapSolver → persistent profile+warming → autossh relay → catch-all mail → user-gate → recheck cron.
+ledger+geo+IPRoyal → `_solver.py` (free cascade) → persistent profile+warming → autossh relay → catch-all mail → user-gate → recheck cron.
 
 ### 39.7 Batas eksekusi worker/delegator — anti-loop & anti-rate-limit (SAKLEK)
 
@@ -3104,6 +3160,8 @@ ledger+geo+IPRoyal → `_solver.py` CapSolver → persistent profile+warming →
 | 39.7.5 | **Scope-lock** — hanya session/platform di objective | Dilarang buka session/tab/akun/platform lain |
 | 39.7.6 | **ANTI-HOAX** | Gate mustahil → `blocked` + bukti nyata; DILARANG klaim done/live tanpa bukti halaman, dilarang fabrikasi evidence |
 | 39.7.7 | Secrets | Password/token tidak boleh tercetak di stdout/file artefak manapun |
+| 39.7.8 | **Captcha/gate → WAJIB free cascade dulu** (§39.2: `_solver.solve_gate(pg)` — cf-click → audio-whisper → VLM-grid → camoufox) sebelum menyatakan `blocked` | "No solver key" / "paid solver tidak tersedia" BUKAN blocker sah — solver berbayar dilarang total; menyerah karena key = pelanggaran |
+| 39.7.9 | Task tetap `blocked` setelah seluruh jalur gratis habis (gate owner/KYC/SMS/foto-ID) | Status `blocked` final + bukti → **queue envelope DIHAPUS** — dilarang requeue blocker-sama; park permanen |
 
 ### 39.8 Jobseeker Radar — public job discovery → t-bid emitter (live 2026-10-18)
 `jobseeker-radar.py` = layer-1 discovery. 3 tahap per run (hourly worker task `radar`):
@@ -3313,13 +3371,14 @@ Sebelum tool teks→raster baru dipakai produksi: (1) ukur lebar dengan formula 
 | `EVIDENCE` — bukti anti-hoax | workspace selama task → durable? archive ke `state/` atau asset `evidence/` | dibuang tanpa result JSON |
 | `LOG` | `/var/log/lumina/` | root produk |
 | `STAGING` | `<dir>/in` + `out` (pola `database-central/scripts/*`) | campur in+out |
+| `MOBILE-APK` — APK/AAB signed (distributable, per product+version) | **LAPTOP `E:\LuminaMobileAPKs\` (canonical — owner directive 2026-11-09: SEMUA pembuatan APK wajib save di laptop)**; staging build boleh di VPS `/opt/lumina/<product>-apk/`, tapi artifact final WAJIB ke laptop | workspace task, /tmp, root produk, docs/ |
 
 ### 46.2 Root canonical per host
 
 - **VPS1**: `/opt/lumina/` (infra) · `/var/lumina/data-asset-core` (asset disk fallback) · `/var/log/lumina/` (logs)
 - **VPS2**: `/opt/lumina/` + `/opt/lumina/storage/minio/` (MinIO data) — products di docker volumes
 - **VPS3**: `/opt/lumina/` (lane) + `/opt/lumina-godgen/` (gen jobs: `jobs-*`/`done`/`assets`)
-- **Laptop**: `E:\Lumina Project\` (code+docs SAJA) + `E:\Tester New Code\` (dev lanes) — laptop BUKAN landing production (§41). Artefak dev lokal WAJIB ke `_artifacts/` (sudah dibuat di kedua root + `siteplan/` subdir) — bukan loose di root.
+- **Laptop**: `E:\Lumina Project\` (code+docs SAJA) + `E:\Tester New Code\` (dev lanes) + **`E:\LuminaMobileAPKs\` (KHUSUS artifact APK mobile — canonical, owner directive 2026-11-09; pengecualian eksplisit dari 46.3.6)** — laptop BUKAN landing production (§41). Artefak dev lokal WAJIB ke `_artifacts/` (sudah dibuat di kedua root + `siteplan/` subdir) — bukan loose di root.
 
 ### 46.3 Larangan (SAKLEK)
 
@@ -3330,7 +3389,7 @@ Sebelum tool teks→raster baru dipakai produksi: (1) ukur lebar dengan formula 
 | 46.3.3 | Asset durable tanpa row `database_central_assets` — file MinIO tanpa katalog = asset yatim | Hard |
 | 46.3.4 | Bypass `fileHash` dedup — file_hash sama → reuse asset (§8.1), jangan tulis ulang | Hard |
 | 46.3.5 | Secrets/keys di kelas apapun kecuali SECRET/vault | Hard |
-| 46.3.6 | Runtime artifacts di laptop `E:\*` — laptop = authoring only | Hard |
+| 46.3.6 | Runtime artifacts di laptop `E:\*` — laptop = authoring only. **Pengecualian SAKLEK (owner directive 2026-11-09): `E:\LuminaMobileAPKs\` adalah canonical landing untuk SEMUA APK/AAB mobile — APK WAJIB di-save ke sana, dan tetap disinkronkan ke VPS kalau perlu (bukan sebaliknya).** | Hard |
 
 ### 46.4 Schema asset canonical (existing — JANGAN invent baru)
 
@@ -3340,3 +3399,331 @@ Sebelum tool teks→raster baru dipakai produksi: (1) ukur lebar dengan formula 
 - **Entry point**: `storage_manager.ingest_asset()` (overmind) atau MCP `lumina-mcp-asset-bank` :4037
 - **Public URL**: `https://assets.devproflow.com`
 - **Routing**: `database_central_storage_routing_rules` (kosong = semua → minio)
+
+## 47. Upstream Source Tracing — HARD RULE (SAKLEK)
+
+> Ditetapkan 2026-10-23 dari operasi Bhumi/ATR-BPN (siteplan): metodologi
+> "pancing dulu, cari sumber aslinya, baru integrasi" — berlaku untuk SEMUA
+> penelusuran/searching sumber bahan dasar produk Lumina. DILARANG
+> integrasi API/data berdasar tebakan endpoint.
+
+### 47.1 Urutan wajib (apple-to-apple)
+
+1. **Front door dulu** — fetch halaman depan, identifikasi stack
+   (map lib: mapbox/leaflet/cesium; framework; chunk list). Jangan
+   blind-probe endpoint sebelum tahu bentuk aplikasinya.
+2. **Baca katalog, bukan satu layer** — untuk GIS/geodata:
+   `GetCapabilities` (WFS/WMS) → `DescribeFeatureType` → enumerasi SEMUA
+   layer + skema field. Katalog = peta kebenaran; data asli sering beda
+   nama dari yang terlihat di UI (Bhumi "blok kepemilikan" = `PTPRPublished`,
+   bukan `kawasan`).
+3. **Lane check SEBELUM pull** — uji dari lane geo yang cocok:
+   sumber geo-strict (mis. gov ID) biasa menolak IP datacenter VPS1/2 →
+   pakai VPS3 residential (§36/§40) atau browser-direct CORS-open.
+   Catat lane requirement per sumber — jangan diulang tiap task.
+4. **Cari pintu tersembunyi** — proxy server-side (`/api/proksi`),
+   env-baked base URL, style JSON, sub-route app (`/peta`). Map app
+   modern = style/config dari API internal, bukan hardcode.
+5. **Prefer kontrol data di atas citra** — urutan kebenaran:
+   `titik ukur resmi (GNSS/monumen, hrms/vrms tercatat)`
+   `> kadastral/pemerintah > citra satelit`. Sumber hulu citra provider
+   jarang bisa diverifikasi — jangan klaim presisi di atasnya.
+6. **Privacy gate** — layer berisi data pribadi (NIK/KTP/pemilik/
+   keluarga) → geometri saja, JANGAN bulk-harvest field personal.
+7. **Tuliskan temuan** — nama layer, skema field, pola URL, lane yang
+   dibutuhkan, tier akurasi → canonical doc produk (AGENTS/toolkit doc).
+   Knowledge di chat saja = hilang.
+
+### 47.2 Anti-pola (DILARANG)
+
+| No | Larangan | Status |
+|---|---|---|
+| 47.2.1 | Asal tabrak endpoint guessing tanpa recon frontend dulu | Hard |
+| 47.2.2 | Bulk pull lewat IP datacenter ke sumber geo-strict | Hard |
+| 47.2.3 | Klaim presisi/akurasi sebelum sumber & residual diverifikasi | Hard |
+| 47.2.4 | Bulk-harvest field personal-data (KTP/NIK/keluarga) | Hard |
+| 47.2.5 | Integrasi layer sebelum katalog lengkap dibaca (satu layer ≠ semua) | Soft |
+
+### 47.3 Referensi kasus — ATR/BPN (hasil tracing 2026-10-23)
+
+- GeoServer open: `https://geoportaltematik.atrbpn.go.id/geoserver/geoportal/ows`
+  (WFS, CORS-open → fetch langsung dari browser ID)
+- Layer: `PTPRPublished` (nis/pemilikan/penguasaan/penggunaan/pemanfaatan),
+  `kawasan` (+status/timestamps/sub-*), `gnss` (titik kontrol + hrms/vrms —
+  anchor survey resmi), `pajak` (nib+luas, ada NIK), `tptr` (PRIVASI: KTP/
+  keluarga — jangan tarik), ltv/penilaian/mitigasi/derivatif/intip/
+  layerptpr/poi_ptpr/petakawasan
+- Bhumi app = Next.js + Mapbox GL; config via API internal +
+  `/api/proksi` (server-side JSON proxy)
+- Lane: IP datacenter ditolak (timeout) — wajib egress ID / CORS-direct
+
+---
+
+## 48. Browser-Lane Real-Render — pola fetch anti-WAF universal
+
+> *"Render dulu, baru ambil. Kalau kamu tidak render dari awal sama
+> sekali, mereka tahu — dan menolak."* — prinsip yang terbukti di F5/ATR.
+
+**48.1 — Kapan wajib lane browser asli (bukan urllib/curl):**
+
+Sumber yang memakai WAF challenge-silent (F5 BIG-IP TS-cookie, Cloudflare
+JS-challenge, Akamai Bot, Imperva): urllib/curl/selenium-naif TIDAK PERNAH
+lewat — cookie yang diterbitkan tergantung TLS fingerprint (JA3) +
+navigator.webdriver + perilaku render. Hanya browser sungguhan yang
+menyelesaikan PoW/cookie-issuance secara sah.
+
+**48.2 — Resep universal (terukur 2026-10-23, kasus bhumi.atrbpn.go.id):**
+
+1. `setUserAgent` Chrome/Windows asli SEBELUM navigasi pertama
+   (`Chrome/131.0.0.0`, `platform:'Win32'`). `HeadlessChrome`/automation
+   flag → WAF langsung flag → cookie parsial → endpoint protected 403.
+2. **Render-first**: muat halaman aplikasi (bukan endpoint data langsung),
+   tunggu render selesai (networkidle + buffer 3-5s) — WAF menerbitkan
+   cookie lengkap HANYA setelah browser membuktikan render penuh. Meminta
+   endpoint data tanpa render = tanda bot → 403 walau cookie ada.
+3. Fetch data DALAM konteks halaman (page.evaluate / resource request)
+   — cookie session + referer + fingerprint koheren.
+4. Session reuse: sekali challenge lewat, cookie berlaku untuk request
+   data berikutnya dalam context yang sama — jangan launch browser per
+   request (cache hasil tile/data agresif di server kita).
+
+**48.3 — Pintu akses per lane:**
+
+| Lane | Pintu | Format |
+|---|---|---|
+| browserless v2 (VPS3 :3000, token) | `POST /function` | body RAW JS `export default async ({page})=>{...}`, Content-Type `application/javascript`; `module.exports`/`{code}` = ditolak. Launch: `&launch=<b64-json>`. Context baru per call — jangan andalkan persistensi. |
+| browserless via CDP (VPS1 cdp:3010) | playwright/puppeteer connect | aturan lane 36.1 — token + peers |
+| camoufox lokal (local-only) | `new_camoufox_context` rule 36.6 | fingerprint binary-level; jangan STEALTH_INIT_JS / override UA |
+| headed Chrome (user) | playwright MCP | untuk verifikasi/seed manual |
+
+**48.4 — Jaringan lane produksi siteplan:**
+
+```
+VPS2 container → 172.17.0.1:8300 → VPS1:8300 → VPS3 browserless:3000
+VPS2 container → 172.17.0.1:8199 → VPS1:8199 → VPS3 tinyproxy:8888
+```
+- SSH `-L` bound ke docker0 (172.17.0.1) — bound ke 127.0.0.1 TIDAK bisa
+  dicapai container.
+- iptables ACCEPT `docker0→8300/8199` di host (INPUT default DROP).
+- `ssh -f -N -L ... -o ExitOnForwardFailure=yes -o ServerAliveInterval=30`
+
+**48.5 — Catatan:**
+- Cookie paste manual dari user = gagal dua kali: IP-bound (F5) + cookie
+  httpOnly tak terlihat `document.cookie`. Solusi benar = browser membuat
+  session sendiri (48.2), bukan replay cookie.
+- Simpan hasil tile/data ke cache disk + TTL; request upstream hanya
+  untuk cache-miss (WAF rate-limit menghukum burst).
+
+**48.5b — Geo-routing lane (SAKLEK):**
+- **Sumber geo-strict INDONESIA** (geoportaltematik, igtpr, bhumi/*) →
+  lane residential ID: `vps3` tinyproxy (8199) / `brw` browserless (8300).
+- **Sumber geo-strict EU/AMERIKA** → JANGAN lewat vps3 — region salah.
+  Lane region: `cam:cameu` (EU, VPS1:3420) / direct untuk terbuka
+  (gmap/bing/GIBS). Region VPS: VPS1+VPS2=Contabo FR (EU), VPS3=IndiHome ID,
+  lane US belum ada. Render-first per-region — browser di region target.
+  Rule 40.2 berlaku.
+- Vault/tile-store (8301) = canonical untuk session+cache — boleh dipakai
+  semua lane; bedakan `svc` per-lane jika sumber sama punya tier beda.
+
+**48.5c — Fetch-etiket anti-tarpit (terukur 2026-10-23):**
+- FRED (fredgraph.csv) **men-tarpit semua custom UA** (Mozilla/5.0 bare,
+  goodsbooks-pricefeed → ReadTimeout); httpx default UA / curl → 200.
+  Untuk sumber "polite API" seperti FRED: **jangan set User-Agent**.
+- Docker container dengan IPv6 route rusak: httpx macet di v6 sebelum
+  fallback v4 → ReadTimeout palsu. Paksa AF_INET scoped bila perlu.
+- Serial fetch satu IP → tarpit window; gap ≥15s antar-seri aman.
+- fredgraph.csv kolom = `observation_date,<SERIES_ID>` (bukan `value`).
+
+**48.5d — Layer umum Bhumi TANPA filter (koreksi besar 2026-10-23):**
+- `/bhumigs/umum` (path di panel/items/layers) = virtual Next.js — DOWN.
+- `/expapi/umum/wms?filter=<ecdh>` = HANYA utk highlight Persil (bukan tile umum).
+- **`/expapi/bhumigeos/umum/wms`** = backend LIVE semua layer `umum:*`
+  (LBS=lahanbakusawah_new, LSD=lsd_merge, PTUS=PenggunaanTanah,
+  kawasan_hutan, Persil) — PNG langsung tanpa filter, F5-session-gated →
+  lane 'brw' (render-first VPS3).
+- **`/expapi/rtrw/wms`** = petabpn:* (rtrw_kabkot_merge dsb.) — lane 'brw'.
+- igtpr IGT-* shp_* entries di panel Bhumi = status **archived** —
+  GetCapabilities igtpr TIDAK memuatnya; semua tile = blank 1784B
+  identik. `igt:Zona Nilai Tanah` satu-satunya yg real (lane vps3).
+- Coverage LBS/LSD tipis — tile kosong di area non-sawah adalah wajar;
+  verifikasi di Karawang/Jateng (57KB/142uniq) bukan Emerald.
+
+**48.6 — Temuan ATR/BPN untuk SEMUA worker/delegator (2026-10-23):**
+
+- `geoportaltematik` WFS + `igtpr` WMS/WFS = PUBLIK tapi **geo-strict**
+  (IP datacenter → timeout). Lane wajib: tinyproxy VPS3 (residential).
+- `mprx bhumi_persil` = F5 + render-gate → **wajib browserless** dengan
+  resep 48.2 (UA asli + render-first + fetch dalam konteks + tile 512px).
+- `expapi/umum/wms` = tile terenkripsi ECDH per-session (filter AES).
+- `/bhumigs/*` = path virtual, tak nyata. `/api/proksi` = JSON-only.
+- Siteplan-revenue sudah punya lane produksi ini: `/wfs` (WFS generic)
+  + `/t/<svc>` (registry) — pakai, jangan duplikasi.
+- Axis-order EPSG:4326 = lat,lon — balik = diam-diam kosong.
+- Credential/cookie session → `session-vault` VPS3 :8301 (48.3), bukan file.
+- Tile hasil → shared tile-store vault (48.3) — jangan fetch ulang.
+
+---
+
+## 49. Cognitium Persona — Wajib Baca Sebelum Build/Upgrade Produk — HARD RULE (SAKLEK)
+
+> Ditetapkan 2026-10-24 — persona produk = source-of-truth scope/tone/safety.
+> Runtime chat auto-resolve `getPersona(productId)`; agent TIDAK auto-baca —
+> rule ini menutup gap itu.
+
+### 49.1 Aturan
+
+| No | Rule | Contoh | Status |
+|---|---|---|---|
+| 49.1 | **WAJIB** baca `CORE/lumina-cognitium/src/personas/<productId>.ts` sebelum build/upgrade/copywriting/UI produk yang punya persona | dir `lumina-marktbit` → persona `marktbit` (strip prefix `lumina-`) | Hard |
+| 49.2 | **DILARANG** invent scope/tone/klaim produk sendiri kalau persona ada — ikuti `scope`, `PROMPTS`, `SAFETY`, `tools` | marktbit: "never financial advice" wajib dipatuhi copy | Hard |
+| 49.3 | Produk tanpa persona → **JANGAN** klaim persona ada; buat `personas/<id>.ts` + register di `personas/index.ts` dulu, atau tanya owner | pdfstudio, paybridge → butuh file baru | Hard |
+| 49.4 | Wiring chat produk **WAJIB** pola canonical: `components/CognitiumChat.tsx` + `app/api/cognitium/chat/route.ts` proxy → `https://cognitium.devproflow.com/api/cognitium/chat` + mount di layout root | marktbit = referensi implementasi | Hard |
+| 49.5 | Proxy **DILARANG** ke localhost/127.0.0.1 — base URL fallback = domain produksi cognitium; env override `*_COGNITIUM_API_URL` | `MARKTBIT_COGNITIUM_API_URL` | Hard |
+| 49.6 | productId persona **HARUS** cocok dengan yang dikirim widget — mismatch → `404 unknown_product` | widget kirim `productId:'mosquemu'` → registry `mosquemu` | Hard |
+
+### 49.2 Checklist wiring produk baru
+
+1. Buat persona `personas/<productId>.ts` (scope + surfaces + PROMPTS + SAFETY
+   + buildSystemPrompt) → register di `personas/index.ts` Map.
+2. Copy pola `components/CognitiumChat.tsx` + `app/api/cognitium/chat/route.ts`
+   dari `lumina-marktbit/apps/web` (canonical).
+3. Mount `<CognitiumChat />` di layout root; kirim `productId` yang terdaftar.
+4. Set env `<PRODUK>_PRODUCT_API_URL` (toolBase/context) +
+   `NEXT_PUBLIC_TURNSTILE_SITE_KEY` bila enforce — JANGAN hardcode key.
+5. Verifikasi: `POST {productId,surface:'web',messages}` → jawaban persona,
+   bukan `unknown_product`/`unknown_surface`.
+
+---
+
+## 50. Publishing Language — English Default — HARD RULE (SAKLEK)
+
+> Ditetapkan 2026-10-27 — dilanggar pada post FB MarktBit pertama
+> (caption + teks kartu terbit berbahasa Indonesia; dikoreksi di hari sama).
+> Berlaku untuk SEMUA produk dan SEMUA kanal outbound.
+
+### 50.1 Aturan (SAKLEK)
+
+| No | Rule | Status |
+|---|---|---|
+| 50.1 | Semua konten yang dipublish ke platform publik (FB, Reddit, Telegram, X, IG, forum, dsb) — caption, judul, bio, komentar — **WAJIB English** | Hard |
+| 50.2 | Teks yang **di-render ke dalam aset** (kartu, banner, thumbnail, watermark) juga **WAJIB** English — bukan hanya caption | Hard |
+| 50.3 | **Satu-satunya pengecualian**: channel/grup berbahasa China/Korea → boleh zh/ko; selain itu bahasa non-English **tidak boleh** | Hard |
+| 50.4 | Bahasa Indonesia / bahasa lain **DILARANG** untuk konten publik kecuali perintah eksplisit owner untuk konten spesifik itu | Hard |
+| 50.5 | Job spec / feed template berisi caption non-English ke kanal publik = bug — perbaiki template-nya, JANGAN publish dulu | Hard |
+| 50.6 | Konten internal (draft, ledger, log, laporan ke owner) boleh bahasa owner — aturan ini **hanya** untuk outbound/publik; konten publik **tidak boleh** non-English | Hard |
+
+---
+
+## 51. Account & Channel Provisioning Policy — HARD RULE (SAKLEK)
+
+> Ditetapkan 2026-10-31 — mandat owner: "perbaiki, update, upgrade — SEMUA
+> account yang dibutuhkan untuk medsos DAN telekomunikasi — semua di 5 benua
+> wajib aktif — terapkan keras di skill, canonical skill, global rules, semua
+> system, VPS, dan local laptop."
+> Machine truth: `VPS1:/opt/lumina/social-publisher/accounts.json` → doc view
+> `docs/00-master/LUMINA-SOCIAL-ACCOUNTS-SSOT.md`.
+
+### 51.1 Umbrella-first & zero-phone-first (SAKLEK)
+
+| No | Rule | Status |
+|---|---|---|
+| 51.1.1 | **UMBRELLA-FIRST**: distribusi konten default lewat akun pusat (FB Pages portfolio Lumina DevFlo, YT `@DevProFlow` playlists, Reddit `u_devproflowhq`, LinkedIn Dev Proflow). Akun per-produk **HANYA** bila channel zero-phone ATAU produk wajib identitas sendiri | Hard |
+| 51.1.2 | **ZERO-PHONE-FIRST**: TG channels + FB Pages = provisioning tanpa nomor baru. **DILARANG** coba nomor baru/VoIP — Meta/X/Discord tolak range virtual (bukti 31-Okt: SMS IG tidak pernah tiba) | Hard |
+
+### 51.2 Phone-bound = owner-gate (SAKLEK)
+
+| No | Rule | Status |
+|---|---|---|
+| 51.2 | IG/X/TikTok per-produk, Discord server, WA dedicated numbers → daftar di SSOT §5 sebagai blocker. **JANGAN** eksekusi, **JANGAN** beli nomor. Nomor = resource langka (owner: 1909 + nomor sentral saja) | Hard |
+
+### 51.3 Anti-hoax (SAKLEK)
+
+| No | Rule | Status |
+|---|---|---|
+| 51.3 | Status `live` **HANYA** dengan bukti URL (t.me → HTTP 200, permalink FB/YT). Gagal → `gated:<gate>` + bukti, maks 3x retry (§39.7). **DILARANG** klaim live tanpa bukti halaman | Hard |
+
+### 51.4 Machine map & scope-lock (SAKLEK)
+
+| No | Rule | Status |
+|---|---|---|
+| 51.4.1 | `accounts.json` = satu-satunya machine map; doc regen **HANYA** lewat `scripts/lumina-social-accounts-export.py` (blok `AUTO:` — **DILARANG** edit manual) | Hard |
+| 51.4.2 | **PARKED/INTERNAL — jangan masuk wave**: urban-pitstop, auto-life-diary (TG privat — owner decision); webmail, siteplan-revenue, trader = internal-only; **aman-cafe + asean-bakery = INTERNAL — skip dari SEMUA wave** | Hard |
+| 51.4.3 | **devflo TIDAK perlu TG channel sendiri** — umbrella sudah punya FB Page + YT + Reddit; **JANGAN** boros slot `@handle` di cap public-admin Telegram | Hard |
+| 51.4.4 | **Lifecycle `status` field = canonical** (accounts.json, owner-only changes): `active` (publik jalan), `parked` (produk konsumen diparkir), `internal` (tool/bisnis internal — tak pernah publik), `umbrella` (lumina-devflo), `alias:<target>`. **Semua lane/wave/harvest/bridge WAJIB hold `status ∈ {parked,internal}`** — satu check universal, bukan list manual; `_meta.lists` = sumber list, **DILARANG** hardcode daftar produk di script/prompt. Field `*_status` per-lane = catatan, BUKAN lifecycle | Hard |
+
+### 51.5 Identity & Telecom — KEWAJIBAN (SAKLEK, owner directive 2026-10-31)
+
+| No | Rule | Status |
+|---|---|---|
+| 51.5.1 | **SEMUA `*@devproflow.com` WAJIB forward → `admin.devproflow@gmail.com`** (HARD RULE, owner directive 2026-11-07) — **diimplementasikan di CF Email Routing**: catch-all zone `devproflow.com` = `forward: admin.devproflow@gmail.com` (rules literal dpo/privacy/contact/hello/ops/uji.bramita/support/admin juga → gmail). **Pengecualian satu-satunya**: subdomain `*@mail.devproflow.com` = internal Postfix (mailbox OTP bot — TIDAK lewat CF, jangan ubah). Setiap alias/akun baru `<x>@devproflow.com` yang dibuat **otomatis** mendarat di gmail admin — verifikasi via API `GET /zones/<zid>/email/routing/rules/catch_all` bila ragu; alias yatim = bug → perbaiki routing dulu. Bot membaca mail apex lewat Gmail (fetchmail/IMAP), bukan worker | Hard |
+| 51.5.2 | **WA = WAJIB nomor 1909** — satu-satunya nomor WhatsApp | Hard |
+| 51.5.3 | **SMS-primary** (hanya bila tak terhindarkan) **WAJIB** nomor **1909** — SMS bridge fisik (Realme+VPS3→Maildir gmail-uji) sudah live di SIM itu, terbukti menangkap OTP IG. **4419 = cadangan saja**, jangan jadi primary (owner decision 2026-10-31 — 1909 SMS+WA sekaligus) | Hard |
+| 51.5.5 | **Split peran nomor** (owner directive 2026-10-31): **1909 = PUBLIC/PRODUK** — WA bisnis, SMS-primary, identitas Telegram publik, CTA customer-facing. **4419 = INTERNAL SYSTEM SAJA** — akun internal, verifikasi sistem, identitas non-publik. **DILARANG** pakai 4419 untuk channel/akun/konten yang menghadap publik atau produk; **DILARANG** pakai 1909 untuk kebutuhan internal-murni yang tidak publik. Akun TG ke-2 (untuk produk) = **1909**, bukan 4419 | Hard |
+| 51.5.4 | **PRINSIP KERAS**: **JANGAN** ada channel yang pakai SMS. Channel yang **MEMAKSA** SMS-verify → **SKIP + catat blocker** — jangan dicoba-coba nomor lain. Preferensi mutlak: **email-only > skip** | Hard |
+| 51.5.6 | **IG/PER-PRODUCT ACCOUNT = TANPA NOMOR HP (SAKLEK)** — akun per-produk **WAJIB email-only, DILARANG bind nomor HP apapun** — sentralisasi lewat kepemilikan Portfolio/Pages, bukan lewat nomor. Platform memaksa phone → **skip/blocked** (§51.5.4). `+6281290904419` **hanya** di-bind ke persona Meta sentral (FB "Lumina Dev" = owner Portfolio+Pages). `+6285287851909` = **kontak publik saja** (WA CTA, identitas TG produk, SMS-primary ke customer) | Hard |
+| 51.5.8 | **MINIMAL SCRIPT FLOW KE MEDSOS (SAKLEK, owner directive 2026-10-31)** — **DILARANG** menjalankan flow browser/script otomatis ke platform sosial (FB/IG/TikTok/X/dll) untuk operasi akun (rename, settings, appeal, verifikasi) — scripted interaction = sinyal bot → checkpoint/suspend (terbukti 31-Okt: mobile Switch memicu `/nt/checkpoint/`). Operasi akun = **manual/browserless interaktif** (device terpercaya/owner) atau **API resmi**. Pengecualian: drain/poster resmi yang memang dirancang untuk posting (API/lane berjalan normal), dan jalur **iklan** resmi (Ads Manager/API) — itu tetap boleh otomatis | Hard |
+| 51.5.10 | **`uji.bramitha@gmail.com` = IDENTITAS LEGAL/PERSONA SAJA (SAKLEK, owner directive 2026-11-07)** — boleh dipakai HANYA untuk keperluan legal yang memang memerlukan persona nyata (jobseeker dollar-hunt lanes, akun pemerintah/OSS, legal-name field pajak/payout). **DILARANG** untuk akun produk, platform publish/distribusi, stock, social, atau registrasi apapun yang mewakili produk/perusahaan — itu pakai jalur canonical (`admin.devproflow@gmail.com` / `<produk>@devproflow.com` / `stock@`·`lumina-labs@devproflow.com`). Selesai 2026-11-07: TradingView `u/marktbit` migrated → admin gmail; Adobe ID stray uji gmail → DELETED | Hard |
+| 51.5.7 | **SATU AKUN PUSAT "LUMINA LABS" PER PLATFORM (SAKLEK, owner directive 2026-10-31)** — setiap platform non-page (IG, TikTok, X, LinkedIn, Reddit, dst) punya **SATU akun pusat `luminalabs`** yang cover SEMUA produk di bawah payung DevProFlow. **DILARANG** bikin akun standalone per-produk di platform non-page (= sinyal koordinasi → ban massal). **Pengecualian**: platform dengan struktur Page/sub-channel native (FB Pages, TG channels, YT playlists) **BOLEH** per-produk — selama di bawah kepemilikan persona pusat. Nama pusat canonical = identitas **"Lumina Dev"** yang SUDAH ADA (FB persona + Portfolio owner, 4419 — di bawah payung DevProFlow). Implementasi IG: **RENAME akun existing** (`theauroratoday` → `lumina.dev`, fallback `lumina_dev`/`devproflow`) — **DILARANG bikin akun baru** | Hard |
+| 51.5.9 | **BROWSER ESCALATION CASCADE — script-first → manual-browser (SAKLEK, owner directive 2026-11-01)** — Berlaku untuk **SETIAP task yang memang memerlukan browser, tanpa kecuali**. **Step 1 = script/batch path** (Playwright/DOM batch — jalur tercepat). **Step 2 = jika script buntu/gagal/blocked** → **LANGSUNG eskalasi manual browser lane**: kendarai browser Lumina langkah-per-langkah (klik, navigasi, isi form, tunggu render) via CDP/Playwright interaktif dengan session-vault/persistent profile — bukan script monolitik, tapi aksi atomik satu-satu. **DILARANG** declare `blocked` sebelum manual-browser dicoba. Bukti 31-Okt: script FB rename gagal total → manual step-by-step sukses (8 avatar + 3 reactivation). **Pengecualian silang**: medsos account-ops (§51.5.8) **skip step-1** — langsung manual/API resmi (script flow medsos dilarang); posting drains & jalur iklan resmi tetap otomatis | Hard |
+
+---
+
+## 52. OSINT House — lumina-mcp-osint — HARD RULE (SAKLEK)
+
+**Satu rumah untuk SEMUA kemampuan OSINT.** Canonical code: `packages/lumina-mcp-osint/` (103 tools: 75 osint + 28 geo). Mirror identik hidup di `mcp-tools/tools/{osint,geo}` — **jangan patch mirror langsung**; patch canonical → jalankan `node packages/lumina-mcp-osint/scripts/lumina-mcp-osint-sync-check.js` (exit 1 = drift).
+
+| No | Rule | Status |
+|---|---|---|
+| 52.1 | **Endpoints**: `https://mcp-osint.devproflow.com` (public, auth_basic di `/tools`) · `http://5.189.188.41:7334` (VPS1 direct) · `/health` open · `/tools` (name+schema+data_mode) · `/capability-map` (federated map) · `POST /call` `{"tool","params"}` (direct execute — juga pintu federasi antar domain MCP) | Hard |
+| 52.2 | **data_mode WAJIB dibaca** sebelum percaya output: `real-api`=data sumber nyata, `hybrid`=real+heuristik, `ai-sim`=estimasi AI (label; jangan klaim sebagai fakta), `local`=komputasi lokal. Stats: real-api 15, hybrid 30, ai-sim 23, local 35 | Hard |
+| 52.3 | **Breach/credential tools TIDAK PERNAH output plaintext password/credential pair** — metadata only (LeakCheck). ProxyNova-style dumps dilarang | Hard |
+| 52.4 | XSS/exposure tools **hanya untuk aset milik/authorized** — bukan target pihak ketiga | Hard |
+| 52.5 | `dark_web_intel_scanner` = clearnet-side only (Ahmia/psbdmp/Tor-exit-list/LeakCheck) — **tidak ada** akses .onion, tidak ada Tor circuit | Hard |
+| 52.6 | Env: `LUMINA_L9_DISABLE=1` (bypass L9 LLM refine — dipasang di container) · `LUMINA_AI_DISABLE=1` · `LUMINA_OSINT_STATE_DIR` (`/state` via volume `lumina-mcp-osint-state`) · `OPENWEATHER_API_KEY` (weather opsional) · `LUMINA_MCP_ENDPOINTS` (JSON map domain→base URL untuk federate) | Reference |
+| 52.7 | `osintHttp` action `federate` = panggil tool di domain MCP lain via `/call` — gunakan itu, jangan duplikat implementasi | Hard |
+| 52.8 | ~50 geo/param tools pakai **param-dispatch** (bukan `action:'list'`) — error validasi param = perilaku benar, bukan crash | Reference |
+| 52.9 | Google/DDG scraping fragile by nature — cascade sudah DDG→Bing→Google (`webSearch`); kalau 0 hasil di jaringan kamu = kemungkinan egress blocking, bukan bug | Reference |
+
+Docs: `packages/lumina-mcp-osint/{OSINT-MATRIX.md,OSINT-CODE-REVIEW.md}` · registry: `registry/osint-capability-map.json`
+
+---
+
+## 53. Copypack-First — God-Tier Copywriting Wajib untuk SEMUA Generasi — HARD RULE (SAKLEK)
+
+**Owner directive 2026-11-06: copywriting WAJIB level god-tier untuk SEMUA calon/produk dan SEMUA task generate apapun — komposisi harus benar-benar nyambung dengan isi bahan, tidak asal/asal-asalan.**
+
+Setiap task yang menghasilkan konten/aset/copy untuk produk manapun — logo, emblem, avatar, cover, iklan, hero, poster, flyer, feed card, caption, video, audio, persona-image, teks publik — **WAJIB resolve copypack produk lebih dulu**: `tools/godgen/copypacks/<product>.copypack.json` (canonical; mirror deployed di VPS2 `/opt/lumina/ads-batch/copypacks/`). Copypack = satu-satunya sumber vocabulary / archetype / hook / claims / constraints — aturan ini mengangkat gate GODGEN-SSOT §12.5 menjadi aturan global untuk semua lane, bukan hanya campaign planner.
+
+| No | Rule | Status |
+|---|---|---|
+| 53.1 | **COPYPACK-FIRST**: sebelum menulis SATU prompt/copy pun, baca copypack produk — `claims_allowed`, `archetypes`, `hook_bank`, `shot_templates`, `static` (headline/sub banks), `cta_ladder`, `language_policy`, `prompt_negative_terms` | Hard |
+| 53.2 | Komposisi prompt/copy WAJIB dibangun dari isi copypack + persona produk (§49) — motif/visual dari archetype & facts, klaim hanya dari `claims_allowed`. **DILARANG** tema/komposisi invent yang tidak nyambung dengan bahan — kasus nyata: emblem "stack of books" untuk GoodsBooks (SaaS inventory F&B, bukan toko buku) = off-brand → diregenerasi 6-Nov dengan motif ticket-rail/cloche/barcode dari vocabulary pack | Hard |
+| 53.3 | Produk tanpa copypack → **WAJIB buat copypack dulu** (dari persona `CORE/lumina-cognitium/src/personas/<id>.ts` + fakta yang sudah diverifikasi owner) atau eskalasi ke owner. Generate tanpa copypack = pelanggaran — hasil dianggap tidak maksimal by-definition | Hard |
+| 53.4 | `prompt_negative_terms` + `claims_forbidden_{standard,product}` WAJIB di-merge ke `neg` job — **dan DILARANG menyebut istilah terlarang di field manapun termasuk `neg`**: prompt guard worker mem-block istilah manusia ("people/hands/chef/silhouette") bahkan di frasa "no people" — terbukti 4 job goodsbooks ter-BLOCKED 6-Nov sebelum diperbaiki | Hard |
+| 53.5 | Tiap item di job/brief WAJIB mencatat `facts_used[]` yang menunjuk fakta dari pack — item tanpa fakta bahan = blocked (planner sudah fail-closed; aturan ini menjadikannya gate universal untuk job manual/brief tangan sekalipun) | Hard |
+| 53.6 | Copy yang menghadap publik WAJIB diambil dari pack: title/sub dari `static.headline_bank`/`sub_bank`, CTA dari `cta_ladder` (target `verify:true` wajib 200), hook dari `hook_bank`, struktur format dari `static.formats`. **DILARANG** tulis copy lepas untuk materi yang pack-nya sudah ada | Hard |
+| 53.7 | Scope: berlaku untuk calon-produk dan produk aktif, di SEMUA lane generate — `lumina-adgen` jobs, `god-tier-pipeline`, `lumina-flyer-compose`, persona-image, feed content-gen, caption otomatis, dan handoff prompt apapun | Hard |
+
+Referensi: `LUMINA-COPYPACK-SSOT.md` · `tools/godgen/lumina-ads-planner.py` (fail-closed `ADS_REQUIRE_COPYPACK=1`) · `docs/00-master/LUMINA-LOGO-AVATAR-SSOT.md` §0/§2 · `tools/godgen/copycraft.md`
+
+---
+
+## 54. VPS Asset & Model Placement — Anti-Duplikasi — HARD RULE (SAKLEK)
+
+**Owner directive 2026-11-06: VPS3 HANYA untuk beban yang wajib GPU-interaktif atau wajib egress-residential. Semua batch job, cold storage, durable output, dan model yang tidak GPU-urgent WAJIB ditempatkan di VPS2 (model zoo/storage) atau VPS1 (service CPU realtime). DILARANG ada duplikat file di VPS manapun atau lintas VPS — satu copy canonical, sisanya symlink.**
+
+Ditetapkan setelah insiden disk VPS3 penuh (229GB @ 100%): audit menemukan `umt5-xxl-encoder`/`ae.safetensors`/`pulid_flux` terduplikat di `godgen/models` DAN `models/comfyui`, `godgen/out` 8.4GB output durable menumpuk di GPU box, dan `swapfile2` 14GB memakan ruang model.
+
+| No | Rule | Status |
+|---|---|---|
+| 54.1 | **VPS3 = GPU-mandatory interaktif + egress-residential SAJA**: LLM lane (llama-swap), fast image-gen (flux-dev/klein/zimg/RealVisXL), video Wan2.2-5B, pulid/persona, RealESRGAN, ComfyUI interaktif, Camoufox/browserless (lane egress IndiHome §36 — bukan karena GPU) | Hard |
+| 54.2 | **Batch job WAJIB ke VPS2**: Qwen-Image-Layered→PSD, Wan2.2-14B, audio-batch (XTTS/MusicGen/ACE-Step), TripoSR/3D, upscale massal — lane canonical `/opt/lumina-comfyui` (CPU `:8189`) + `/opt/lumina-layered` + `lumina-layered.py` | Hard |
+| 54.3 | **Durable output DILARANG parkir di VPS3**: `godgen/out` = staging sementara — WAJIB sync ke VPS2 (`/opt/lumina-godgen/out-vps3-archive` atau ASSET store §46) lalu dibersihkan. Output durable di VPS3 = pelanggaran sama seperti `/tmp` (§46.3.2) | Hard |
+| 54.4 | **NO-DUPLICATE (SAKLEK)**: file model/asset yang sama DILARANG tersimpan 2× di host yang sama (lintas folder tree) atau lintas VPS. Satu copy canonical + symlink. Sebelum download/copy model → cek `md5sum` kandidat lokasi dulu. Model yang dipakai >1 runtime (ComfyUI/godgen/sd-cli) → canonical di satu path, konsumen lain via symlink/`extra_model_paths.yaml` | Hard |
+| 54.5 | **Sebelum deploy asset besar ke VPS3**: WAJIB cek `df -h /mnt/lumina-vps3-data` (keep ≥10GB free) + `free -g` + nvidia-smi — dan tanyakan "apakah ini GPU-urgent atau bisa di VPS1/2?". Deploy besar ke VPS3 tanpa cek = pelanggaran | Hard |
+| 54.6 | **Cold storage/model zoo canonical = VPS2** (`/opt/lumina-godgen/models`, `/opt/lumina-layered/models`): asset jarang-dipakai atau oversize-VRAM (mis. `gpt-oss-20b` 12GB > VRAM 8GB → VPS1 CPU lane) tidak boleh ditahan di VPS3 "untuk nanti" | Hard |
+| 54.7 | **Swap/sistem di VPS3**: swapfile data-disk max 8GB — beban swap nyata ditanggung zram (pri 100). DILARANG menambah swapfile/data-disk file sistem tanpa cek dampak model disk | Hard |
+| 54.8 | **VPS1 = service CPU realtime + cadangan**: OCR lane `:12441`, embeddings, rembg/BiRefNet, senses-gw `:11441`, CPU-LLM fallback (model >VRAM VPS3). Storage besar non-service → VPS2, bukan VPS1 | Hard |
+| 54.9 | Model di VPS3 yang ternyata tersedia/dipakai lane CPU VPS1/2 (mis. klein Q4 ada di 3 host — itu SAH karena tiap host = lane produksi sendiri) — yang dilarang adalah duplikat DALAM satu host dan parkir tanpa lane | Hard |
+
+Referensi: `docs/00-master/LUMINA-GODGEN-SSOT.md` §2 placement-policy · audit 2026-11-06 (dedup +4.7GB, out-archive +8.4GB, swap-shrink +6GB, layered-relocate +30GB)

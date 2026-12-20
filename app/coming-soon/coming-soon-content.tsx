@@ -1,8 +1,21 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
+import LangSwitcher from '../../components/lang-switcher';
 
-export default function ComingSoonContent() {
+type T = {
+  nav: { home: string; about: string; products: string };
+  comingSoon: {
+    badge: string;
+    sub: string;
+    subSub: string;
+    viewAll: string;
+    backHome: string;
+    questions: string;
+  };
+};
+
+export default function ComingSoonContent({ t }: { t: T }) {
   const searchParams = useSearchParams();
   const productName = searchParams.get('name') || 'This product';
 
@@ -21,14 +34,15 @@ export default function ComingSoonContent() {
           </a>
           <div className="flex items-center gap-4 text-xs text-[#a1a4a5]">
             <a href="/" className="hover:text-white transition-colors">
-              Home
+              {t.nav.home}
             </a>
             <a href="/about" className="hover:text-white transition-colors">
-              About
+              {t.nav.about}
             </a>
             <a href="/products" className="hover:text-white transition-colors">
-              Products
+              {t.nav.products}
             </a>
+            <LangSwitcher compact />
           </div>
         </div>
       </nav>
@@ -36,7 +50,7 @@ export default function ComingSoonContent() {
       <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#292d30] bg-[#0a0a0c] text-xs text-[#a1a4a5] mb-8 animate-fade-in">
           <span className="inline-block w-2 h-2 rounded-full bg-[#ffca16] animate-pulse" />
-          <span className="font-mono-label">under construction</span>
+          <span className="font-mono-label">{t.comingSoon.badge}</span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-serif-display tracking-tight mb-4 text-[#fcfdff] animate-fade-up">
@@ -47,14 +61,14 @@ export default function ComingSoonContent() {
           className="text-base sm:text-xl text-[#a1a4a5] mb-2 animate-fade-up"
           style={{ animationDelay: '0.1s' }}
         >
-          is under active development.
+          {t.comingSoon.sub}
         </p>
 
         <p
           className="text-sm text-[#6e727a] mb-12 animate-fade-up"
           style={{ animationDelay: '0.15s' }}
         >
-          We&apos;re building something great. Stay tuned for updates.
+          {t.comingSoon.subSub}
         </p>
 
         <div
@@ -62,7 +76,7 @@ export default function ComingSoonContent() {
           style={{ animationDelay: '0.2s' }}
         >
           <a href="/products" className="btn-white-pill inline-flex items-center gap-2">
-            View All Products
+            {t.comingSoon.viewAll}
             <svg
               className="w-4 h-4"
               fill="none"
@@ -74,12 +88,12 @@ export default function ComingSoonContent() {
             </svg>
           </a>
           <a href="/" className="btn-ghost inline-flex items-center gap-2">
-            Back to Home
+            {t.comingSoon.backHome}
           </a>
         </div>
 
         <div className="mt-16 pt-8 border-t border-[#292d30] text-xs text-[#6e727a]">
-          Questions?{' '}
+          {t.comingSoon.questions}{' '}
           <a href="mailto:hello@devproflow.com" className="text-iris hover:underline">
             hello@devproflow.com
           </a>

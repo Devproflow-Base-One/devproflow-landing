@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Inter, JetBrains_Mono, Playfair_Display } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 import LandscapeLock from '../components/landscape-lock';
+import LuminaAdSlot from '../components/ads/LuminaAdSlot';
+import { getLang } from '../lib/i18n';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -26,7 +29,7 @@ const playfairDisplay = Playfair_Display({
 
 const siteUrl = 'https://devproflow.com';
 const siteDescription =
-  'Pure-black SaaS studio — 18 products on one hardened core, 10 live in production, 300+ Chrome extensions.';
+  'Pure-black SaaS studio — 23 products on one hardened core, 15 live in production, 300+ Chrome extensions.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -93,41 +96,47 @@ const jsonLd = {
       url: siteUrl,
       publisher: { '@id': `${siteUrl}/#org` },
     },
-    {
-      '@type': 'ItemList',
-      name: 'DevProFlow Product Ecosystem',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Lumina MarktBit', url: 'https://marktbit.devproflow.com' },
-        { '@type': 'ListItem', position: 2, name: 'Mosquemu', url: 'https://mosquemu.devproflow.com' },
-        { '@type': 'ListItem', position: 3, name: 'PayBridge', url: 'https://paybridge.devproflow.com' },
-        { '@type': 'ListItem', position: 4, name: 'AuroraToday', url: 'https://auroratoday.devproflow.com' },
-        { '@type': 'ListItem', position: 5, name: 'ASEAN Bakery', url: 'https://asean-bakery.devproflow.com' },
-        { '@type': 'ListItem', position: 6, name: 'ASEAN Sportainment', url: 'https://asean-sportainment.devproflow.com' },
-        { '@type': 'ListItem', position: 7, name: 'Lumina Webmail', url: 'https://webmail.devproflow.com' },
-        { '@type': 'ListItem', position: 8, name: 'Lumina NutriGo', url: 'https://nutrigo.devproflow.com' },
-        { '@type': 'ListItem', position: 9, name: 'The Calastia Terrace', url: 'https://calastia.devproflow.com' },
-        { '@type': 'ListItem', position: 10, name: 'ArtistForge', url: 'https://artistforge.devproflow.com' },
-        { '@type': 'ListItem', position: 11, name: 'LuminaFlix', url: 'https://luminaflix.devproflow.com' },
-      ],
-    },
   ],
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const lang = await getLang();
   return (
     <html
-      lang="en"
+      lang={lang === 'zh' ? 'zh-CN' : lang}
       className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable} ${playfairDisplay.variable}`}
     >
       <head>
         <meta name="6a97888e-site-verification" content="90d582bd32f6f40c996223253db445f6" />
         <script
+          data-cfasync="false"
+          src="https://cmp.gatekeeperconsent.com/min.js"
+        ></script>
+        <script
+          data-cfasync="false"
+          src="https://the.gatekeeperconsent.com/cmp.min.js"
+        ></script>
+        <script async src="//www.ezojs.com/ezoic/sa.min.js"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'window.ezstandalone = window.ezstandalone || {}; ezstandalone.cmd = ezstandalone.cmd || [];',
+          }}
+        />
+        <script src="//ezoicanalytics.com/analytics.js"></script>
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased">{children}
+      <body className="antialiased">
+        <Script src="/lumina-cmp.js" strategy="lazyOnload" />
+        <Script src="/lumina-ads-client.global.js" strategy="lazyOnload" />
+        <Script src="/kunang/three.min.js" strategy="lazyOnload" />
+        <Script src="/kunang/kunang-embed-bundle.js" strategy="lazyOnload" />
+        {children}
         <LandscapeLock />
+        <LuminaAdSlot product="apex" placement="footer" reserve={250} />
       </body>
     </html>
   );

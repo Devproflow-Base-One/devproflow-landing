@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { getT } from '../../lib/i18n';
 import ComingSoonContent from './coming-soon-content';
 
 export const metadata: Metadata = {
@@ -7,10 +8,11 @@ export const metadata: Metadata = {
   description: 'This product is under active development. Stay tuned for updates.',
 };
 
-export default function ComingSoonPage() {
+export default async function ComingSoonPage() {
+  const { t } = await getT();
   return (
     <Suspense fallback={null}>
-      <ComingSoonContent />
+      <ComingSoonContent t={t} />
     </Suspense>
   );
 }

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import LangSwitcher from '../../components/lang-switcher';
+import { getT } from '../../lib/i18n';
 
 export const metadata: Metadata = {
   title: 'Engineering Services — Automation, Integrations & Infrastructure | DevProFlow',
@@ -6,64 +8,11 @@ export const metadata: Metadata = {
     'DevProFlow Studio delivers production-grade automation: business process automation, smart messaging integrations, cloud infrastructure engineering, and data pipelines. Remote-first, worldwide.',
 };
 
-const capabilities = [
-  {
-    title: 'Business Process Automation',
-    desc: 'End-to-end workflow automation that removes recurring manual work — orchestrated pipelines with monitoring, retry semantics and audit trails.',
-    items: ['n8n / Make / Zapier', 'Python services', 'Event-driven pipelines', 'Third-party API integration'],
-  },
-  {
-    title: 'Smart Messaging & Chatbots',
-    desc: 'Production chatbot systems on Telegram and WhatsApp with real backends — order intake, knowledge-base answers, approval flows and human handoff.',
-    items: ['Telegram & WhatsApp', 'Chat engine integration', 'Approval workflows', 'CRM handoff'],
-  },
-  {
-    title: 'Cloud & Infrastructure Engineering',
-    desc: 'Server provisioning, containerized deployments, reverse proxy and TLS, observability and backup strategy — delivered with documentation and handover.',
-    items: ['Docker & Compose', 'Reverse proxy & TLS', 'CI/CD', 'Monitoring & alerting'],
-  },
-  {
-    title: 'Data Engineering & Web Intelligence',
-    desc: 'Reliable data acquisition and enrichment pipelines — browser automation, scheduled collectors, deduplication and delivery to your warehouse or sheets.',
-    items: ['Browser automation', 'Scheduled collectors', 'Deduplication & QA', 'Warehouse delivery'],
-  },
-];
-
-const engagements = [
-  {
-    name: 'Operations Automation Platform',
-    detail:
-      'A distributed worker platform processing queued tasks around the clock — scheduled jobs, mail ingestion and health monitoring with automatic recovery and per-task audit logs.',
-    tags: ['Workers', 'Queues', 'Observability', 'Containers'],
-  },
-  {
-    name: 'Managed Browser Automation',
-    detail:
-      'A controlled browser automation layer for long-running web workflows — data collection, form processes and regression testing — with persistent sessions and artifact evidence per run.',
-    tags: ['Browser automation', 'Session management', 'Evidence artifacts'],
-  },
-  {
-    name: 'Messaging & Approval Bridge',
-    detail:
-      'Self-hosted communications layer unifying email processing, event-driven alerts and human approval flows across messaging channels.',
-    tags: ['Email processing', 'Event webhooks', 'Approval flows'],
-  },
-  {
-    name: 'Content & Asset Pipelines',
-    detail:
-      'Dedup-aware production pipelines delivering thousands of QA-checked assets — ledgers, retry/resume semantics and destination-aware rate limits.',
-    tags: ['Postgres', 'Deduplication', 'Retry semantics', 'Rate limiting'],
-  },
-];
-
-const process = [
-  { step: '01', title: 'Discovery call', desc: 'We map the workflow that costs your team hours — inputs, systems, edge cases.' },
-  { step: '02', title: 'Fixed-scope proposal', desc: 'Written scope, milestones, price and timeline. No surprises, no hourly drift.' },
-  { step: '03', title: 'Build & operate', desc: 'Delivered running in production — monitored, documented, with a handover session.' },
-  { step: '04', title: 'Retainer (optional)', desc: 'Ongoing operation, iteration and support under a monthly agreement.' },
-];
-
-export default function FreelancePage() {
+export default async function FreelancePage() {
+  const { t } = await getT();
+  const capabilities = t.freelance.capabilities;
+  const engagements = t.freelance.engagements;
+  const process = t.freelance.process;
   return (
     <main className="min-h-screen bg-black text-white">
       <div className="fixed inset-0 spotlight-halo opacity-20 pointer-events-none" />
@@ -78,14 +27,15 @@ export default function FreelancePage() {
           </a>
           <div className="flex items-center gap-4 text-xs text-[#a1a4a5]">
             <a href="#capabilities" className="hover:text-white transition-colors">
-              Capabilities
+              {t.nav.capabilities}
             </a>
             <a href="#work" className="hover:text-white transition-colors">
-              Work
+              {t.nav.work}
             </a>
             <a href="#engage" className="hover:text-white transition-colors">
-              Engage
+              {t.nav.engage}
             </a>
+            <LangSwitcher compact />
           </div>
         </div>
       </nav>
@@ -95,28 +45,26 @@ export default function FreelancePage() {
         <div className="text-center space-y-6 animate-fade-in">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#292d30] bg-[#0a0a0c] text-xs text-[#a1a4a5]">
             <span className="inline-block w-2 h-2 rounded-full bg-[#3ad389]" />
-            <span className="font-mono-label">accepting engagements</span>
+            <span className="font-mono-label">{t.freelance.badge}</span>
           </div>
           <h1 className="text-4xl sm:text-6xl font-serif-display text-white">
-            Engineering Services
+            {t.freelance.h1}
           </h1>
           <p className="text-lg sm:text-xl text-iris font-medium">
-            Automation, integrations & infrastructure — delivered to production
+            {t.freelance.sub1}
           </p>
           <p className="text-sm sm:text-base text-[#a1a4a5] max-w-2xl mx-auto leading-relaxed">
-            DevProFlow Studio is the services arm of Lumina Labs — the same engineering
-            behind a live ecosystem of 18 products. We design, deploy and operate
-            automation that keeps running after handover.
+            {t.freelance.sub2}
           </p>
         </div>
 
         {/* Capabilities */}
         <section id="capabilities" className="mt-20 scroll-mt-24">
           <div className="font-mono-label text-[#464a4d] uppercase tracking-[0.2em] text-xs">
-            capabilities
+            {t.freelance.capLabel}
           </div>
           <h2 className="text-3xl font-serif-display text-white mt-3">
-            What we deliver
+            {t.freelance.capTitle}
           </h2>
           <div className="grid md:grid-cols-2 gap-4 mt-8">
             {capabilities.map((s) => (
@@ -144,13 +92,13 @@ export default function FreelancePage() {
         {/* Work */}
         <section id="work" className="mt-20 scroll-mt-24">
           <div className="font-mono-label text-[#464a4d] uppercase tracking-[0.2em] text-xs">
-            selected work
+            {t.freelance.workLabel}
           </div>
           <h2 className="text-3xl font-serif-display text-white mt-3">
-            Systems in production
+            {t.freelance.workTitle}
           </h2>
           <p className="text-sm text-[#a1a4a5] mt-3 max-w-2xl">
-            A sample of platforms we designed, deployed and continue to operate.
+            {t.freelance.workSub}
           </p>
           <div className="grid md:grid-cols-2 gap-4 mt-8">
             {engagements.map((s) => (
@@ -178,10 +126,10 @@ export default function FreelancePage() {
         {/* Process */}
         <section className="mt-20">
           <div className="font-mono-label text-[#464a4d] uppercase tracking-[0.2em] text-xs">
-            how we engage
+            {t.freelance.processLabel}
           </div>
           <h2 className="text-3xl font-serif-display text-white mt-3">
-            A fixed-scope process
+            {t.freelance.processTitle}
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
             {process.map((p) => (
@@ -201,11 +149,10 @@ export default function FreelancePage() {
         <section id="engage" className="mt-20 scroll-mt-24">
           <div className="rounded-lg border border-[#292d30] bg-[#0a0a0c] p-10 sm:p-14 text-center">
             <h2 className="text-3xl sm:text-4xl font-serif-display text-white">
-              Start an <span className="text-iris">engagement</span>
+              {t.freelance.ctaTitle} <span className="text-iris">{t.freelance.ctaAccent}</span>
             </h2>
             <p className="text-sm sm:text-base text-[#a1a4a5] max-w-xl mx-auto mt-4 leading-relaxed">
-              Describe the workflow or system you need. We reply within one business
-              day with a concrete scope, price and timeline.
+              {t.freelance.ctaSub}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
               <a
@@ -215,11 +162,11 @@ export default function FreelancePage() {
                 hello@devproflow.com
               </a>
               <a href="/products" className="btn-ghost inline-flex items-center gap-2">
-                Explore the ecosystem
+                {t.freelance.ctaBtn}
               </a>
             </div>
             <div className="mt-8 text-xs text-[#6e727a] font-mono-label">
-              Remote-first · Worldwide delivery
+              {t.freelance.remote}
             </div>
           </div>
         </section>
@@ -235,10 +182,10 @@ export default function FreelancePage() {
           </div>
           <div className="flex items-center gap-5 text-xs text-[#6e727a]">
             <a href="/about" className="hover:text-white transition-colors">
-              About
+              {t.nav.about}
             </a>
             <a href="/products" className="hover:text-white transition-colors">
-              Products
+              {t.nav.products}
             </a>
           </div>
         </div>

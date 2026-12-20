@@ -1,6 +1,6 @@
 ---
 Version: 1.0
-Last Updated: 2026-09-23
+Last Updated: 2026-11-11
 Status: Active
 Scope: devproflow-landing (Next.js 16 standalone → VPS1 :3002 ← VPS2 edge nginx ← Cloudflare)
 ---
@@ -8,6 +8,25 @@ Scope: devproflow-landing (Next.js 16 standalone → VPS1 :3002 ← VPS2 edge ng
 # HISTORY — devproflow-landing
 
 ## Perubahan Terkini
+
+### 2026-11-11 — Adstack service token kosong → decide 401 (ads apex mati total)
+
+- **Bug**: container `lumina-devproflow-landing` punya `LUMINA_ADSTACK_SERVICE_TOKEN`
+  kosong (`${...:-}` fallback di compose) karena `.env` project tidak memuat
+  variabel tsb — semua `/api/lumina-ads/decide` → `{"ok":false,"Unauthorized"}`
+  → `<lumina-ad product="apex">` selalu fallback house/tak serve iklan network.
+- **Fix (infra, tanpa rebuild)**: append `LUMINA_ADSTACK_SERVICE_TOKEN=<value>`
+  (diambil dari `.env.vps`, md5-verified identik dengan `ADSTACK_API_TOKEN`
+  adstack) ke `/opt/lumina/lumina-project/VPS-deploy/.env` → `docker compose
+  -f docker-compose.devproflow-landing.yml up -d` recreate.
+- **Verified live**: token_len=64; `POST https://devproflow.com/api/lumina-ads/decide`
+  → `ok:true`, network=adsterra, iframe sandboxed domain-bound key; container healthy.
+- Backup: `.env.bak-adstacktoken-20261113`.
+- **GSC**: property domain `sc-domain:devproflow.com` ditambahkan + ownership
+  auto-verified (DNS provider); homepage `https://devproflow.com/` sudah indexed —
+  "Indexing requested" dikonfirmasi (priority crawl queue) untuk percepat
+  re-crawl ads.txt pasca-fix `pub-6015174915535808` (status AdSense masih
+  "Getting ready"/"Unauthorized" per 11 Nov — menunggu re-crawl Google).
 
 ### 2026-10-13 — Legal entity disclosure (Meta business verification requirement)
 
