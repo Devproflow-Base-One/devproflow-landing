@@ -25,11 +25,18 @@ export default function KunangMascot({
     let cancelled = false;
     const tryMount = () => {
       if (cancelled || !ref.current) return;
-      if (window.KunangEmbed) {
-        if (!handle) {
+      // gate ganda: bundle DAN three.min.js harus sudah termuat — lazyOnload tidak
+      // menjamin keduanya selesai sebelum efek React jalan (race terbukti live:
+      // mount melempar 'three.min.js belum dimuat' dan retry mati). try/catch +
+      // jadwal ulang berapapun hasilnya selama handle belum terbentuk.
+      if (!handle && window.KunangEmbed && (window as any).THREE) {
+        try {
           handle = window.KunangEmbed.mount({ el: ref.current, size, bloom, interactive: true });
+        } catch {
+          handle = null;
         }
-      } else if (tries++ < 50) {
+      }
+      if (!handle && tries++ < 75) {
         setTimeout(tryMount, 200);
       }
     };
