@@ -410,7 +410,7 @@ export const de: DeepPartial<Dict> = {
     clausesSub: 'Der Rahmen, der jede Open-Share-Beteiligung regelt.',
     clauseTitles: [
       'Was Sie kaufen',
-      'Läuft auf Vertrauen — und die Produkte sind echt',
+      'Läuft auf Vertrauen — öffentlicher Status ist explizit',
       'Einstieg — jeder Betrag ab $10',
       'Bewährungsphase — jedes Produkt in eigenem Takt',
       'Ausschüttungen — Netto-Umsatz nach Betriebskosten',

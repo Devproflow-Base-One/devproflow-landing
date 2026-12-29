@@ -1261,7 +1261,7 @@ export const en = {
     clausesSub: 'The framework that governs every open-share participation.',
     clauseTitles: [
       'What you are buying',
-      'This runs on trust — and the products are real',
+      'This runs on trust — public status is explicit',
       'Entry — any amount from $10',
       'Proving period — each product on its own clock',
       'Distributions — net revenue, after operating costs',

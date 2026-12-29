@@ -410,7 +410,7 @@ export const id: DeepPartial<Dict> = {
     clausesSub: 'Kerangka yang mengatur setiap partisipasi open-share.',
     clauseTitles: [
       'Apa yang Anda beli',
-      'Berjalan atas kepercayaan — dan produknya nyata',
+      'Berjalan atas kepercayaan — status publik eksplisit',
       'Masuk — jumlah berapa pun mulai $10',
       'Masa pembuktian — tiap produk dengan jadwalnya sendiri',
       'Distribusi — pendapatan bersih setelah biaya operasional',

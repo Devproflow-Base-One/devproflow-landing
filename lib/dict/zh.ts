@@ -408,7 +408,7 @@ export const zh: DeepPartial<Dict> = {
     clausesSub: '规范每一项 open-share 参与的框架。',
     clauseTitles: [
       '您购买的是什么',
-      '基于信任运行 — 且产品真实存在',
+      '基于信任运行 — 公开状态明确标注',
       '入门 — $10 起任意金额',
       '验证期 — 每个产品有自己的时间表',
       '分配 — 扣除运营成本后的净收入',
