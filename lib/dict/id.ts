@@ -46,7 +46,7 @@ export const id: DeepPartial<Dict> = {
     operational: 'semua sistem beroperasi',
     investorLine: "DevProFlow · Lumina Ecosystem — investor relations · partisipasi privat yang dinegosiasikan",
     investorLegal:
-      'Pernyataan berwawasan ke depan di halaman ini adalah angka perencanaan ilustratif, bukan laporan keuangan teraudit atau penawaran. Data terverifikasi dibagikan di data room di bawah NDA bersama. © 2026 Lumina Labs · devproflow.com',
+      'Pernyataan berwawasan ke depan di halaman ini adalah angka perencanaan ilustratif, bukan laporan keuangan teraudit atau penawaran. Data terverifikasi dibagikan di data room di bawah NDA bersama. © 2012 Lumina Labs · devproflow.com',
     products: 'Produk',
     about: 'Tentang',
   },
@@ -193,11 +193,7 @@ export const id: DeepPartial<Dict> = {
     stdP: 'Platform bersama dibangun di sekitar kontrol keamanan, privasi, dan aksesibilitas yang dapat diulang. Kami memverifikasi setiap surface produk secara individual sebelum membuat klaim kepatuhan yang lebih kuat.',
     contactTitle: 'Kontak',
     contactDesc: 'Mari bangun sesuatu yang hebat bersama. Kami hanya berjarak satu pesan.',
-    legalEntity: 'Usaha terdaftar',
-    operatedBy: 'dioperasikan oleh',
-    regEntity: 'Badan usaha terdaftar',
-    remote: 'Remote-first',
-    copyright: 'Lumina Labs © 2026 · DevProFlow',
+    copyright: 'Lumina Labs © 2012 · DevProFlow',
   },
   freelance: {
     badge: 'menerima proyek',
@@ -540,7 +536,7 @@ export const id: DeepPartial<Dict> = {
   privacyPage: {
     title: 'Kebijakan Privasi',
     updated: 'Terakhir diperbarui: 29 Desember 2026',
-    footer: '© 2026 DevProFlow · Lumina Labs. Hak cipta dilindungi.',
+    footer: '© 2012 DevProFlow · Lumina Labs. Hak cipta dilindungi.',
     sections: [
       {
         h: '1. Pendahuluan',
@@ -713,7 +709,7 @@ export const id: DeepPartial<Dict> = {
   deleteDataPage: {
     title: 'Kebijakan Penghapusan Data',
     updated: 'Terakhir diperbarui: 29 Desember 2026',
-    footer: '© 2026 DevProFlow · Lumina Labs. Hak cipta dilindungi.',
+    footer: '© 2012 DevProFlow · Lumina Labs. Hak cipta dilindungi.',
     sections: [
       {
         h: 'Cara Menghapus Data Anda',

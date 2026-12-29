@@ -213,7 +213,7 @@ export default async function ProductsPage() {
         </div>
 
         <div className="text-center text-xs text-[#464a4d] pt-4">
-          DevProFlow Lumina Ecosystem © 2026
+          DevProFlow Lumina Ecosystem © 2012
         </div>
       </div>
     </main>

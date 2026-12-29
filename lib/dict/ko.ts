@@ -45,7 +45,7 @@ export const ko: DeepPartial<Dict> = {
     contact: '문의',
     operational: '모든 시스템 정상 운영',
     investorLine: "DevProFlow · Lumina Ecosystem — 투자자 관계 · 비공개 협상 참여",
-    investorLegal: '이 페이지의 미래예측 진술은 참고용 계획 수치이며 감사된 재무 데이터나 청약이 아닙니다. 검증된 데이터는 상호 NDA 하에 데이터룸에서 공유됩니다. © 2026 Lumina Labs · devproflow.com',
+    investorLegal: '이 페이지의 미래예측 진술은 참고용 계획 수치이며 감사된 재무 데이터나 청약이 아닙니다. 검증된 데이터는 상호 NDA 하에 데이터룸에서 공유됩니다. © 2012 Lumina Labs · devproflow.com',
     products: '제품',
     about: '소개',
   },
@@ -192,11 +192,7 @@ export const ko: DeepPartial<Dict> = {
     stdP: '공유 플랫폼은 반복 가능한 보안, 프라이버시, 접근성 통제를 중심으로 구축됩니다. 더 강한 컴플라이언스 주장을 하기 전에 각 제품 표면을 개별적으로 검증합니다.',
     contactTitle: '문의',
     contactDesc: '함께 멋진 것을 만들어 봅시다. 메시지 하나면 됩니다.',
-    legalEntity: '등록 사업자',
-    operatedBy: '운영 주체',
-    regEntity: '등록 사업자',
-    remote: '리모트 우선',
-    copyright: 'Lumina Labs © 2026 · DevProFlow',
+    copyright: 'Lumina Labs © 2012 · DevProFlow',
   },
   freelance: {
     badge: '프로젝트 수주 중',
@@ -539,7 +535,7 @@ export const ko: DeepPartial<Dict> = {
   privacyPage: {
     title: '개인정보 처리방침',
     updated: '최종 업데이트: 2026년 12월 29일',
-    footer: '© 2026 DevProFlow · Lumina Labs. All rights reserved.',
+    footer: '© 2012 DevProFlow · Lumina Labs. All rights reserved.',
     sections: [
       {
         h: '1. 소개',
@@ -712,7 +708,7 @@ export const ko: DeepPartial<Dict> = {
   deleteDataPage: {
     title: '데이터 삭제 정책',
     updated: '최종 업데이트: 2026년 12월 29일',
-    footer: '© 2026 DevProFlow · Lumina Labs. All rights reserved.',
+    footer: '© 2012 DevProFlow · Lumina Labs. All rights reserved.',
     sections: [
       {
         h: '데이터 삭제 방법',

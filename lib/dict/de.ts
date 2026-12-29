@@ -46,7 +46,7 @@ export const de: DeepPartial<Dict> = {
     operational: 'alle Systeme betriebsbereit',
     investorLine: "DevProFlow · Lumina Ecosystem — Investor Relations · privat verhandelte Beteiligung",
     investorLegal:
-      'Zukunftsgerichtete Aussagen auf diesen Seiten sind illustrative Planungszahlen, keine geprüften Finanzdaten und kein Angebot. Verifizierte Daten werden im Datenraum unter beidseitiger NDA geteilt. © 2026 Lumina Labs · devproflow.com',
+      'Zukunftsgerichtete Aussagen auf diesen Seiten sind illustrative Planungszahlen, keine geprüften Finanzdaten und kein Angebot. Verifizierte Daten werden im Datenraum unter beidseitiger NDA geteilt. © 2012 Lumina Labs · devproflow.com',
     products: 'Produkte',
     about: 'Über uns',
   },
@@ -193,11 +193,7 @@ export const de: DeepPartial<Dict> = {
     stdP: 'Die Shared Platform ist um wiederholbare Security-, Privacy- und Accessibility-Kontrollen herum aufgebaut. Jede Produktoberfläche wird einzeln verifiziert, bevor stärkere Compliance-Aussagen gemacht werden.',
     contactTitle: 'Kontakt',
     contactDesc: 'Lassen Sie uns gemeinsam etwas Großartiges bauen. Wir sind nur eine Nachricht entfernt.',
-    legalEntity: 'Registriertes Unternehmen',
-    operatedBy: 'wird betrieben von',
-    regEntity: 'Registriertes Unternehmen',
-    remote: 'Remote-first',
-    copyright: 'Lumina Labs © 2026 · DevProFlow',
+    copyright: 'Lumina Labs © 2012 · DevProFlow',
   },
   freelance: {
     badge: 'nimmt Aufträge an',
@@ -540,7 +536,7 @@ export const de: DeepPartial<Dict> = {
   privacyPage: {
     title: 'Datenschutzerklärung',
     updated: 'Zuletzt aktualisiert: 29. Dezember 2026',
-    footer: '© 2026 DevProFlow · Lumina Labs. Alle Rechte vorbehalten.',
+    footer: '© 2012 DevProFlow · Lumina Labs. Alle Rechte vorbehalten.',
     sections: [
       {
         h: '1. Einleitung',
@@ -713,7 +709,7 @@ export const de: DeepPartial<Dict> = {
   deleteDataPage: {
     title: 'Richtlinie zur Datenlöschung',
     updated: 'Zuletzt aktualisiert: 29. Dezember 2026',
-    footer: '© 2026 DevProFlow · Lumina Labs. Alle Rechte vorbehalten.',
+    footer: '© 2012 DevProFlow · Lumina Labs. Alle Rechte vorbehalten.',
     sections: [
       {
         h: 'So löschen Sie Ihre Daten',

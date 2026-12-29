@@ -46,7 +46,7 @@ export const fr: DeepPartial<Dict> = {
     operational: 'tous les systèmes opérationnels',
     investorLine: "DevProFlow · Lumina Ecosystem — relations investisseurs · participation privée négociée",
     investorLegal:
-      "Les déclarations prospectives de ces pages sont des chiffres de planification illustratifs, pas des états financiers audités ni une sollicitation. Les données vérifiées sont partagées dans la data room sous NDA mutuel. © 2026 Lumina Labs · devproflow.com",
+      "Les déclarations prospectives de ces pages sont des chiffres de planification illustratifs, pas des états financiers audités ni une sollicitation. Les données vérifiées sont partagées dans la data room sous NDA mutuel. © 2012 Lumina Labs · devproflow.com",
     products: 'Produits',
     about: 'À propos',
   },
@@ -193,11 +193,7 @@ export const fr: DeepPartial<Dict> = {
     stdP: 'La plateforme partagée est construite autour de contrôles répétables de sécurité, de confidentialité et d’accessibilité. Nous vérifions chaque surface produit individuellement avant de formuler des affirmations de conformité plus fortes.',
     contactTitle: 'Contact',
     contactDesc: "Construisons quelque chose de grand ensemble. Nous ne sommes qu'à un message.",
-    legalEntity: 'Entreprise enregistrée',
-    operatedBy: 'est opéré par',
-    regEntity: 'Entité commerciale enregistrée',
-    remote: 'Remote-first',
-    copyright: 'Lumina Labs © 2026 · DevProFlow',
+    copyright: 'Lumina Labs © 2012 · DevProFlow',
   },
   freelance: {
     badge: 'accepte des missions',
@@ -540,7 +536,7 @@ export const fr: DeepPartial<Dict> = {
   privacyPage: {
     title: 'Politique de confidentialité',
     updated: 'Dernière mise à jour : 29 décembre 2026',
-    footer: '© 2026 DevProFlow · Lumina Labs. Tous droits réservés.',
+    footer: '© 2012 DevProFlow · Lumina Labs. Tous droits réservés.',
     sections: [
       {
         h: '1. Introduction',
@@ -713,7 +709,7 @@ export const fr: DeepPartial<Dict> = {
   deleteDataPage: {
     title: 'Politique de suppression des données',
     updated: 'Dernière mise à jour : 29 décembre 2026',
-    footer: '© 2026 DevProFlow · Lumina Labs. Tous droits réservés.',
+    footer: '© 2012 DevProFlow · Lumina Labs. Tous droits réservés.',
     sections: [
       {
         h: 'Comment supprimer vos données',

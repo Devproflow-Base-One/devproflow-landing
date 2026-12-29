@@ -175,7 +175,7 @@ export default async function FreelancePage() {
       <footer className="relative border-t border-[#292d30] py-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-[#464a4d]">
-            © 2026 Lumina Labs ·{' '}
+            © 2012 Lumina Labs ·{' '}
             <a href="/" className="hover:text-white transition-colors">
               devproflow.com
             </a>

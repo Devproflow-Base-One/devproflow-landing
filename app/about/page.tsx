@@ -14,8 +14,6 @@ const profileBase = {
   name: 'Lumina Labs',
   email: 'hello@devproflow.com',
   website: 'https://devproflow.com',
-  legalName: 'Uji Bramita',
-  legalId: 'NIB 1110260001499',
 };
 
 const skillsBase = [
@@ -89,7 +87,6 @@ export default async function AboutPage() {
     ...profileBase,
     title: t.about.title,
     tagline: t.about.tagline,
-    legalAddress: t.about.remote,
   };
   const stats = t.about.stats;
   const statValues = [
@@ -330,12 +327,6 @@ export default async function AboutPage() {
                 <div className="text-sm text-white">{profile.website.replace('https://', '')}</div>
               </div>
             </a>
-          </div>
-          <div className="mt-4 rounded-lg border border-[#292d30] bg-[#0a0a0c] p-4 text-xs text-[#6e727a] leading-relaxed">
-            <div className="text-sm font-bold text-white mb-1">{t.about.legalEntity}</div>
-            <div>
-              <span className="text-white">{profile.legalName}</span> · {profile.legalId}
-            </div>
           </div>
         </Section>
 

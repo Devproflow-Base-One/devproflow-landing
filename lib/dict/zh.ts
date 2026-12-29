@@ -45,7 +45,7 @@ export const zh: DeepPartial<Dict> = {
     contact: '联系',
     operational: '所有系统运行正常',
     investorLine: "DevProFlow · Lumina Ecosystem — 投资者关系 · 私下协商参与",
-    investorLegal: '本页面上的前瞻性陈述为说明性规划数字，非经审计的财务数据或要约邀请。已验证数据在共同保密协议下于数据室中共享。© 2026 Lumina Labs · devproflow.com',
+    investorLegal: '本页面上的前瞻性陈述为说明性规划数字，非经审计的财务数据或要约邀请。已验证数据在共同保密协议下于数据室中共享。© 2012 Lumina Labs · devproflow.com',
     products: '产品',
     about: '关于',
   },
@@ -192,11 +192,7 @@ export const zh: DeepPartial<Dict> = {
     stdP: '共享平台围绕可重复的安全、隐私和可访问性控制构建。在提出更强的合规声明前，我们会逐一验证每个产品页面。',
     contactTitle: '联系',
     contactDesc: '让我们一起构建出色的产品。只需一条消息。',
-    legalEntity: '注册经营者',
-    operatedBy: '运营方',
-    regEntity: '注册商业实体',
-    remote: '远程优先',
-    copyright: 'Lumina Labs © 2026 · DevProFlow',
+    copyright: 'Lumina Labs © 2012 · DevProFlow',
   },
   freelance: {
     badge: '正在接受委托',
@@ -539,7 +535,7 @@ export const zh: DeepPartial<Dict> = {
   privacyPage: {
     title: '隐私政策',
     updated: '最后更新：2026年12月29日',
-    footer: '© 2026 DevProFlow · Lumina Labs. 保留所有权利。',
+    footer: '© 2012 DevProFlow · Lumina Labs. 保留所有权利。',
     sections: [
       {
         h: '1. 引言',
@@ -712,7 +708,7 @@ export const zh: DeepPartial<Dict> = {
   deleteDataPage: {
     title: '数据删除政策',
     updated: '最后更新：2026年12月29日',
-    footer: '© 2026 DevProFlow · Lumina Labs. 保留所有权利。',
+    footer: '© 2012 DevProFlow · Lumina Labs. 保留所有权利。',
     sections: [
       {
         h: '如何删除您的数据',

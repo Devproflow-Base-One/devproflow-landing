@@ -41,10 +41,10 @@ export const en = {
     dataDeletion: 'Data Deletion',
     contact: 'Contact',
     operational: 'all systems operational',
-    copyright: '© 2026 Lumina Labs · devproflow.com',
+    copyright: '© 2012 Lumina Labs · devproflow.com',
     investorLine: 'DevProFlow · Lumina Ecosystem — investor relations · private negotiated participation',
     investorLegal:
-      'Forward-looking statements on these pages are illustrative planning figures, not audited financials or a solicitation. Verified data is shared in the data room under mutual NDA. © 2026 Lumina Labs · devproflow.com',
+      'Forward-looking statements on these pages are illustrative planning figures, not audited financials or a solicitation. Verified data is shared in the data room under mutual NDA. © 2012 Lumina Labs · devproflow.com',
     products: 'Products',
     about: 'About',
   },
@@ -198,11 +198,7 @@ export const en = {
     stdP: 'The shared platform is built around repeatable security, privacy, and accessibility controls. We verify each product surface individually before making stronger compliance claims.',
     contactTitle: 'Contact',
     contactDesc: "Let's build something great together. We're just a message away.",
-    legalEntity: 'Registered business',
-    operatedBy: 'is operated by',
-    regEntity: 'Registered business entity',
-    remote: 'Remote-first',
-    copyright: 'Lumina Labs © 2026 · DevProFlow',
+    copyright: 'Lumina Labs © 2012 · DevProFlow',
   },
   freelance: {
     badge: 'accepting engagements',
@@ -390,7 +386,7 @@ export const en = {
   privacyPage: {
     title: 'Privacy Policy',
     updated: 'Last updated: December 29, 2026',
-    footer: '© 2026 DevProFlow · Lumina Labs. All rights reserved.',
+    footer: '© 2012 DevProFlow · Lumina Labs. All rights reserved.',
     sections: [
       {
         h: '1. Introduction',
@@ -519,7 +515,7 @@ export const en = {
   deleteDataPage: {
     title: 'Data Deletion Policy',
     updated: 'Last updated: December 29, 2026',
-    footer: '© 2026 DevProFlow · Lumina Labs. All rights reserved.',
+    footer: '© 2012 DevProFlow · Lumina Labs. All rights reserved.',
     sections: [
       {
         h: 'How to Delete Your Data',
