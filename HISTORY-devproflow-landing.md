@@ -9,6 +9,36 @@ Scope: devproflow-landing (Next.js 16 standalone → VPS1 :3002 ← VPS2 edge ng
 
 ## Perubahan Terkini
 
+### 2026-12-29 (lanjutan) — Owner directive: hapus entity disclosure publik + copyright 2012
+
+**Owner directive sesi ini:** (1) `Registered business — Uji Bramita · NIB 1110260001499`
+**dihapus** dari copy publik; (2) copyright notice memakai tahun founding `2012`,
+bukan `2026`.
+
+**Implementasi (`13aeddd`):**
+- Kartu legal-entity di `/about` contact section dihapus; `legalName`/`legalId`
+  di-drop dari `profileBase`; assignment dead `legalAddress` ikut dihapus.
+- Key dictionary dead `legalEntity`/`operatedBy`/`regEntity`/`remote` (section about)
+  dihapus lintas 7 locale; `remote` section freelance tetap (masih dipakai).
+- Semua copyright notice `© 2026` → `© 2012` lintas 7 locale (footer home,
+  investorLegal, privacy/delete-data footers, about copyright) + hardcoded footer
+  `app/freelance/page.tsx` dan `app/products/page.tsx` — total 31 insertion/68 deletion
+  di 10 file.
+
+**Ship + verifikasi:** artefak LF `devproflow-landing-13aeddd-lf.tar.gz` SHA256
+`27df8b16a1d49cf7f82ac9a570226eb4069674b6fbc747fcf13a1c14dace47ce`; deploy lane
+sama (extract → preserve `.env.local` → backup `devproflow-landing.bak-20261229-13aeddd`
+→ swap → compose build/up). Container `running|healthy`, image
+`sha256:838039c5b370eadf9037ebc738957912a9c848b3c8794daeb8c79adbc5399108`.
+File dua arah hash-identik: `app/about/page.tsx` `d6886af0…` dan `lib/dict/en.ts`
+`90c2d91d…` lokal=VPS. Live verification final: 18/18 page HTTP 200, 12/12 produk
+publicly live pass, **464/464 assertion pass** (bertambah dari 393 karena stale
+patterns baru: `Uji Bramita`, `NIB 1110260001499`, `Registered business`, `© 2026`
+wajib absent di semua halaman; `Lumina Labs © 2012` wajib present di `/about`),
+i18n 119/119 pass. Catatan: satu probe MosqueMu sempat status 0 di run paralel
+pertama — transient cold-response (direct re-probe 3× semua HTTP 200), rerun
+bersih 12/12.
+
 ### 2026-12-29 — Factual-content reconciliation + open-share recalculation + verified-status ship
 
 **Scope owner:** audit total konten publik devproflow.com — koreksi tahun berdiri,
