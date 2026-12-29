@@ -411,7 +411,7 @@ export const PRODUCTS: ProductCatalogEntry[] = [
     name: 'Lumina Urban Pit Stop',
     tagline: 'Urban recharge hub',
     description:
-      'Coffee & lifestyle hub concept — urban recharge points built around seven human needs.',
+      'Parked coffee and lifestyle hub concept — urban recharge points built around seven human needs.',
     category: 'Food & Lifestyle',
     tech: ['Lifestyle Hub', 'Community', 'Events', 'Service API'],
     features: [
@@ -453,7 +453,7 @@ export const PRODUCTS: ProductCatalogEntry[] = [
     name: 'Siteplan Revenue',
     tagline: 'Property siteplan & cashflow suite',
     description:
-      'Browser-based 2D siteplan editor (CAD-like canvas) with a real Excel cashflow engine — multi-site zoning, public parcel overlays, and revenue simulation for property developers.',
+      'Restricted-access product surface — browser-based 2D siteplan editor with an Excel cashflow engine, multi-site zoning, parcel overlays, and revenue simulation for property developers.',
     category: 'PropTech',
     tech: ['Canvas Editor', 'Excel Engine', 'Geo Overlays', 'Multi-Site'],
     features: [
