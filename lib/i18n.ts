@@ -7,6 +7,7 @@ import { ms } from './dict/ms';
 import { zh } from './dict/zh';
 import { ko } from './dict/ko';
 import { id } from './dict/id';
+import { ECOSYSTEM_STATS, PUBLIC_LIVE_PRODUCT_NAMES } from './products';
 
 export type DeepPartial<T> = {
   [K in keyof T]?: T[K] extends Array<infer U>
@@ -39,8 +40,25 @@ export async function getLang(): Promise<Lang> {
   return resolveLang(store.get('dpf_lang')?.value);
 }
 
+function hydrateEcosystemNumbers<T>(value: T): T {
+  if (typeof value === 'string') {
+    return value
+      .replaceAll('{totalProducts}', String(ECOSYSTEM_STATS.totalProducts))
+      .replaceAll('{publicLive}', String(ECOSYSTEM_STATS.publicLive))
+      .replaceAll('{categoryCount}', String(ECOSYSTEM_STATS.categories))
+      .replaceAll('{liveProductNames}', PUBLIC_LIVE_PRODUCT_NAMES.join(', ')) as T;
+  }
+  if (Array.isArray(value)) return value.map((item) => hydrateEcosystemNumbers(item)) as T;
+  if (typeof value === 'object' && value !== null) {
+    const out: Record<string, unknown> = {};
+    for (const [key, item] of Object.entries(value)) out[key] = hydrateEcosystemNumbers(item);
+    return out as T;
+  }
+  return value;
+}
+
 export function getDict(lang: Lang): Dict {
-  return merge(en, partials[lang]);
+  return hydrateEcosystemNumbers(merge(en, partials[lang]));
 }
 
 export async function getT(): Promise<{ lang: Lang; t: Dict }> {
