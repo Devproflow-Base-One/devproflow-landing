@@ -17,10 +17,10 @@ offline/restricted, copy invest/legal, dan verifikasi live semua halaman publik.
 
 **Commit runtime:** `c228964` (`fix(copy): align ecosystem facts with verified
 product status`) + `9e3cc4b` (`fix(products): label non-public catalog surfaces
-explicitly`). Keduanya sudah push ke `origin/main`; runtime code final adalah
-`9e3cc4b` yang di-package dengan `git -c core.autocrlf=false archive` supaya file
-Linux di VPS tetap LF. Entri history ini ditambahkan sebagai commit dokumentasi
-setelah runtime verification; tidak mengubah bundle runtime.
+explicitly`) + `ad09df3` (`fix(i18n): hydrate ecosystem placeholders before
+serialization`). Ketiganya sudah push ke `origin/main`; runtime code final adalah
+~~`9e3cc4b`~~ → `ad09df3` yang di-package dengan `git -c core.autocrlf=false
+archive` supaya file Linux di VPS tetap LF.
 
 **Source-of-truth produk:** `lib/products.ts` kini menjadi katalog tunggal untuk
 nama produk, status publik, URL, deskripsi, feature, carousel homepage, halaman
@@ -64,9 +64,11 @@ dilinkan sebagai public surface.
   → `docker compose -f VPS-deploy/docker-compose.devproflow-landing.yml build lumina-devproflow-landing`
   → `up -d --no-deps lumina-devproflow-landing`.
 - Container final: `lumina-devproflow-landing` `running|healthy`, image
-  `sha256:342bcfcafa90352bd386e8e12fd9868e63ddccd80088fe6a44597f6dd4426bd5`.
+  ~~`sha256:342bcfcafa90352bd386e8e12fd9868e63ddccd80088fe6a44597f6dd4426bd5`~~ →
+  `sha256:c265c4039f912bd7758260ffdbda739fc0e8e1ec9e6bb78ac0bb51aa9ce26045`.
 - Verifikasi dua arah: file VPS hash-identik dengan blob git `HEAD`; contoh
-  `lib/products.ts` lokal=remote `837491219ed916fd14d1b7360d606934e4ec96efc59c5d3680d15fbd02beb4f0`.
+  `lib/products.ts` lokal=remote `837491219ed916fd14d1b7360d606934e4ec96efc59c5d3680d15fbd02beb4f0`
+  dan `lib/i18n.ts` lokal=remote `19975e9288d4ee08ca4347393aabca67a152f853e4f50e7cd74fb2e1a60b7019`.
 
 **Live verification (sesi ini):**
 - `E:\LuminaData\Outputs\reports\devproflow-public-page-live-verification-2026-12-29.json`:
@@ -80,8 +82,20 @@ dilinkan sebagai public surface.
 **Catatan integrity:** artefak pertama dari Git Windows sempat mengubah text ke
 CRLF karena `core.autocrlf=true`; build tetap sukses tetapi lane dikoreksi dengan
 artefak LF (`core.autocrlf=false`) sebelum live-verify final. Backup tree di VPS:
-`devproflow-landing.bak-20261229-c228964` dan
-`devproflow-landing.bak-20261229-9e3cc4b` (plus backup CRLF intermediate).
+`devproflow-landing.bak-20261229-c228964`,
+`devproflow-landing.bak-20261229-9e3cc4b`, dan
+`devproflow-landing.bak-20261229-ad09df3` (plus backup CRLF intermediate).
+
+**Hardening serialization lanjutan (`ad09df3`):** live-verify pertama membuktikan
+placeholder sudah tidak tampil di visible text, tetapi raw HTML/RSC masih membawa
+template dictionary `{publicLive}`, `{totalProducts}`, `{categoryCount}`, dan
+`{liveProductNames}`. `getDict()` kini melakukan hydration angka server-side
+sebelum dictionary dikirim ke client component; raw probe final di `/` dan
+`/coming-soon` menunjukkan count 0 untuk keempat placeholder. Artefak final LF
+`devproflow-landing-ad09df3-lf.tar.gz` SHA256
+`d73ef872d25fc999f73d51f01e09b6aae5aca71bc297850cca0b6b2df06ce03a`; strict raw
+verification final tetap 18/18 page HTTP 200, 12/12 product probe pass,
+393/393 assertion pass, dan i18n 119/119 pass.
 
 ### 2026-12-21 (lanjutan) — Race-fix maskot + CSP ezoic + CMP export-fix + audit keamanan
 
