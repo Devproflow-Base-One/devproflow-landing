@@ -1,6 +1,6 @@
 ---
 Version: 1.0
-Last Updated: 2026-11-11
+Last Updated: ~~2026-11-11~~ → 2026-12-29
 Status: Active
 Scope: devproflow-landing (Next.js 16 standalone → VPS1 :3002 ← VPS2 edge nginx ← Cloudflare)
 ---
@@ -8,6 +8,80 @@ Scope: devproflow-landing (Next.js 16 standalone → VPS1 :3002 ← VPS2 edge ng
 # HISTORY — devproflow-landing
 
 ## Perubahan Terkini
+
+### 2026-12-29 — Factual-content reconciliation + open-share recalculation + verified-status ship
+
+**Scope owner:** audit total konten publik devproflow.com — koreksi tahun berdiri,
+sinkronisasi angka produk, narasi sejarah Lumina Labs, status produk live/parked/
+offline/restricted, copy invest/legal, dan verifikasi live semua halaman publik.
+
+**Commit runtime:** `c228964` (`fix(copy): align ecosystem facts with verified
+product status`) + `9e3cc4b` (`fix(products): label non-public catalog surfaces
+explicitly`). Keduanya sudah push ke `origin/main`; runtime code final adalah
+`9e3cc4b` yang di-package dengan `git -c core.autocrlf=false archive` supaya file
+Linux di VPS tetap LF. Entri history ini ditambahkan sebagai commit dokumentasi
+setelah runtime verification; tidak mengubah bundle runtime.
+
+**Source-of-truth produk:** `lib/products.ts` kini menjadi katalog tunggal untuk
+nama produk, status publik, URL, deskripsi, feature, carousel homepage, halaman
+`/products`, statistik home/about/invest, FAQ dinamis, dan JSON-LD. Hitungan
+canonical saat ship: **25 catalog products · 12 publicly live · 1 pipeline ·
+7 parked · 4 offline · 1 restricted · 20 categories**. Publicly live = MarktBit,
+MosqueMu, AuroraToday, ASEAN Sportainment, PayBridge, Lumina Webmail, The Calastia
+Terrace, Green Dalung Serang, Emerald Village, LuminaFlix, Goods & Books, Lumina
+Caelum. Green Dalung + Emerald Village masuk carousel dan FAQ melalui sumber yang
+sama; Siteplan Revenue tetap di catalog tetapi berlabel `Restricted` dan tidak
+dilinkan sebagai public surface.
+
+**Koreksi copy utama:**
+- `Years Experience 3` dihapus; statistik kini `Operating Since 2012` dan narasi
+  `/about` menyebut POS intranet/self-hosted → CRM/website development → digital
+  sales/automation/technology services → DevProFlow ecosystem.
+- Seluruh completion percentage produk dihapus dari copy publik; status kini
+  kualitatif (`Publicly live`, `Pipeline`, `Parked`, `Offline`, `Restricted`).
+- Copy non-live lintas 7 locale diberi label eksplisit; klaim real-time MarktBit
+  dikoreksi menjadi monitoring/education surface dan bukan trading platform.
+- Open-share pool tetap 8 surface termasuk parked/offline sesuai owner decision,
+  tetapi hanya 3 surface yang diberi label `verified public pricing` (MarktBit,
+  AuroraToday, Goods & Books); 5 lainnya eksplisit `pipeline assumption` atau
+  monetization reserved. Goods & Books recalculated dari pricing publik
+  `$50/mo founding · $89/mo regular` yang diverifikasi live.
+- Klaim absolut securities/cap-table/public-domain/verified-checkout dihapus;
+  terms/offer sekarang menyatakan legal characterization depends on signed terms
+  and jurisdiction. Privacy/Data Deletion tidak lagi menyebut situs static
+  showcase dan kini mencakup investor-participation/account data.
+- `/api/participate` + join form memakai `submissionId` untuk idempotency key
+  `provider_ref`; dedupe aktual tetap ada di ledger lumina-treasury
+  (`Ledger._find_by_provider_ref` + `add_transaction` mengembalikan row lama
+  daripada double-credit).
+
+**Build/deploy:**
+- Local `npm run build` hijau pada Next.js `16.5.3` (compile + TypeScript +
+  19 static generation steps; semua route publik/API ter-list tanpa error).
+- VPS1 buildx diverifikasi/dipasang `v0.25.0` sesuai prerequisite canonical.
+- Deploy lane existing: artefak `git archive` hash-verified lokal=VPS → extract
+  bersih → preserve `.env.local` → backup tree lama → swap `/opt/lumina/lumina-project/devproflow-landing`
+  → `docker compose -f VPS-deploy/docker-compose.devproflow-landing.yml build lumina-devproflow-landing`
+  → `up -d --no-deps lumina-devproflow-landing`.
+- Container final: `lumina-devproflow-landing` `running|healthy`, image
+  `sha256:342bcfcafa90352bd386e8e12fd9868e63ddccd80088fe6a44597f6dd4426bd5`.
+- Verifikasi dua arah: file VPS hash-identik dengan blob git `HEAD`; contoh
+  `lib/products.ts` lokal=remote `837491219ed916fd14d1b7360d606934e4ec96efc59c5d3680d15fbd02beb4f0`.
+
+**Live verification (sesi ini):**
+- `E:\LuminaData\Outputs\reports\devproflow-public-page-live-verification-2026-12-29.json`:
+  18/18 public pages HTTP 200; 12/12 produk publicly live probe pass;
+  393/393 assertion pass; zero stale count/placeholder/completion/static-showcase
+  failure.
+- `E:\LuminaData\Outputs\reports\devproflow-i18n-live-verification-2026-12-29.json`:
+  7 languages × 4 public paths; 119/119 assertion pass; zero unresolved
+  placeholder/mojibake.
+
+**Catatan integrity:** artefak pertama dari Git Windows sempat mengubah text ke
+CRLF karena `core.autocrlf=true`; build tetap sukses tetapi lane dikoreksi dengan
+artefak LF (`core.autocrlf=false`) sebelum live-verify final. Backup tree di VPS:
+`devproflow-landing.bak-20261229-c228964` dan
+`devproflow-landing.bak-20261229-9e3cc4b` (plus backup CRLF intermediate).
 
 ### 2026-12-21 (lanjutan) — Race-fix maskot + CSP ezoic + CMP export-fix + audit keamanan
 
