@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { Dict } from '../../../lib/dict/en';
 import { INVEST_POOL, INVEST_POOL_BY_KEY } from '../../../lib/invest-pool';
 
@@ -19,6 +19,7 @@ export function JoinForm({ t }: { t: Dict['joinForm'] }) {
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [error, setError] = useState('');
   const [reference, setReference] = useState('');
+  const submissionIdRef = useRef('');
 
   const sel = INVEST_POOL_BY_KEY[product] ?? INVEST_POOL[0];
   const amt = Number(amount) || 0;
@@ -30,6 +31,7 @@ export function JoinForm({ t }: { t: Dict['joinForm'] }) {
     setState('sending');
     setError('');
     try {
+      if (!submissionIdRef.current) submissionIdRef.current = crypto.randomUUID();
       const res = await fetch('/api/participate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -42,6 +44,7 @@ export function JoinForm({ t }: { t: Dict['joinForm'] }) {
           termsAccepted: terms,
           website,
           passcode,
+          submissionId: submissionIdRef.current,
         }),
       });
       const data = await res.json();

@@ -6,6 +6,7 @@ import type { Dict } from '../lib/dict/en';
 import KunangMascot from './kunang-mascot';
 import {
   ECOSYSTEM_STATS,
+  EXTENSION_PIPELINE_CONCEPT_LABEL,
   HOME_CAROUSEL_PRODUCTS,
   PUBLIC_LIVE_PRODUCT_NAMES,
 } from '../lib/products';
@@ -67,7 +68,7 @@ function withEcosystemNumbers(text: string): string {
 const homeStatValues = [
   String(ECOSYSTEM_STATS.totalProducts),
   String(ECOSYSTEM_STATS.publicLive),
-  '300+',
+  EXTENSION_PIPELINE_CONCEPT_LABEL,
   String(ECOSYSTEM_STATS.foundingYear),
 ];
 
@@ -396,6 +397,7 @@ function CoverflowCarousel({ t }: { t: Dict }) {
             const rotateY = offset * -30;
             const zIndex = 30 - absOffset;
             const opacity = isFar ? 0.25 : isAdjacent ? 0.5 : 1;
+            const canVisit = meta.url !== '#' && meta.publicStatus !== 'restricted';
 
             return (
               <div
@@ -411,9 +413,9 @@ function CoverflowCarousel({ t }: { t: Dict }) {
                 }}
               >
                 <a
-                  href={isActive && meta.url !== '#' ? meta.url : undefined}
-                  target={isActive && meta.url !== '#' ? '_blank' : undefined}
-                  rel={isActive && meta.url !== '#' ? 'noopener noreferrer' : undefined}
+                  href={isActive && canVisit ? meta.url : undefined}
+                  target={isActive && canVisit ? '_blank' : undefined}
+                  rel={isActive && canVisit ? 'noopener noreferrer' : undefined}
                   className={`block w-[340px] h-[420px] rounded-2xl p-6 transition-all duration-300 ${isActive ? 'frosted-card-active' : 'frosted-card'}`}
                 >
                   <div className="flex items-center justify-between mb-4">
@@ -446,8 +448,8 @@ function CoverflowCarousel({ t }: { t: Dict }) {
 
                   <div className="absolute bottom-6 left-6 right-6">
                     <div className="flex items-center gap-1 text-xs text-iris">
-                      <span>{isActive ? t.home.products.visit : '—'}</span>
-                      {isActive && (
+                      <span>{isActive && canVisit ? t.home.products.visit : '—'}</span>
+                      {isActive && canVisit && (
                         <svg
                           className="w-3 h-3"
                           fill="none"
@@ -630,7 +632,7 @@ function FAQ({ t }: { t: Dict }) {
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 className="w-full flex items-center justify-between p-5 text-left hover:bg-[#101012] transition-colors"
               >
-                <span className="text-sm font-semibold text-white pr-4">{faq.q}</span>
+                <span className="text-sm font-semibold text-white pr-4">{withEcosystemNumbers(faq.q)}</span>
                 <svg
                   className={`w-5 h-5 text-[#6e727a] flex-shrink-0 transition-transform duration-300 ${openIndex === i ? 'rotate-180' : ''}`}
                   fill="none"
@@ -644,7 +646,7 @@ function FAQ({ t }: { t: Dict }) {
               <div
                 className={`overflow-hidden transition-all duration-300 ${openIndex === i ? 'max-h-96' : 'max-h-0'}`}
               >
-                <p className="px-5 pb-5 text-sm text-[#a1a4a5] leading-relaxed">{faq.a}</p>
+                <p className="px-5 pb-5 text-sm text-[#a1a4a5] leading-relaxed">{withEcosystemNumbers(faq.a)}</p>
               </div>
             </div>
           ))}

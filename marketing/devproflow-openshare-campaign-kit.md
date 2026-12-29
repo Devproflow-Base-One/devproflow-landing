@@ -7,7 +7,7 @@
 
 ## Facts — only these are true, never exceed them
 
-- 25 catalog products on one shared core, **12 publicly live and status-labeled**
+- 25 catalog products using shared platform foundations, **12 publicly live and status-labeled**
 - **300+ extension pipeline concepts**; **2 Chrome Web Store listings publicly live**
 - Share pool = 8 products: MarktBit, AuroraToday, NutriGo, Goods & Books, PayBridge, Extension network, LuminaFlix, PDF Studio
 - Pool capped at **30% revenue share**; owner keeps ≥70%
@@ -35,10 +35,10 @@ Hooks:
 ```
 DevProFlow Open Share — rev-share across status-labeled products, not a pitch deck
 
-25 catalog products on one hardened core. 12 publicly live. 300+ extension pipeline concepts; 2 Chrome Web Store listings live.
+25 catalog products using shared platform foundations. 12 publicly live. 300+ extension pipeline concepts; 2 Chrome Web Store listings live.
 
 The offer:
-— 8 surfaces in the share pool (2 publicly priced, 6 labeled pipeline assumptions)
+— 8 surfaces in the share pool (3 publicly priced, 5 labeled pipeline assumptions)
 — 30% of product revenue goes to the pool
 — $10 minimum, one-time
 — Payouts via PayPal, after each product's readiness period (~month 8 earliest)
@@ -61,7 +61,7 @@ This one is a product portfolio whose public status you can inspect in your brow
 
 DevProFlow Open Share 🧵
 
-2/ DevProFlow is a product ecosystem by Lumina Labs — 25 catalog products on one hardened core, 12 publicly live, plus a 300+ extension pipeline with 2 live Chrome Web Store listings.
+2/ DevProFlow is a product ecosystem by Lumina Labs — 25 catalog products using shared platform foundations, 12 publicly live, plus a 300+ extension pipeline with 2 live Chrome Web Store listings.
 
 3/ The share pool covers 8 products:
 MarktBit · AuroraToday · NutriGo · Goods & Books · PayBridge · Extension network · LuminaFlix · PDF Studio
@@ -89,11 +89,11 @@ $10 entry. Real products. Shared upside, shared risk.
 
 **Body:**
 ```
-DevProFlow is a product ecosystem by Lumina Labs — 25 catalog products on one shared core, 12 publicly live today.
+DevProFlow is a product ecosystem by Lumina Labs — 25 catalog products using shared platform foundations, 12 publicly live today.
 
 We're opening a revenue-share pool: 30% of revenue from 8 status-labeled product surfaces goes to participants.
 
-What's in the pool: MarktBit (public pricing verified), AuroraToday (public pricing verified), NutriGo (pipeline assumption; public surface offline), Goods & Books (live, pricing not yet public), PayBridge (live audience surface), our browser extension pipeline (2 live CWS listings), LuminaFlix (live audience surface), PDF Studio (pipeline assumption; public surface offline).
+What's in the pool: MarktBit (public pricing verified), AuroraToday (public pricing verified), NutriGo (pipeline assumption; public surface offline), Goods & Books (public pricing verified), PayBridge (live audience surface), our browser extension pipeline (2 live CWS listings), LuminaFlix (live audience surface), PDF Studio (pipeline assumption; public surface offline).
 
 How it works:
 • One-time contribution, $10 minimum, any amount

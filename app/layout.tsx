@@ -6,7 +6,7 @@ import './globals.css';
 import LandscapeLock from '../components/landscape-lock';
 import LuminaAdSlot from '../components/ads/LuminaAdSlot';
 import { getLang } from '../lib/i18n';
-import { ECOSYSTEM_STATS } from '../lib/products';
+import { ECOSYSTEM_STATS, EXTENSION_PIPELINE_CONCEPT_LABEL } from '../lib/products';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -29,7 +29,7 @@ const playfairDisplay = Playfair_Display({
 });
 
 const siteUrl = 'https://devproflow.com';
-const siteDescription = `Pure-black SaaS studio — ${ECOSYSTEM_STATS.totalProducts} products on one hardened core, ${ECOSYSTEM_STATS.publicLive} publicly live, 300+ extension pipeline.`;
+const siteDescription = `Pure-black SaaS studio — ${ECOSYSTEM_STATS.totalProducts} products using shared platform foundations, ${ECOSYSTEM_STATS.publicLive} publicly live surfaces, ${EXTENSION_PIPELINE_CONCEPT_LABEL} extension pipeline.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'DevProFlow · Lumina Ecosystem',
     description:
-      'Lumina Labs builds commercial products on a shared automation spine — pure black, iris violet, zero fluff.',
+      'Lumina Labs builds commercial products using shared platform foundations — pure black, iris violet, zero fluff.',
     type: 'website',
     url: siteUrl,
     siteName: 'DevProFlow',

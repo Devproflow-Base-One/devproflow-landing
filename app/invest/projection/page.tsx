@@ -6,7 +6,7 @@ import { INVEST_POOL_BY_KEY, INVEST_POOL_TOTALS, LONG_TAIL_PROJECTION } from '..
 export const metadata: Metadata = {
   title: '12-Month Projection — DevProFlow Lumina',
   description:
-    'Three realistic income models for the DevProFlow ecosystem — subscriptions, ads-only, and combined — plus a per-product open-share calculator. Anchored to real market size, with full disclaimers.',
+    'Three scenario income models for the DevProFlow ecosystem — subscriptions, ads-only, and combined — plus a per-product open-share calculator. Anchored to cited market data where available, with full disclaimers.',
 };
 
 function compactUsd(value: number): string {
@@ -57,6 +57,10 @@ export default async function ProjectionPage() {
       d10: `${d10}%`,
     };
   });
+  const calcTotals = {
+    val: `~${compactUsd(INVEST_POOL_TOTALS.combinedEntryValUsd)} combined entry valuation`,
+    max: `~${compactUsd(INVEST_POOL_TOTALS.maxPoolUsd)} if every 30% pool sells out`,
+  };
   return (
     <main className="min-h-screen bg-black text-white">
       <div className="fixed inset-0 spotlight-halo opacity-20 pointer-events-none" />
@@ -432,10 +436,10 @@ export default async function ProjectionPage() {
                 {p.calcTotalLabel}
               </div>
               <div className="text-2xl font-bold font-mono-label text-[#a1a4a5] sm:text-right sm:col-span-3">
-                {p.calcTotals.val}
+                {calcTotals.val}
               </div>
               <div className="text-2xl font-bold font-mono-label text-iris sm:text-right sm:col-span-3">
-                {p.calcTotals.max}
+                {calcTotals.max}
               </div>
             </div>
           </div>

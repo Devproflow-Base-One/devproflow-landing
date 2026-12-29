@@ -2,19 +2,20 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import LangSwitcher from '../../components/lang-switcher';
 import { getT } from '../../lib/i18n';
-import { ECOSYSTEM_STATS, PRODUCTS } from '../../lib/products';
+import { ECOSYSTEM_STATS, EXTENSION_PIPELINE_CONCEPT_LABEL, PRODUCTS } from '../../lib/products';
 
 export const metadata: Metadata = {
   title: 'About — Lumina Labs | DevProFlow',
   description:
-    'A technology enterprise building scalable web, mobile, and enterprise platforms — spanning fintech, music, community, automotive, and more.',
+    'A technology company building scalable web, mobile, and business platforms — spanning fintech, music, community, automotive, and more.',
 };
 
 const profileBase = {
   name: 'Lumina Labs',
   email: 'hello@devproflow.com',
   website: 'https://devproflow.com',
-  legalName: 'Lumina Labs',
+  legalName: 'Uji Bramita',
+  legalId: 'NIB 1110260001499',
 };
 
 const skillsBase = [
@@ -28,7 +29,7 @@ const skillsBase = [
   },
   {
     category: 'Cloud & Infra',
-    items: ['Cloud Hosting', 'Edge Network', 'Auto-scaling'],
+    items: ['Cloud Hosting', 'Edge Network', 'Container deployment'],
   },
   {
     category: 'Integrations',
@@ -36,7 +37,7 @@ const skillsBase = [
   },
   {
     category: 'Security',
-    items: ['OWASP', 'GDPR-ready', 'OAuth', 'JWT'],
+    items: ['OWASP-aware', 'Privacy-conscious', 'OAuth/JWT', 'Security headers'],
   },
 ];
 
@@ -45,10 +46,17 @@ const projects = PRODUCTS.map((product) => ({
   description: product.description,
   tech: product.tech,
   status: product.statusLabel,
+  publicStatus: product.publicStatus,
   url: product.url,
 }));
 
-const certifications = ['OWASP Top 10', 'GDPR-ready', 'WCAG 2.2', 'OAuth 2.1', 'JWT'];
+const standards = [
+  'OWASP-aware design',
+  'Privacy-conscious data handling',
+  'WCAG 2.2 target',
+  'OAuth/JWT patterns',
+  'Security headers',
+];
 
 function Section({
   id,
@@ -81,13 +89,12 @@ export default async function AboutPage() {
     ...profileBase,
     title: t.about.title,
     tagline: t.about.tagline,
-    legalId: t.about.regEntity,
     legalAddress: t.about.remote,
   };
   const stats = t.about.stats;
   const statValues = [
     String(ECOSYSTEM_STATS.totalProducts),
-    '300+',
+    EXTENSION_PIPELINE_CONCEPT_LABEL,
     String(ECOSYSTEM_STATS.categories),
     String(ECOSYSTEM_STATS.foundingYear),
   ];
@@ -210,9 +217,9 @@ export default async function AboutPage() {
             {projects.map((project) => (
               <a
                 key={project.name}
-                href={project.url}
-                target={project.url !== '#' ? '_blank' : undefined}
-                rel={project.url !== '#' ? 'noopener noreferrer' : undefined}
+                href={project.url !== '#' && project.publicStatus !== 'restricted' ? project.url : undefined}
+                target={project.url !== '#' && project.publicStatus !== 'restricted' ? '_blank' : undefined}
+                rel={project.url !== '#' && project.publicStatus !== 'restricted' ? 'noopener noreferrer' : undefined}
                 className="group rounded-lg border border-[#292d30] bg-[#0a0a0c] p-5 hover:border-[#3a3f44] transition-all"
               >
                 <div className="flex items-start justify-between mb-3">
@@ -226,7 +233,7 @@ export default async function AboutPage() {
                   </div>
                   <span
                     className={`text-[10px] px-2 py-0.5 rounded-full font-mono-label ${
-                      project.status === 'Live'
+                      project.publicStatus === 'live'
                         ? 'bg-[#3ad389]/10 text-[#3ad389] border border-[#3ad389]/20'
                         : 'bg-[#ffca16]/10 text-[#ffca16] border border-[#ffca16]/20'
                     }`}
@@ -258,12 +265,12 @@ export default async function AboutPage() {
           <div className="py-2">
             <p className="text-sm text-[#a1a4a5] mb-4">{t.about.stdP}</p>
             <div className="flex flex-wrap gap-2">
-              {certifications.map((cert) => (
+              {standards.map((standard) => (
                 <span
-                  key={cert}
+                  key={standard}
                   className="text-xs px-3 py-1.5 rounded-full border border-[#292d30] text-[#a1a4a5]"
                 >
-                  {cert}
+                  {standard}
                 </span>
               ))}
             </div>

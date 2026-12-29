@@ -43,10 +43,10 @@ const inputs: InvestPoolInput[] = [
   {
     key: 'goodsbooks',
     label: 'Goods & Books',
-    baseM12MrrUsd: 700,
-    baseYear1Usd: 3500,
-    evidence: 'pipeline-assumption',
-    publicState: 'live product · pricing not yet public',
+    baseM12MrrUsd: 1100,
+    baseYear1Usd: 5500,
+    evidence: 'verified-public-pricing',
+    publicState: 'live · public pricing verified',
   },
   {
     key: 'paybridge',

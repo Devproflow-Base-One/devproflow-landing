@@ -17,6 +17,9 @@ export type ProductCatalogEntry = {
 };
 
 export const COMPANY_FOUNDING_YEAR = 2012;
+export const EXTENSION_PIPELINE_CONCEPT_COUNT = 300;
+export const EXTENSION_PIPELINE_CONCEPT_LABEL = `${EXTENSION_PIPELINE_CONCEPT_COUNT}+`;
+export const EXTENSION_PIPELINE_CATEGORY_COUNT = 8;
 
 export const PRODUCTS: ProductCatalogEntry[] = [
   {
@@ -24,18 +27,18 @@ export const PRODUCTS: ProductCatalogEntry[] = [
     name: 'MarktBit',
     tagline: 'Crypto + global stocks signal dashboard',
     description:
-      'Real-time signal dashboard for crypto and global stocks. Get alerts, track trends, and make informed decisions.',
+      'Monitoring and education surface for crypto and global stock signals — alerts, trend analytics, and market discovery. It is not a trading platform and does not take trading deposits.',
     category: 'Fintech',
-    tech: ['Real-Time Dashboard', 'Multi-Market', 'Alert System', 'Analytics'],
+    tech: ['Market Dashboard', 'Multi-Market', 'Alert System', 'Analytics'],
     features: [
-      'Real-time signals for crypto and global stocks',
-      'Market trend analysis & predictions',
+      'Market signal monitoring for crypto and global stocks',
+      'Market trend analysis & signal scoring',
       'Price alerts & notifications',
       'Multi-market dashboard in one view',
       'Historical performance tracking',
     ],
     publicStatus: 'live',
-    statusLabel: 'Live',
+    statusLabel: 'Publicly live',
     url: 'https://marktbit.devproflow.com',
     deploy: 'VPS',
     icon: 'M3 3v18h18M7 14l4-4 4 4 6-6',
@@ -64,10 +67,10 @@ export const PRODUCTS: ProductCatalogEntry[] = [
   },
   {
     id: 'mosquemu',
-    name: 'Mosquemu',
+    name: 'MosqueMu',
     tagline: 'Digital mosque management platform',
     description:
-      'Mosque management platform serving a global network — prayer schedules, events, and announcements in one place. Multilingual interface.',
+      'Mosque management platform with prayer schedules, events, announcements, directory content, and learning resources in one public web surface.',
     category: 'Religious & Community',
     tech: ['Web + Mobile', 'Multi-Language', 'Prayer Schedule', 'Event Management'],
     features: [
@@ -78,7 +81,7 @@ export const PRODUCTS: ProductCatalogEntry[] = [
       'Web + mobile app + public website',
     ],
     publicStatus: 'live',
-    statusLabel: 'Live',
+    statusLabel: 'Publicly live',
     url: 'https://mosquemu.devproflow.com',
     deploy: 'VPS + EAS Build',
     icon: 'M12 2L2 12h3v8h14v-8h3L12 2z',
@@ -87,9 +90,9 @@ export const PRODUCTS: ProductCatalogEntry[] = [
   {
     id: 'drivex-pro',
     name: 'DriveX Pro',
-    tagline: 'Enterprise automotive platform',
+    tagline: 'Automotive platform concept',
     description:
-      'Enterprise automotive ecosystem — B2C marketplace, B2B fleet management, autocare service and marketing engine.',
+      'Parked automotive platform concept — planned B2C marketplace, B2B fleet management, autocare service and marketing engine.',
     category: 'Automotive',
     tech: ['Multi-App Ecosystem', 'B2C + B2B', 'Autocare Service', 'Marketing Engine'],
     features: [
@@ -110,7 +113,7 @@ export const PRODUCTS: ProductCatalogEntry[] = [
     name: 'Live Speak',
     tagline: 'Multi-platform voice & streaming',
     description:
-      'Voice cloning and streaming platform. Create realistic voice clones and stream in real-time across desktop, mobile, and browser.',
+      'Parked voice and streaming platform concept — planned voice cloning and real-time streaming across desktop, mobile, and browser.',
     category: 'Media & Streaming',
     tech: ['Voice Cloning', 'Desktop + Mobile', 'Real-Time Streaming', 'Multi-Platform'],
     features: [
@@ -131,7 +134,7 @@ export const PRODUCTS: ProductCatalogEntry[] = [
     name: 'Auto Life Diary',
     tagline: 'Smart life diary',
     description:
-      'Smart journaling app that automatically captures and organizes your daily activities. Your life, documented effortlessly.',
+      'Parked smart journaling concept — planned automatic capture and organization of daily activities.',
     category: 'Lifestyle & Productivity',
     tech: ['Smart Journaling', 'Auto-Capture', 'Pattern Recognition', 'Categorization'],
     features: [
@@ -150,20 +153,20 @@ export const PRODUCTS: ProductCatalogEntry[] = [
   {
     id: 'auroratoday',
     name: 'AuroraToday',
-    tagline: 'Bilingual local digital platform',
+    tagline: 'Multilingual local digital platform',
     description:
-      'Bilingual EN/ES local platform for Aurora, Colorado. Events, jobs, businesses, real estate, multicultural food, and community forum.',
+      'Multilingual local platform for Aurora, Colorado — news, events, jobs, businesses, real estate, multicultural food, and community forum.',
     category: 'Local & Community',
-    tech: ['Bilingual EN/ES', 'Local News', 'Job Board', 'Real Estate'],
+    tech: ['Multilingual', 'Local News', 'Job Board', 'Real Estate'],
     features: [
-      'Bilingual content (English/Spanish)',
+      'Multilingual content and interface',
       'Local events, jobs, and business directory',
       'Real estate listings with market data',
       'Multicultural food atlas',
       'Community forum with smart moderation',
     ],
     publicStatus: 'live',
-    statusLabel: 'Live',
+    statusLabel: 'Publicly live',
     url: 'https://auroratoday.devproflow.com',
     deploy: 'VPS',
     icon: 'M12 2a10 10 0 100 20 10 10 0 000-20zM12 6v6l4 2',
@@ -174,7 +177,7 @@ export const PRODUCTS: ProductCatalogEntry[] = [
     name: 'ASEAN Bakery',
     tagline: 'Artisan bakery experience',
     description:
-      'Modern artisan bakery concept with ASEAN heritage and Colorado flair. Ghost-kitchen + pop-up model with smart ordering and loyalty program.',
+      'Offline artisan bakery concept with ASEAN heritage and Colorado flair — planned ghost-kitchen/pop-up model with smart ordering and loyalty program.',
     category: 'Food & Lifestyle',
     tech: ['Smart Ordering', 'Loyalty Program', 'Calendar Slots', 'Supabase'],
     features: [
@@ -194,20 +197,19 @@ export const PRODUCTS: ProductCatalogEntry[] = [
   {
     id: 'asean-sportainment',
     name: 'ASEAN Sportainment',
-    tagline: 'Social-sports destination hub',
+    tagline: 'Pre-construction social-sports showcase',
     description:
-      'Premier social-sports hub with padel, pickleball, food court, VIP billiards, karaoke, and golf simulators. B2B lead generation engine included.',
+      'Pre-construction showcase for a proposed social-sports venue in Aurora, Colorado — padel, pickleball, golf simulators, ASEAN food hall, sports bar, membership waitlist and investor inquiry.',
     category: 'Sports & Entertainment',
-    tech: ['Booking System', 'B2B Lead Gen', 'Membership', 'Smart Assistant'],
+    tech: ['Pre-Construction', 'Capital Raise', 'Membership Waitlist', 'Investor Inquiry'],
     features: [
-      'Consumer booking and membership system',
-      'Pre-construction venue showcase',
-      'B2B lead generation engine',
-      'Smart assistant for customer support',
-      'Multi-platform revenue streams',
+      'Proposed padel, pickleball and golf-simulator concept',
+      'ASEAN food hall, sports bar and VIP mezzanine',
+      'Membership waitlist and investor inquiry',
+      'Public strategy and pitch materials',
     ],
     publicStatus: 'live',
-    statusLabel: 'Live',
+    statusLabel: 'Publicly live',
     url: 'https://asean-sportainment.devproflow.com',
     deploy: 'VPS',
     icon: 'M12 2a10 10 0 100 20 10 10 0 000-20zM12 6v6l4 2',
@@ -216,19 +218,19 @@ export const PRODUCTS: ProductCatalogEntry[] = [
   {
     id: 'paybridge',
     name: 'PayBridge',
-    tagline: 'PayPal withdrawal fee comparator',
+    tagline: 'Remittance corridor comparator',
     description:
-      'Non-custodial remittance comparison across global payout corridors — estimated fees, live FX rates and payout speed across six channels, before you pick a provider.',
+      'Non-custodial remittance comparison for Aurora diaspora corridors — published fees, indicative FX references, payout-speed context and provider comparisons. It does not handle user funds.',
     category: 'Fintech & Payments',
-    tech: ['Fee Comparison', 'Live FX Rates', 'Non-Custodial', 'Multi-Channel'],
+    tech: ['Published Fees', 'Indicative FX', 'Non-Custodial', '15 Corridors'],
     features: [
-      'Compare PayPal Direct, Wise and regional payout channels side-by-side',
-      'Live FX rates with explicit source & fetch time',
-      'Auto-ranking by withdrawal amount',
-      'No account, no KYC, no funds handled — free to use',
+      '15 Aurora diaspora corridors with published fees and indicative rates',
+      'Provider fee, rate and payout-time comparison',
+      'PayPal-balance cash-out route context',
+      'Comparison without account or KYC; no user funds handled',
     ],
     publicStatus: 'live',
-    statusLabel: 'Live',
+    statusLabel: 'Publicly live',
     url: 'https://paybridge.devproflow.com',
     deploy: 'VPS',
     icon: 'M3 10h18M3 14h18M7 6h10v12H7V6z',
@@ -250,7 +252,7 @@ export const PRODUCTS: ProductCatalogEntry[] = [
       'DKIM signing and spam filtering',
     ],
     publicStatus: 'live',
-    statusLabel: 'Live',
+    statusLabel: 'Publicly live',
     url: 'https://webmail.devproflow.com',
     deploy: 'VPS',
     icon: 'M3 8l9 6 9-6M3 8v10a2 2 0 002 2h14a2 2 0 002-2V8M3 8a2 2 0 012-2h14a2 2 0 012 2',
@@ -258,10 +260,10 @@ export const PRODUCTS: ProductCatalogEntry[] = [
   },
   {
     id: 'nutrigo',
-    name: 'Lumina NutriGo',
+    name: 'NutriGo',
     tagline: 'Nutrition & meal-planning platform',
     description:
-      'Client deployment for a Southeast Asian nutrition program — meal planning on national data (AKG/TKPI), consumer app, B2B vendor portal, nutrition engine.',
+      'Offline nutrition and meal-planning platform designed for Southeast Asian nutrition-program contexts — meal planning on AKG/TKPI data, consumer app, B2B vendor portal and nutrition engine.',
     category: 'Health & Nutrition',
     tech: ['Meal Planning', 'B2B Vendor Portal', 'Smart Assistant', 'Nutrition Engine'],
     features: [
@@ -281,20 +283,19 @@ export const PRODUCTS: ProductCatalogEntry[] = [
   {
     id: 'calastia',
     name: 'The Calastia Terrace',
-    tagline: 'Premium property showcase',
+    tagline: 'Residential property showcase',
     description:
-      'Exclusive housing showcase with mini CRM, auto-campaign, virtual tour, unit comparison, mortgage simulator, and smart chat.',
+      'Public showcase for a two-story housing project in Serang — unit catalog, site plan, gallery, mortgage simulation, guide and WhatsApp contact.',
     category: 'Real Estate',
-    tech: ['Mini CRM', 'Virtual Tour', 'KPR Simulator', 'Smart Chat'],
+    tech: ['Unit Catalog', 'Site Plan', 'KPR Simulator', 'WhatsApp Contact'],
     features: [
-      'Premium landing with dark mode & i18n ID/EN',
-      'Virtual tour & unit comparison',
+      'Unit catalog and comparison',
+      'Interactive site plan and gallery',
       'KPR/mortgage simulator',
-      'Mini CRM + auto-campaign',
-      'Smart chat assistant',
+      'ID/EN guide and WhatsApp contact',
     ],
     publicStatus: 'live',
-    statusLabel: 'Live',
+    statusLabel: 'Publicly live',
     url: 'https://calastia.devproflow.com',
     deploy: 'VPS',
     icon: 'M3 12l9-9 9 9M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10',
@@ -305,16 +306,17 @@ export const PRODUCTS: ProductCatalogEntry[] = [
     name: 'Green Dalung Serang',
     tagline: 'Residential project showcase — Serang, Banten',
     description:
-      'Public showcase site for the Green Dalung Serang residential project — project information and sales-inquiry handoff.',
+      'Public showcase for a botanical subsidized housing community in Dalung, Serang — indicative unit types and pricing, financing guidance, location and sales inquiry.',
     category: 'Real Estate',
     tech: ['Showcase Site', 'Project Info', 'Sales Inquiry'],
     features: [
       'Residential project showcase',
-      'Project information hub',
+      'Indicative unit types and pricing',
+      'Financing guidance and location information',
       'Sales-inquiry handoff',
     ],
     publicStatus: 'live',
-    statusLabel: 'Live',
+    statusLabel: 'Publicly live',
     url: 'https://green-dalung.devproflow.com',
     deploy: 'VPS',
     icon: 'M3 12l9-9 9 9M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10',
@@ -325,17 +327,17 @@ export const PRODUCTS: ProductCatalogEntry[] = [
     name: 'Emerald Village',
     tagline: 'Residential project showcase — Kramatwatu, Serang',
     description:
-      'Public showcase site for the Emerald Village residential project — approved unit information, provisional pricing, and sales inquiries.',
+      'Public showcase for the Emerald Village subsidized housing project in Kramatwatu, Serang — unit types, official pricing context, financing guidance, availability evidence and sales inquiries.',
     category: 'Real Estate',
     tech: ['Showcase Site', 'Unit Info', 'Sales Inquiry'],
     features: [
       'Residential project showcase',
-      'Approved unit information',
-      'Provisional pricing display',
+      'Unit types and official pricing context',
+      'Financing guidance and availability evidence',
       'Sales-inquiry handoff',
     ],
     publicStatus: 'live',
-    statusLabel: 'Live',
+    statusLabel: 'Publicly live',
     url: 'https://emerald-village.devproflow.com',
     deploy: 'VPS',
     icon: 'M3 12l9-9 9 9M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10',
@@ -346,7 +348,7 @@ export const PRODUCTS: ProductCatalogEntry[] = [
     name: 'ArtistForge',
     tagline: 'Reusable artist-site engine',
     description:
-      'Deploy-ready artist platform — swap one profile config to launch a new artist site. Automated content, brand-deal radar, gig booking, paid fan club, Polygon copyright.',
+      'Parked reusable artist-site engine concept — planned profile-config deployment, automated content, brand-deal radar, gig booking, paid fan club and Polygon copyright.',
     category: 'Creator Economy',
     tech: ['Smart Automation', 'Booking', 'Polygon', 'Fan Club'],
     features: [
@@ -366,18 +368,17 @@ export const PRODUCTS: ProductCatalogEntry[] = [
   {
     id: 'lumina-flix',
     name: 'LuminaFlix',
-    tagline: 'Movie & TV streaming platform',
-    description: 'Enterprise movie & TV series streaming platform.',
+    tagline: 'Free streaming surface',
+    description: 'Advertising-supported movie and TV streaming surface with a free catalog.',
     category: 'Media & Streaming',
     tech: ['Streaming', 'Catalog', 'Next.js', 'Watchlist'],
     features: [
       'Movie & TV series catalog',
       'Streaming playback',
       'Watchlist & search',
-      'Enterprise-grade backend',
     ],
     publicStatus: 'live',
-    statusLabel: 'Live',
+    statusLabel: 'Publicly live',
     url: 'https://luminaflix.devproflow.com',
     deploy: 'VPS',
     icon: 'M6 4l14 8-14 8V4z',
@@ -386,9 +387,9 @@ export const PRODUCTS: ProductCatalogEntry[] = [
   {
     id: 'sewago',
     name: 'SewaGo',
-    tagline: 'Enterprise car rental platform',
+    tagline: 'Car rental platform concept',
     description:
-      'Enterprise car rental platform with customer web app, admin dashboard, partner portal, and API.',
+      'Parked car-rental platform concept with customer web app, admin dashboard, partner portal, and API.',
     category: 'Automotive',
     tech: ['Booking System', 'Fleet Admin', 'Partner Portal', 'API Replica'],
     features: [
@@ -396,7 +397,7 @@ export const PRODUCTS: ProductCatalogEntry[] = [
       'Fleet admin dashboard',
       'Partner portal',
       'API with replica failover',
-      'Enterprise streaming feature set',
+      'Vehicle booking and rental operations',
     ],
     publicStatus: 'parked',
     statusLabel: 'Parked',
@@ -412,12 +413,12 @@ export const PRODUCTS: ProductCatalogEntry[] = [
     description:
       'Coffee & lifestyle hub concept — urban recharge points built around seven human needs.',
     category: 'Food & Lifestyle',
-    tech: ['Lifestyle Hub', 'Community', 'Events', 'Enterprise API'],
+    tech: ['Lifestyle Hub', 'Community', 'Events', 'Service API'],
     features: [
       'Coffee & lifestyle hub',
       'Work, meet & relax spaces',
       'Community & events',
-      'Enterprise FastAPI backend',
+      'Planned service backend',
     ],
     publicStatus: 'parked',
     statusLabel: 'Parked',
@@ -431,7 +432,7 @@ export const PRODUCTS: ProductCatalogEntry[] = [
     name: 'Lumina PDF Studio',
     tagline: 'PDF editor & toolkit',
     description:
-      'Full-featured PDF editor — view, annotate, forms, signatures, redaction and OCR, in the browser.',
+      'Offline PDF editor project — planned browser-based viewing, annotation, forms, signatures, redaction and OCR.',
     category: 'Productivity',
     tech: ['PDFium WASM', 'Next.js', 'Tauri Desktop', 'OCR'],
     features: [
@@ -471,21 +472,21 @@ export const PRODUCTS: ProductCatalogEntry[] = [
   },
   {
     id: 'goodsbooks',
-    name: 'GoodsBooks',
+    name: 'Goods & Books',
     tagline: 'Restaurant inventory platform',
     description:
-      'Inventory layer for restaurants — anti-negative stock ledger, demand forecast from POS sales, physical count variance and procurement with receiving QC. Sits on top of Square/Clover/Toast.',
+      'Photo-first inventory layer for restaurants — invoice/receipt capture, anti-negative stock ledger, stock-count variance, supplier price book, food cost, purchasing and waste tracking. Sits alongside Square/Clover/Toast or paper workflows.',
     category: 'Food Tech & B2B',
-    tech: ['Stock Ledger', 'POS Sync', 'Forecasting', 'Procurement'],
+    tech: ['Stock Ledger', 'POS Compatibility', 'Forecasting', 'Procurement'],
     features: [
       'Anti-negative stock ledger',
-      'Demand forecast from POS sales data',
+      'Demand forecast from usage and Z-report context',
       'Physical count + variance tracking',
-      'Procurement and receiving QC',
-      'Runs above existing POS — not a replacement',
+      'Purchasing, receiving and waste tracking',
+      'Runs alongside existing POS or paper workflows — not a replacement',
     ],
     publicStatus: 'live',
-    statusLabel: 'Live',
+    statusLabel: 'Publicly live',
     url: 'https://goodsbooks.devproflow.com',
     deploy: 'VPS',
     icon: 'M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8',
@@ -494,9 +495,9 @@ export const PRODUCTS: ProductCatalogEntry[] = [
   {
     id: 'aman-cafe',
     name: 'Aman Cafe',
-    tagline: 'F&B venue platform — client deployment',
+    tagline: 'F&B venue platform concept',
     description:
-      'Cafe & restaurant platform — digital menu, QR/WhatsApp ordering, reservations and a full admin suite for orders, menu and venue settings.',
+      'Offline cafe and restaurant platform concept — digital menu, QR/WhatsApp ordering, reservations and an admin suite for orders, menu and venue settings.',
     category: 'Food & Hospitality',
     tech: ['Digital Menu', 'QR Ordering', 'Reservations', 'Admin Suite'],
     features: [
@@ -504,7 +505,7 @@ export const PRODUCTS: ProductCatalogEntry[] = [
       'QR table ordering via WhatsApp',
       'Reservation management',
       'Orders, menu CRUD and settings admin',
-      'Client-facing deployment template',
+      'Venue deployment template',
     ],
     publicStatus: 'offline',
     statusLabel: 'Offline',
@@ -518,14 +519,14 @@ export const PRODUCTS: ProductCatalogEntry[] = [
     name: 'Lumina MusicVerse',
     tagline: 'Music marketplace & engine',
     description:
-      'Automated music marketplace with dual-engine smart system — provider-chained generation, event-driven architecture and a self-evolving layer.',
+      'Parked music marketplace concept — planned dual-engine generation, event-driven architecture and an automated content layer.',
     category: 'Music & Creator',
     tech: ['Dual-Engine', 'Prisma', 'Event-Driven', 'Monorepo'],
     features: [
       'Dual-engine music system',
       'Provider-chained generation pipeline',
       'Event-driven architecture',
-      'Self-evolving content layer',
+      'Automated content pipeline',
     ],
     publicStatus: 'parked',
     statusLabel: 'Parked',
@@ -537,19 +538,19 @@ export const PRODUCTS: ProductCatalogEntry[] = [
   {
     id: 'caelum',
     name: 'Lumina Caelum',
-    tagline: 'Enterprise CRM platform',
+    tagline: 'Property-financing CRM pipeline',
     description:
-      'Enterprise CRM product line — marketing surface plus API, admin, portal and replica components on the shared core.',
+      'CRM origination pipeline for property financing — WhatsApp/email intake, OCR autofill, contract generation, e-sign tracking, RBAC, audit trail and cash-flow pipeline.',
     category: 'Business & CRM',
-    tech: ['Next.js 15', 'Multi-App', 'Enterprise', 'API Replica'],
+    tech: ['Next.js 15', 'Multi-App', 'CRM Pipeline', 'API Replica'],
     features: [
       'CRM landing, pricing and features',
       'API + replica failover',
       'Admin dashboard & partner portal',
-      'Built on the shared platform core',
+      'Uses shared platform integration patterns',
     ],
     publicStatus: 'live',
-    statusLabel: 'Live',
+    statusLabel: 'Publicly live',
     url: 'https://lumina-caelum.devproflow.com',
     deploy: 'VPS',
     icon: 'M17.5 19a4.5 4.5 0 100-9 6 6 0 00-11.5 1.5A4 4 0 007.5 19h10z',

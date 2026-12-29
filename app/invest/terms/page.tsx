@@ -26,7 +26,7 @@ const clauses = [
     body: [
       'This is a trust-based business participation, offered openly. The public portfolio at devproflow.com/products labels which surfaces are publicly live, restricted, pipeline, parked, or offline. Publicly inspectable examples include marktbit.devproflow.com, auroratoday.devproflow.com, paybridge.devproflow.com and goodsbooks.devproflow.com; pipeline rows are assumptions, not current revenue facts.',
       'The projections on the projection page are planning models built from verified public prices where available, real market sizes, and labeled pipeline assumptions — they describe potential, not guarantees.',
-      'Verified actuals (checkout records, traffic) are shared in the data room under mutual NDA for participants who want deeper diligence.',
+      'Available actual records (checkout/payment records where they exist, plus traffic) are shared in the data room under mutual NDA for participants who want deeper diligence.',
     ],
   },
   {
@@ -35,7 +35,7 @@ const clauses = [
     body: [
       'There are no fixed tiers. Any amount from $10 per product converts automatically at the entry rate shown on the projection page: share % = amount ÷ the product’s entry valuation.',
       'Conversion rate and allocation are confirmed in writing before any participation counts. If the written terms do not fit, the participant declines and nothing is charged.',
-      'Payment rail: PayPal admin.devproflow@gmail.com, referencing the product name. Allocation is first-come within each product’s 30% pool.',
+      'Payment rail: PayPal admin.devproflow@gmail.com, using the participation reference issued after registration. Allocation is first-come within each product’s 30% pool.',
     ],
   },
   {
@@ -82,7 +82,7 @@ const clauses = [
     t: 'Your verification rights',
     body: [
       'Inspect every live product publicly before deciding.',
-      'Request data-room access under mutual NDA for checkout records and traffic.',
+      'Request data-room access under mutual NDA for available checkout/payment records and traffic.',
       'After launch-ready: periodic distribution reporting per product showing gross revenue, operating-cost deductions, and the net behind each payout.',
     ],
   },
@@ -300,8 +300,8 @@ export default async function TermsPage() {
           <div className="rounded-lg border border-[#1f5c38] bg-[#0a120c] p-6 text-center">
             <p className="text-base text-[#a1a4a5] leading-relaxed">
               <span className="text-white font-semibold">{tp.trustA}</span> {tp.trustB}{' '}
-              <span className="font-mono-label text-[#3ad389]">marktbit · nutrigo ·
-              auroratoday · paybridge · goodsbooks</span>{' '}
+              <span className="font-mono-label text-[#3ad389]">marktbit · auroratoday · paybridge ·
+              goodsbooks</span>{' '}
               {tp.trustC}
             </p>
           </div>

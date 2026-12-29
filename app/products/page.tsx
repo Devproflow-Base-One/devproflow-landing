@@ -86,7 +86,7 @@ function ProductCard({ product, t }: { product: Product; t: import('../../lib/i1
       </div>
 
       <div className="flex items-center justify-end pt-3 border-t border-[#292d30] text-[11px] text-[#6e727a]">
-        {product.url !== '#' && (
+        {product.url !== '#' && product.publicStatus !== 'restricted' && (
           <a
             href={product.url}
             target={product.url.startsWith('/') ? undefined : '_blank'}
@@ -132,7 +132,7 @@ export default async function ProductsPage() {
     '@type': 'ItemList',
     name: 'DevProFlow Product Ecosystem',
     itemListElement: PRODUCTS
-      .filter((p) => p.url.startsWith('https://'))
+      .filter((p) => p.publicStatus === 'live' && p.url.startsWith('https://'))
       .map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,

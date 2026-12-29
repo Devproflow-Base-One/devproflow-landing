@@ -55,6 +55,7 @@ export async function POST(request: Request) {
   const amountUsd = Number(body.amountUsd);
   const termsAccepted = body.termsAccepted === true;
   const passcode = typeof body.passcode === 'string' ? body.passcode : '';
+  const submissionId = typeof body.submissionId === 'string' ? body.submissionId.trim() : '';
 
   const pool = INVEST_POOL_BY_KEY[product];
   if (!pool) return NextResponse.json({ error: 'Unknown product.' }, { status: 400 });
@@ -164,7 +165,14 @@ export async function POST(request: Request) {
         provider: 'paypal',
         // Idempotency key — a double-submit/retry returns the stored row
         // instead of double-crediting the pool (ledger dedup by provider_ref).
-        provider_ref: `join:${product}:${amountUsd.toFixed(2)}`,
+        provider_ref: `join:${product}:${
+          /^[A-Za-z0-9-]{8,80}$/.test(submissionId)
+            ? submissionId
+            : `legacy-${createHash('sha256')
+                .update(`${paypalEmail.toLowerCase()}:${amountUsd.toFixed(2)}`)
+                .digest('hex')
+                .slice(0, 24)}`
+        }`,
         status: 'pending',
         description: `Open-share participation — ${pool.label} (~${sharePct.toFixed(3)}%)`,
         metadata: {
@@ -176,7 +184,7 @@ export async function POST(request: Request) {
           investor_name: name,
           contact_email: email,
           payout_paypal_email: paypalEmail,
-          terms_version: '2026-10',
+          terms_version: '2026-12',
           // Dashboard sign-in: salted hash only — never the passcode itself.
           ...(authSalt ? { auth_salt: authSalt, auth_hash: authHash } : {}),
         },

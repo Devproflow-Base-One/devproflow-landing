@@ -6,7 +6,7 @@ import { INVEST_POOL_TOTALS } from '../../lib/invest-pool';
 
 export const metadata: Metadata = {
   title: 'Invest — DevProFlow Lumina',
-  description: `Investor relations for the DevProFlow ecosystem — ${ECOSYSTEM_STATS.totalProducts} products on one production-hardened core. Thesis, revenue surfaces and open-share options.`,
+  description: `Investor relations for the DevProFlow ecosystem — ${ECOSYSTEM_STATS.totalProducts} products using shared platform foundations. Thesis, revenue surfaces and open-share options.`,
 };
 
 export default async function InvestPage() {
