@@ -7,25 +7,25 @@
 
 ## Facts — only these are true, never exceed them
 
-- 18 products on one shared core, **11 already live in production**
-- **300+ Chrome extensions** published
+- 25 catalog products on one shared core, **12 publicly live and status-labeled**
+- **300+ extension pipeline concepts**; **2 Chrome Web Store listings publicly live**
 - Share pool = 8 products: MarktBit, AuroraToday, NutriGo, Goods & Books, PayBridge, Extension network, LuminaFlix, PDF Studio
 - Pool capped at **30% revenue share**; owner keeps ≥70%
 - Entry: **$10 minimum, one-time**, any amount above
 - Profit AND loss shared — **no guaranteed return, no guaranteed principal**
 - Payouts start only after each product's own readiness — **~month 8 earliest**
 - Distributions via **PayPal**
-- Every product is **live and inspectable today** — not a pitch deck
+- Every share-pool surface is **status-labeled** — publicly live products are inspectable; pipeline rows are assumptions, not current revenue facts
 
 ## Core angle (all channels)
 
 **"Products you can click before you buy a share."**
-Every investor pitch is a deck. Ours is a URL. Open any of the 8 live products, then decide.
+Every investor pitch is a deck. Ours is a status-labeled product index. Inspect the live surfaces and read which rows are pipeline assumptions, then decide.
 
 Hooks:
-- "8 live products. 30% revenue pool. $10 entry. PayPal payouts."
-- "Not a pitch deck — inspect the products, then decide."
-- "Rev-share on real software, not a token, not a promise."
+- "8 share-pool surfaces. 30% revenue pool. $10 entry. PayPal payouts."
+- "Not a pitch deck — inspect the public products and status labels, then decide."
+- "Rev-share on inspectable software plus clearly labeled pipeline surfaces, not a token."
 
 ---
 
@@ -33,12 +33,12 @@ Hooks:
 
 **Short (main blast):**
 ```
-DevProFlow Open Share — rev-share on live products, not a pitch deck
+DevProFlow Open Share — rev-share across status-labeled products, not a pitch deck
 
-18 products on one hardened core. 11 already in production. 300+ browser extensions shipped.
+25 catalog products on one hardened core. 12 publicly live. 300+ extension pipeline concepts; 2 Chrome Web Store listings live.
 
 The offer:
-— 8 live products in the share pool
+— 8 surfaces in the share pool (2 publicly priced, 6 labeled pipeline assumptions)
 — 30% of product revenue goes to the pool
 — $10 minimum, one-time
 — Payouts via PayPal, after each product's readiness period (~month 8 earliest)
@@ -49,7 +49,7 @@ Inspect everything first: https://devproflow.com/invest
 
 **Ultra-short:**
 ```
-Rev-share on software that's already live — 8 products, 30% pool, $10 entry, PayPal payouts.
+Rev-share across 8 status-labeled software surfaces — 30% pool, $10 entry, PayPal payouts.
 Click the products before you decide: https://devproflow.com/invest
 ```
 
@@ -57,11 +57,11 @@ Click the products before you decide: https://devproflow.com/invest
 
 ```
 1/ Most "revenue share" offers are a whitepaper and a hope.
-This one is 8 products you can open in your browser right now.
+This one is a product portfolio whose public status you can inspect in your browser right now.
 
 DevProFlow Open Share 🧵
 
-2/ DevProFlow is a product ecosystem by Lumina Labs — 18 products on one hardened core, 11 live in production, 300+ browser extensions shipped.
+2/ DevProFlow is a product ecosystem by Lumina Labs — 25 catalog products on one hardened core, 12 publicly live, plus a 300+ extension pipeline with 2 live Chrome Web Store listings.
 
 3/ The share pool covers 8 products:
 MarktBit · AuroraToday · NutriGo · Goods & Books · PayBridge · Extension network · LuminaFlix · PDF Studio
@@ -73,7 +73,7 @@ MarktBit · AuroraToday · NutriGo · Goods & Books · PayBridge · Extension ne
 — Profit and loss shared — no guaranteed returns, no guaranteed principal
 — Distributions start after each product's readiness period (earliest ~month 8)
 
-5/ The part that matters: everything is live and inspectable. Open the products. Read the terms. Then decide.
+5/ The part that matters: statuses are explicit. Open the public products. Read which surfaces are pipeline assumptions. Read the terms. Then decide.
 
 Model: https://devproflow.com/invest/model
 Projection: https://devproflow.com/invest/projection
@@ -85,15 +85,15 @@ $10 entry. Real products. Shared upside, shared risk.
 
 ## 3. Reddit (own sub r/devproflowhq + relevant subs)
 
-**Title:** "Open share: 30% of revenue from 8 live products — $10 entry, PayPal payouts"
+**Title:** "Open share: 30% of revenue from 8 status-labeled product surfaces — $10 entry, PayPal payouts"
 
 **Body:**
 ```
-DevProFlow is a product ecosystem by Lumina Labs — 18 products on one shared core, 11 live in production today.
+DevProFlow is a product ecosystem by Lumina Labs — 25 catalog products on one shared core, 12 publicly live today.
 
-We're opening a revenue-share pool: 30% of revenue from 8 live products goes to participants.
+We're opening a revenue-share pool: 30% of revenue from 8 status-labeled product surfaces goes to participants.
 
-What's in the pool: MarktBit (analytics), AuroraToday (news), NutriGo (nutrition platform), Goods & Books (commerce), PayBridge (payments), our browser extension network (300+ published), LuminaFlix, PDF Studio.
+What's in the pool: MarktBit (public pricing verified), AuroraToday (public pricing verified), NutriGo (pipeline assumption; public surface offline), Goods & Books (live, pricing not yet public), PayBridge (live audience surface), our browser extension pipeline (2 live CWS listings), LuminaFlix (live audience surface), PDF Studio (pipeline assumption; public surface offline).
 
 How it works:
 • One-time contribution, $10 minimum, any amount
@@ -102,7 +102,7 @@ How it works:
 • Distributions via PayPal, after each product's own readiness period (earliest ~month 8)
 • No countdown, no pressure — the terms are the terms
 
-Everything is live and inspectable — click the products before you decide: https://devproflow.com/invest
+Public surfaces are inspectable and pipeline assumptions are labeled — review the status index before you decide: https://devproflow.com/invest
 ```
 
 ## 4. Discord (own server + community servers)
@@ -110,9 +110,9 @@ Everything is live and inspectable — click the products before you decide: htt
 ```
 **DevProFlow Open Share is live** 🔓
 
-Revenue-share on real software — 8 live products, 30% revenue pool, $10 minimum, PayPal payouts.
+Revenue-share across 8 status-labeled software surfaces — 30% revenue pool, $10 minimum, PayPal payouts.
 
-Products in the pool are already in production — inspect them before deciding:
+Pool surfaces are explicitly status-labeled — inspect public products and pipeline labels before deciding:
 https://devproflow.com/invest
 
 Terms: profit & loss shared, no guaranteed returns, payouts begin after each product's readiness period (~month 8 earliest).
@@ -121,9 +121,9 @@ Terms: profit & loss shared, no guaranteed returns, payouts begin after each pro
 ## 5. Facebook / Instagram caption
 
 ```
-18 products. 11 already live. 300+ browser extensions shipped.
+25 catalog products. 12 publicly live. 300+ extension pipeline concepts; 2 Chrome Web Store listings live.
 
-DevProFlow Open Share is open — a 30% revenue pool across 8 live products.
+DevProFlow Open Share is open — a 30% revenue pool across 8 status-labeled product surfaces.
 Entry from $10, one-time. Distributions via PayPal after each product's readiness period.
 
 Profit and loss shared. No guaranteed returns — read the full terms.
@@ -135,7 +135,7 @@ Inspect everything first → devproflow.com/invest
 
 **"Is this legit / guaranteed?"**
 ```
-No guaranteed returns — profit and loss are shared, stated plainly in the terms. What's different here: the products are already live and inspectable before you commit anything. devproflow.com/invest/terms
+No guaranteed returns — profit and loss are shared, stated plainly in the terms. What's different here: public products are inspectable and pipeline assumptions are labeled before you commit anything. devproflow.com/invest/terms
 ```
 
 **"When do payouts start?"**
@@ -164,5 +164,5 @@ A revenue-share percentage of the pool — not equity, not a token. One-time con
 
 ## Compliance lines (append when needed)
 
-- "Revenue participation, not equity or a security. Shared risk — read terms."
-- "No guaranteed returns. Products live and inspectable."
+- "Revenue participation, not equity. Legal treatment depends on the written terms and jurisdiction — read terms."
+- "No guaranteed returns. Public status and pipeline assumptions are labeled."

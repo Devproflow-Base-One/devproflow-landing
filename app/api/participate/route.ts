@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createHash, randomBytes } from 'node:crypto';
+import { INVEST_POOL_BY_KEY } from '../../../lib/invest-pool';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,18 +14,6 @@ export const dynamic = 'force-dynamic';
  * the browser never talks to it and never sees the API key.
  * If the env vars are unset on this deployment this route answers 503.
  */
-
-const POOL: Record<string, { label: string; entryValUsd: number }> = {
-  'marktbit': { label: 'MarktBit', entryValUsd: 54000 },
-  'auroratoday': { label: 'AuroraToday', entryValUsd: 49000 },
-  'nutrigo': { label: 'NutriGo (B2C + dapur)', entryValUsd: 30000 },
-
-  'goodsbooks': { label: 'Goods & Books', entryValUsd: 12600 },
-  'paybridge': { label: 'PayBridge', entryValUsd: 5400 },
-  'extension-network': { label: 'Extension network', entryValUsd: 3600 },
-  'luminaflix': { label: 'LuminaFlix', entryValUsd: 2200 },
-  'pdf-studio': { label: 'PDF Studio', entryValUsd: 1800 },
-};
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_USD = 10;
@@ -67,7 +56,7 @@ export async function POST(request: Request) {
   const termsAccepted = body.termsAccepted === true;
   const passcode = typeof body.passcode === 'string' ? body.passcode : '';
 
-  const pool = POOL[product];
+  const pool = INVEST_POOL_BY_KEY[product];
   if (!pool) return NextResponse.json({ error: 'Unknown product.' }, { status: 400 });
   if (name.length < 2 || name.length > 80)
     return NextResponse.json({ error: 'Name is required (2–80 chars).' }, { status: 400 });

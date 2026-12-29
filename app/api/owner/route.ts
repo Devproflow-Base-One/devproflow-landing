@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { timingSafeEqual } from 'node:crypto';
+import { ECOSYSTEM_STATS } from '../../../lib/products';
+import { INVEST_POOL_TOTALS } from '../../../lib/invest-pool';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,9 +17,9 @@ const PAYLOAD = {
   generated_for: 'owner',
   note: 'Portfolio briefing — internal reference, do not redistribute.',
   snapshot: [
-    { label: 'Products in portfolio', value: '23' },
-    { label: 'Live in production', value: '11' },
-    { label: 'Monetization surfaces wired', value: '7' },
+    { label: 'Products in portfolio', value: String(ECOSYSTEM_STATS.totalProducts) },
+    { label: 'Publicly live', value: String(ECOSYSTEM_STATS.publicLive) },
+    { label: 'Share-pool surfaces', value: String(INVEST_POOL_TOTALS.surfaceCount) },
     { label: 'Est. portfolio asset-sale band', value: '$60k–170k' },
     { label: 'Realistic 12-month disposal', value: '$25k–60k' },
   ],
@@ -27,38 +29,38 @@ const PAYLOAD = {
       items: [
         { product: 'MarktBit', status: 'live', band: '$10k–25k', note: 'Revenue hook live ($29/mo signal feed)' },
         { product: 'Mosquemu', status: 'live', band: '$8k–20k', note: 'Tagged sale in registry' },
-        { product: 'PDF Studio', status: 'live', band: '$8k–15k', note: 'Desktop + 3GB assets, SaaS-adjacent' },
-        { product: 'Chrome Extension Factory', status: 'parked', band: '$5k–15k', note: 'Largest LOC; needs live listing first' },
+        { product: 'PDF Studio', status: 'offline', band: '$8k–15k', note: 'Desktop + 3GB assets, SaaS-adjacent; public surface currently offline' },
+        { product: 'Chrome Extension Factory', status: 'pipeline', band: '$5k–15k', note: '2 Chrome Web Store listings live; wider 300+ catalog is pipeline inventory' },
         { product: 'Musicverse', status: 'parked', band: '$5k–15k', note: 'Check third-party music IP before listing' },
-        { product: 'NutriGo', status: 'live', band: '$6k–14k', note: 'MBG-program tailwind' },
+        { product: 'NutriGo', status: 'offline', band: '$6k–14k', note: 'MBG-program tailwind; public surface currently offline' },
         { product: 'DriveX Pro', status: 'parked', band: '$4k–10k', note: 'Live it first for full band' },
         { product: 'PayBridge', status: 'live', band: '$4k–10k', note: 'Now a non-custodial comparator' },
         { product: 'AuroraToday', status: 'live', band: '$3k–8k', note: 'Value = content + 835 media assets' },
-        { product: 'Goods & Books', status: 'internal-live', band: '$3k–8k', note: 'Has valuation page' },
+        { product: 'Goods & Books', status: 'live', band: '$3k–8k', note: 'Public surface live; pricing not yet public' },
       ],
     },
     {
       tier: 'B — Mid',
       items: [
         { product: 'SewaGo', status: 'parked', band: '$2k–5k', note: 'Live first' },
-        { product: 'LuminaFlix', status: 'internal-live', band: '$2k–4k', note: 'Demo catalog' },
+        { product: 'LuminaFlix', status: 'live', band: '$2k–4k', note: 'Demo catalog' },
         { product: 'ASEAN Sportainment', status: 'live', band: '$2k–5k', note: 'Has pitchdeck' },
-        { product: 'ASEAN Bakery', status: 'live', band: '$1.5k–4k', note: '' },
+        { product: 'ASEAN Bakery', status: 'offline', band: '$1.5k–4k', note: 'Registry not-deployed' },
         { product: 'Webmail', status: 'live', band: '$2k–4k', note: 'Token-gated preview' },
-        { product: 'Siteplan Revenue', status: 'live', band: '$2k–5k', note: '' },
-        { product: 'ArtistForge', status: 'live', band: '$1.5k–4k', note: 'Checkout activating' },
+        { product: 'Siteplan Revenue', status: 'restricted', band: '$2k–5k', note: 'Protected/login surface; excluded from public live count' },
+        { product: 'ArtistForge', status: 'parked', band: '$1.5k–4k', note: 'Registry parked' },
         { product: 'Calastia', status: 'live', band: '$1.5k–3k', note: '' },
-        { product: 'Trader', status: 'live', band: '$1.5k–3k', note: '' },
-        { product: 'Aman Cafe', status: 'internal-live', band: '$1k–3k', note: '' },
+        { product: 'Trader', status: 'offline', band: '$1.5k–3k', note: 'Registry not-deployed; not in public catalog' },
+        { product: 'Aman Cafe', status: 'offline', band: '$1k–3k', note: 'Registry exposed-missing' },
         { product: 'Urban Pit Stop / Auto Life Diary / Live Speak / AI Marketplace', status: 'parked', band: '$0.8k–2k ea', note: 'Bundle or hold' },
       ],
     },
   ],
   open_share_checklist: [
-    'Fix PayBridge copy drift + Live Speak status (done in this deploy)',
-    'Verify PDF Studio renders (empty fetch on audit) and Calastia unit counters',
+    'Keep public statuses synchronized with lib/products.ts before each campaign',
+    'Restore or explicitly delist offline pool surfaces (NutriGo, PDF Studio) before claiming them as live',
     'Export any revenue proof — even $50 MRR flips method to revenue-multiple',
-    'Screenshot dashboards for parked flagships (ext-chrome, drivex, sewago) before listing',
+    'Screenshot dashboards for parked flagships (drivex, sewago, musicverse) before listing',
     'Decide instrument mix on /invest/offer responses (equity vs per-product vs rev-share)',
     'Musicverse: resolve third-party IP exposure before any listing',
   ],

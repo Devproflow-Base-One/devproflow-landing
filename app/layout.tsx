@@ -6,6 +6,7 @@ import './globals.css';
 import LandscapeLock from '../components/landscape-lock';
 import LuminaAdSlot from '../components/ads/LuminaAdSlot';
 import { getLang } from '../lib/i18n';
+import { ECOSYSTEM_STATS } from '../lib/products';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -28,8 +29,7 @@ const playfairDisplay = Playfair_Display({
 });
 
 const siteUrl = 'https://devproflow.com';
-const siteDescription =
-  'Pure-black SaaS studio — 23 products on one hardened core, 15 live in production, 300+ Chrome extensions.';
+const siteDescription = `Pure-black SaaS studio — ${ECOSYSTEM_STATS.totalProducts} products on one hardened core, ${ECOSYSTEM_STATS.publicLive} publicly live, 300+ extension pipeline.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

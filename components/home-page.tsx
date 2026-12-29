@@ -4,6 +4,11 @@ import { useState, useEffect, useCallback } from 'react';
 import LangSwitcher from './lang-switcher';
 import type { Dict } from '../lib/dict/en';
 import KunangMascot from './kunang-mascot';
+import {
+  ECOSYSTEM_STATS,
+  HOME_CAROUSEL_PRODUCTS,
+  PUBLIC_LIVE_PRODUCT_NAMES,
+} from '../lib/products';
 
 /* ── Data ────────────────────────────────────────────── */
 
@@ -28,147 +33,6 @@ const marqueeItems = [
   { name: 'JWT', icon: 'jsonwebtokens' },
 ];
 
-const productMeta = [
-  {
-    icon: 'M3 3v18h18M7 14l4-4 4 4 6-6',
-    status: 'Live',
-    url: 'https://marktbit.devproflow.com',
-    tech: ['Next.js 15', 'Node.js', 'PostgreSQL'],
-  },
-  {
-    icon: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M9 5h6a2 2 0 012 2v10a2 2 0 01-2 2H9a2 2 0 01-2-2V7a2 2 0 012-2z',
-    status: '97%',
-    url: '/coming-soon?name=Chrome+Extension+Factory',
-    tech: ['TypeScript', 'Vite', 'Chrome MV3', 'Playwright'],
-  },
-  {
-    icon: 'M12 2L2 12h3v8h14v-8h3L12 2z',
-    status: 'Live',
-    url: 'https://mosquemu.devproflow.com',
-    tech: ['Next.js 14', 'React Native', 'Supabase'],
-  },
-  {
-    icon: 'M5 11l1.5-4.5h11L19 11M5 11h14v6H5v-6zM7.5 17a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm9 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z',
-    status: '85%',
-    url: '/coming-soon?name=DriveX+Pro',
-    tech: ['Next.js', 'FastAPI', 'Multi-App'],
-  },
-  {
-    icon: 'M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3z M19 11a7 7 0 01-14 0M12 18v4',
-    status: 'On Hold',
-    url: '/coming-soon?name=Live+Speak',
-    tech: ['Next.js', 'Electron', 'React Native'],
-  },
-  {
-    icon: 'M6 2v20l6-4 6 4V2H6z',
-    status: '20%',
-    url: '/coming-soon?name=Auto+Life+Diary',
-    tech: ['Python', 'Flask', 'SQLite'],
-  },
-  {
-    icon: 'M12 2a10 10 0 100 20 10 10 0 000-20zM12 6v6l4 2',
-    status: 'Live',
-    url: 'https://auroratoday.devproflow.com',
-    tech: ['Next.js', 'Supabase', 'FastAPI'],
-  },
-  {
-    icon: 'M5 11h14v2H5v-2zM7 13v6h10v-6M9 6h6v3H9V6z',
-    status: 'Live',
-    url: 'https://asean-bakery.devproflow.com',
-    tech: ['Next.js 14', 'Supabase', 'Stripe'],
-  },
-  {
-    icon: 'M12 2a10 10 0 100 20 10 10 0 000-20zM12 6v6l4 2',
-    status: 'Live',
-    url: 'https://asean-sportainment.devproflow.com',
-    tech: ['Next.js', 'FastAPI', 'Supabase'],
-  },
-  {
-    icon: 'M3 10h18M3 14h18M7 6h10v12H7V6z',
-    status: 'Live',
-    url: 'https://paybridge.devproflow.com',
-    tech: ['Next.js', 'Live FX Rates', 'Non-Custodial'],
-  },
-  {
-    icon: 'M3 8l9 6 9-6M3 8v10a2 2 0 002 2h14a2 2 0 002-2V8M3 8a2 2 0 012-2h14a2 2 0 012 2',
-    status: 'Live',
-    url: 'https://webmail.devproflow.com',
-    tech: ['Next.js', 'Postfix', 'Dovecot'],
-  },
-  {
-    icon: 'M12 21s-7-4.35-9.5-8.5C.5 8 3 4.5 6.5 4.5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 4.5 23.5 8 21.5 12.5 19 16.65 12 21 12 21z',
-    status: 'Live',
-    url: 'https://nutrigo.devproflow.com',
-    tech: ['Next.js', 'FastAPI', 'Smart Assistant'],
-  },
-  {
-    icon: 'M3 12l9-9 9 9M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10',
-    status: 'Live',
-    url: 'https://calastia.devproflow.com',
-    tech: ['Next.js', 'i18n ID/EN', 'Smart Chat'],
-  },
-  {
-    icon: 'M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z',
-    status: 'Live',
-    url: 'https://artistforge.devproflow.com',
-    tech: ['Smart Automation', 'Booking', 'Polygon'],
-  },
-  {
-    icon: 'M6 4l14 8-14 8V4z',
-    status: 'Live',
-    url: 'https://luminaflix.devproflow.com',
-    tech: ['Next.js', 'Streaming', 'Catalog'],
-  },
-  {
-    icon: 'M7 3h8l4 4v14a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z',
-    status: 'Live',
-    url: 'https://pdfstudio.devproflow.com',
-    tech: ['Next.js', 'PDFium WASM', 'Tauri'],
-  },
-  {
-    icon: 'M5 11l1.5-4.5h11L19 11M5 11h14v6H5v-6zM7.5 17a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm9 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z',
-    status: '75%',
-    url: '/coming-soon?name=SewaGo',
-    tech: ['Next.js', 'FastAPI', 'Prisma'],
-  },
-  {
-    icon: 'M4 8h13v8a4 4 0 01-4 4H8a4 4 0 01-4-4V8zm13 1h2a2.5 2.5 0 010 5h-2',
-    status: '70%',
-    url: '/coming-soon?name=Urban+Pit+Stop',
-    tech: ['FastAPI', 'Next.js', 'Enterprise'],
-  },
-  {
-    icon: 'M3 3h18v18H3zM9 3v18M3 9h18',
-    status: 'Live',
-    url: 'https://siteplan-revenue.devproflow.com',
-    tech: ['Canvas Editor', 'Excel Engine', 'Geo Overlays'],
-  },
-  {
-    icon: 'M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8',
-    status: 'Live',
-    url: 'https://goodsbooks.devproflow.com',
-    tech: ['Stock Ledger', 'POS Sync', 'Forecasting'],
-  },
-  {
-    icon: 'M17 8h1a4 4 0 010 8h-1M3 8h14v7a4 4 0 01-4 4H7a4 4 0 01-4-4V8zM7 2v2M11 2v2M15 2v2',
-    status: 'Live',
-    url: 'https://aman-cafe.devproflow.com',
-    tech: ['Digital Menu', 'QR Ordering', 'Reservations'],
-  },
-  {
-    icon: 'M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z',
-    status: '40%',
-    url: '/coming-soon?name=Lumina+MusicVerse',
-    tech: ['Dual-Engine', 'Prisma', 'Event-Driven'],
-  },
-  {
-    icon: 'M17.5 19a4.5 4.5 0 100-9 6 6 0 00-11.5 1.5A4 4 0 007.5 19h10z',
-    status: 'Early',
-    url: '/coming-soon?name=Lumina+Caelum',
-    tech: ['Next.js 15', 'Multi-App', 'Enterprise'],
-  },
-];
-
 const techStack = [
   { name: 'Next.js', icon: 'nextdotjs' },
   { name: 'React', icon: 'react' },
@@ -190,6 +54,21 @@ const capIcons = [
   'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
   'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z',
   'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+];
+
+function withEcosystemNumbers(text: string): string {
+  return text
+    .replaceAll('{totalProducts}', String(ECOSYSTEM_STATS.totalProducts))
+    .replaceAll('{publicLive}', String(ECOSYSTEM_STATS.publicLive))
+    .replaceAll('{categoryCount}', String(ECOSYSTEM_STATS.categories))
+    .replaceAll('{liveProductNames}', PUBLIC_LIVE_PRODUCT_NAMES.join(', '));
+}
+
+const homeStatValues = [
+  String(ECOSYSTEM_STATS.totalProducts),
+  String(ECOSYSTEM_STATS.publicLive),
+  '300+',
+  String(ECOSYSTEM_STATS.foundingYear),
 ];
 
 function ProductIcon({ path, className }: { path: string; className: string }) {
@@ -305,7 +184,7 @@ function Hero({ t }: { t: Dict }) {
           <span className="inline-block w-2 h-2 rounded-full bg-[#3ad389] animate-pulse" />
           <span className="font-mono-label">ecosystem.live</span>
           <span className="text-[#464a4d]">·</span>
-          <span>{t.home.badge}</span>
+          <span>{withEcosystemNumbers(t.home.badge)}</span>
         </div>
         <h1 className="text-5xl sm:text-7xl lg:text-8xl font-serif-display tracking-tight mb-6 animate-fade-up text-[#fcfdff]">
           {t.home.h1a}
@@ -316,7 +195,7 @@ function Hero({ t }: { t: Dict }) {
           className="text-base sm:text-xl text-[#a1a4a5] max-w-2xl mx-auto leading-relaxed mb-10 animate-fade-up"
           style={{ animationDelay: '0.1s' }}
         >
-          {t.home.sub}
+          {withEcosystemNumbers(t.home.sub)}
         </p>
         <div
           className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up"
@@ -342,10 +221,10 @@ function Hero({ t }: { t: Dict }) {
           className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-16 max-w-3xl mx-auto animate-fade-up"
           style={{ animationDelay: '0.3s' }}
         >
-          {t.home.stats.map((stat) => (
+          {t.home.stats.map((stat, index) => (
             <div key={stat.label} className="flex flex-col items-center text-center">
               <div className="text-3xl sm:text-4xl font-bold text-white leading-none">
-                {stat.value}
+                {homeStatValues[index] ?? stat.value}
               </div>
               <div className="text-sm text-[#a1a4a5] mt-2 leading-tight min-h-[2.5rem] flex items-start justify-center">
                 {stat.label}
@@ -374,9 +253,9 @@ function Hero({ t }: { t: Dict }) {
 
 function PulseStrip({ t }: { t: Dict }) {
   const pulse = [
-    { label: t.home.pulse.live, value: 15, color: 'bg-[#3ad389]' },
-    { label: t.home.pulse.build, value: 7, color: 'bg-[#ffca16]' },
-    { label: t.home.pulse.hold, value: 1, color: 'bg-[#6e727a]' },
+    { label: t.home.pulse.live, value: ECOSYSTEM_STATS.publicLive, color: 'bg-[#3ad389]' },
+    { label: t.home.pulse.build, value: ECOSYSTEM_STATS.pipeline, color: 'bg-[#ffca16]' },
+    { label: t.home.pulse.hold, value: ECOSYSTEM_STATS.notPublic, color: 'bg-[#6e727a]' },
   ];
   return (
     <section className="relative border-b border-[#292d30] bg-[#050506]">
@@ -502,7 +381,7 @@ function CoverflowCarousel({ t }: { t: Dict }) {
           </button>
 
           {items.map((product, i) => {
-            const meta = productMeta[i];
+            const meta = HOME_CAROUSEL_PRODUCTS[i];
             let offset = i - activeIndex;
             if (offset > total / 2) offset -= total;
             if (offset < -total / 2) offset += total;
@@ -542,9 +421,9 @@ function CoverflowCarousel({ t }: { t: Dict }) {
                       <ProductIcon path={meta.icon} className="w-5 h-5 text-white" />
                     </div>
                     <span
-                      className={`text-[10px] px-2 py-0.5 rounded font-mono-label ${meta.status === 'Live' || meta.status === 'Production' || meta.status === '100%' ? 'bg-[#3ad389]/10 text-[#3ad389] border border-[#3ad389]/20' : 'bg-[#ffca16]/10 text-[#ffca16] border border-[#ffca16]/20'}`}
+                      className={`text-[10px] px-2 py-0.5 rounded font-mono-label ${meta.publicStatus === 'live' ? 'bg-[#3ad389]/10 text-[#3ad389] border border-[#3ad389]/20' : 'bg-[#ffca16]/10 text-[#ffca16] border border-[#ffca16]/20'}`}
                     >
-                      {meta.status}
+                      {meta.statusLabel}
                     </span>
                   </div>
 
@@ -564,21 +443,6 @@ function CoverflowCarousel({ t }: { t: Dict }) {
                       </span>
                     ))}
                   </div>
-
-                  {meta.status.endsWith('%') && (
-                    <div className="mb-2">
-                      <div className="flex items-center justify-between text-[10px] font-mono-label text-[#6e727a] mb-1.5">
-                        <span>{t.home.products.progress}</span>
-                        <span>{meta.status}</span>
-                      </div>
-                      <div className="h-1 rounded-full bg-[#1a1d20] overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#9281f7] to-[#3ad389] transition-all duration-700"
-                          style={{ width: meta.status }}
-                        />
-                      </div>
-                    </div>
-                  )}
 
                   <div className="absolute bottom-6 left-6 right-6">
                     <div className="flex items-center gap-1 text-xs text-iris">

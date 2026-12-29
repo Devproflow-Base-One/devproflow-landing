@@ -15,17 +15,17 @@ const clauses = [
     t: 'What you are buying',
     body: [
       'A participation unit is a contractual right to a percentage of one named product’s future distributable revenue — nothing more.',
-      'It is not equity or company shares, not a loan, not a deposit, and not a security. It carries no ownership of the company, no voting rights, no management rights, and no claim on assets outside the named product’s revenue.',
+      'It is not equity or company shares, not a loan, and not a deposit. It is structured as revenue participation; legal treatment can vary by jurisdiction and is determined in the written terms. It carries no ownership of the company, no voting rights, no management rights, and no claim on assets outside the named product’s revenue.',
       'Each product’s shared pool is capped at 30% total; the owner always retains at least 70%. One participant takes a position in one named product — your amount is deducted from that product’s remaining 30%.',
       'When a product’s 30% is fully allocated, its pool CLOSES to new participants — first-come order, and sold-out pools are marked closed on the projection page.',
     ],
   },
   {
     n: '02',
-    t: 'This runs on trust — and the products are real',
+    t: 'This runs on trust — public status is explicit',
     body: [
-      'This is a trust-based business participation, offered openly. The products are not promises on paper — they are live, deployed systems you can inspect before deciding: marktbit.devproflow.com, nutrigo.devproflow.com, auroratoday.devproflow.com, paybridge.devproflow.com, goodsbooks.devproflow.com and the rest of the public portfolio at devproflow.com/products.',
-      'The projections on the projection page are planning models built on published prices and real market sizes — they describe potential, not guarantees.',
+      'This is a trust-based business participation, offered openly. The public portfolio at devproflow.com/products labels which surfaces are publicly live, restricted, pipeline, parked, or offline. Publicly inspectable examples include marktbit.devproflow.com, auroratoday.devproflow.com, paybridge.devproflow.com and goodsbooks.devproflow.com; pipeline rows are assumptions, not current revenue facts.',
+      'The projections on the projection page are planning models built from verified public prices where available, real market sizes, and labeled pipeline assumptions — they describe potential, not guarantees.',
       'Verified actuals (checkout records, traffic) are shared in the data room under mutual NDA for participants who want deeper diligence.',
     ],
   },
@@ -112,7 +112,7 @@ const summaries = [
     lang: 'English — governing version',
     rtl: false,
     paras: [
-      'This is a trust-based business built on products that are live and verifiable today — not promises on paper.',
+      "This is a trust-based business built on publicly inspectable products plus clearly labeled pipeline surfaces — not promises on paper.",
       'Participation starts at $10 — any amount auto-converts to a revenue-share % of one chosen product, deducted from that product’s 30% pool; a pool closes to new participants once fully allocated. Each product runs its own proving clock: distributions begin at the earliest around month 8 after that product is declared launch-ready; slower products start later. Your pool covers the product’s whole revenue line, including lines opened or recommended under it later.',
       'Profit and loss are shared. Payouts are calculated from NET revenue — what is left after operating costs such as servers, licenses, infrastructure and payment fees. There is no obligation to refund or compensate if the business underperforms, is delayed, or fails — revenue ups and downs are business risk. Only distributions already owed from actual net revenue can be claimed.',
       'Owner buyback right: the owner may end a participation at any time by paying the greater of 10× your original amount or your share’s value at the product’s then-new valuation. No pressure — participate only with money you can afford to lose.',
@@ -123,7 +123,7 @@ const summaries = [
     lang: '中文 — Chinese',
     rtl: false,
     paras: [
-      '这是一个基于信任的业务，建立在当今可验证的实时产品之上，而不是纸面上的承诺。',
+      "这是一项基于信任的业务，建立在可公开检查的产品和明确标注的管线界面之上，而不是纸面承诺。",
       '参与起始价为 10 美元 - 任何金额都会自动转换为收入分成百分比。每个产品都有自己的验证时钟：分发最早在该产品宣布准备就绪后的第 8 个月左右开始；较慢的产品启动较晚。',
       '利润和损失是共享的。支出是根据净收入计算的——扣除服务器、许可证、基础设施和支付费用等运营成本后剩下的部分。如果业务表现不佳、延迟或失败，则没有义务退款或赔偿——收入的起伏是业务风险。只能索取实际净收入中已欠的分配。',
       '所有者回购权：所有者可以随时终止参与，只需支付原金额的 10 倍或按产品当时的新估值计算的股份价值（以较高者为准）。无压力 - 仅用您可以承受损失的资金参与。',
@@ -135,7 +135,7 @@ const summaries = [
     lang: 'Deutsch — German',
     rtl: false,
     paras: [
-      'Dabei handelt es sich um ein vertrauensbasiertes Geschäft, das auf Produkten aufbaut, die heute live und überprüfbar sind – und nicht auf Versprechen auf dem Papier.',
+      "Dies ist ein vertrauensbasiertes Geschäft auf Grundlage öffentlich prüfbarer Produkte und klar gekennzeichneter Pipeline-Flächen — keine Versprechen auf Papier.",
       'Die Teilnahme beginnt bei 10 $ – jeder Betrag wird automatisch in eine Umsatzbeteiligung in % umgewandelt. Für jedes Produkt läuft seine eigene Testuhr ab: Die Verteilung beginnt frühestens etwa im achten Monat, nachdem das Produkt für die Markteinführung erklärt wurde. langsamere Produkte starten später.',
       'Gewinn und Verlust werden geteilt. Die Auszahlungen werden aus dem Nettoumsatz berechnet – dem, was nach Betriebskosten wie Servern, Lizenzen, Infrastruktur und Zahlungsgebühren übrig bleibt. Es besteht keine Verpflichtung zur Rückerstattung oder Kompensation, wenn das Unternehmen schlechtere Leistungen erbringt, sich verzögert oder scheitert – Umsatzschwankungen sind ein Geschäftsrisiko. Es können nur bereits geschuldete Ausschüttungen aus tatsächlichen Nettoeinnahmen geltend gemacht werden.',
       'Rückkaufrecht des Eigentümers: Der Eigentümer kann eine Beteiligung jederzeit beenden, indem er das Zehnfache Ihres ursprünglichen Betrags oder den Wert Ihres Anteils zum dann neuen Wert des Produkts zahlt, je nachdem, welcher Betrag höher ist. Kein Druck – nehmen Sie nur mit Geld teil, dessen Verlust Sie sich leisten können.',
@@ -147,7 +147,7 @@ const summaries = [
     lang: 'Français — French',
     rtl: false,
     paras: [
-      'Il s\'agit d\'une entreprise basée sur la confiance, bâtie sur des produits qui sont actuels et vérifiables aujourd\'hui – et non sur des promesses sur papier.',
+      "Il s’agit d’une activité fondée sur la confiance, appuyée sur des produits publiquement inspectables et des surfaces pipeline clairement identifiées — pas sur des promesses sur papier.",
       'La participation commence à 10 $ - tout montant est automatiquement converti en % de partage des revenus. Chaque produit a sa propre horloge d\'essai : les distributions commencent au plus tôt environ 8 mois après que le produit a été déclaré prêt à être lancé ; les produits plus lents commencent plus tard.',
       'Les profits et les pertes sont partagés. Les paiements sont calculés à partir des revenus NET - ce qui reste après les coûts d\'exploitation tels que les serveurs, les licences, l\'infrastructure et les frais de paiement. Il n\'y a aucune obligation de remboursement ou de compensation si l\'entreprise sous-performe, est retardée ou échoue - les hausses et les baisses de revenus constituent un risque commercial. Seules les distributions déjà dues sur les revenus nets réels peuvent être réclamées.',
       'Droit de rachat du propriétaire : le propriétaire peut mettre fin à une participation à tout moment en payant le plus élevé de 10 fois votre montant initial ou la valeur de votre action à la nouvelle valorisation du produit. Pas de pression : participez uniquement avec de l\'argent que vous pouvez vous permettre de perdre.',
@@ -159,7 +159,7 @@ const summaries = [
     lang: 'Bahasa Melayu — Malay',
     rtl: false,
     paras: [
-      'Ini adalah perniagaan berasaskan kepercayaan yang dibina berdasarkan produk yang hidup dan boleh disahkan hari ini - bukan janji di atas kertas.',
+      "Ini ialah perniagaan berasaskan kepercayaan yang dibina atas produk yang boleh diperiksa secara awam serta permukaan pipeline yang dilabelkan dengan jelas — bukan janji di atas kertas.",
       'Penyertaan bermula pada $10 - sebarang amaun ditukar secara automatik kepada bahagian hasil %. Setiap produk menjalankan jam pembuktiannya sendiri: pengedaran bermula paling awal sekitar bulan 8 selepas produk itu diisytiharkan sedia untuk dilancarkan; produk yang lebih perlahan bermula kemudian.',
       'Untung dan rugi dikongsi bersama. Bayaran dikira daripada hasil BERSIH - apa yang tinggal selepas kos operasi seperti pelayan, lesen, infrastruktur dan yuran pembayaran. Tiada kewajipan untuk membayar balik atau membayar pampasan jika perniagaan berprestasi rendah, tertangguh atau gagal - naik turun hasil adalah risiko perniagaan. Hanya pengagihan yang telah terhutang daripada hasil bersih sebenar boleh dituntut.',
       'Hak beli balik pemilik: pemilik boleh menamatkan penyertaan pada bila-bila masa dengan membayar lebih besar 10x amaun asal anda atau nilai bahagian anda pada penilaian produk yang baharu pada masa itu. Tiada tekanan - sertai hanya dengan wang yang anda mampu untuk kehilangan.',
@@ -171,7 +171,7 @@ const summaries = [
     lang: 'ไทย — Thai',
     rtl: false,
     paras: [
-      'นี่คือธุรกิจที่อิงความไว้วางใจซึ่งสร้างขึ้นจากผลิตภัณฑ์ที่ใช้งานได้จริงและตรวจสอบได้ในปัจจุบัน ไม่ใช่สัญญาบนกระดาษ',
+      "นี่คือธุรกิจที่อิงความไว้วางใจ สร้างจากผลิตภัณฑ์ที่ตรวจสอบได้ในสาธารณะและพื้นที่ pipeline ที่ระบุไว้ชัดเจน ไม่ใช่คำสัญญาบนกระดาษ",
       'การเข้าร่วมเริ่มต้นที่ $10 - จำนวนเงินใดๆ จะแปลงเป็น % ส่วนแบ่งรายได้โดยอัตโนมัติ ผลิตภัณฑ์แต่ละชิ้นมีนาฬิกาพิสูจน์ตัวเอง: การจัดจำหน่ายจะเริ่มเร็วที่สุดประมาณเดือนที่ 8 หลังจากที่ผลิตภัณฑ์ดังกล่าวได้รับการประกาศว่าพร้อมเปิดตัว สินค้าที่ช้ากว่าจะเริ่มในภายหลัง',
       'กำไรขาดทุนมีการแบ่งปันกัน การจ่ายเงินจะคำนวณจากรายได้สุทธิ - สิ่งที่เหลืออยู่หลังจากต้นทุนการดำเนินงาน เช่น เซิร์ฟเวอร์ ใบอนุญาต โครงสร้างพื้นฐาน และค่าธรรมเนียมการชำระเงิน ไม่มีภาระผูกพันในการคืนเงินหรือชดเชยหากธุรกิจมีประสิทธิภาพต่ำกว่า ล่าช้า หรือล้มเหลว - รายได้ที่เพิ่มขึ้นและลดลงถือเป็นความเสี่ยงทางธุรกิจ สามารถอ้างสิทธิ์ได้เฉพาะการแจกแจงที่เป็นหนี้จากรายได้สุทธิจริงเท่านั้น',
       'สิทธิ์ในการซื้อคืนของเจ้าของ: เจ้าของสามารถยุติการมีส่วนร่วมได้ตลอดเวลาโดยจ่ายเงินมากกว่า 10 เท่าของจำนวนเงินเดิมของคุณหรือมูลค่าหุ้นของคุณตามการประเมินราคาใหม่ของผลิตภัณฑ์ ไม่มีความกดดัน - เข้าร่วมด้วยเงินที่คุณสามารถจะสูญเสียเท่านั้น',
@@ -183,7 +183,7 @@ const summaries = [
     lang: 'Tiếng Việt — Vietnamese',
     rtl: false,
     paras: [
-      'Đây là hoạt động kinh doanh dựa trên sự tin cậy được xây dựng trên các sản phẩm đang hoạt động và có thể kiểm chứng ngày nay - không phải lời hứa trên giấy tờ.',
+      "Đây là hoạt động kinh doanh dựa trên sự tin cậy, xây dựng trên các sản phẩm có thể kiểm tra công khai và các surface pipeline được ghi nhãn rõ ràng — không phải lời hứa trên giấy.",
       'Việc tham gia bắt đầu ở mức 10 USD - bất kỳ số tiền nào cũng sẽ tự động chuyển đổi thành % chia sẻ doanh thu. Mỗi sản phẩm chạy đồng hồ chứng minh riêng: việc phân phối bắt đầu sớm nhất vào khoảng tháng thứ 8 sau khi sản phẩm đó được tuyên bố sẵn sàng ra mắt; sản phẩm chậm hơn bắt đầu sau.',
       'Lợi nhuận và thua lỗ được chia sẻ. Các khoản thanh toán được tính từ doanh thu NET - phần còn lại sau chi phí vận hành như máy chủ, giấy phép, cơ sở hạ tầng và phí thanh toán. Không có nghĩa vụ hoàn trả hoặc bồi thường nếu doanh nghiệp hoạt động kém, bị trì hoãn hoặc thất bại - doanh thu thăng trầm là rủi ro kinh doanh. Chỉ có thể yêu cầu các khoản phân phối đã nợ từ doanh thu ròng thực tế.',
       'Quyền mua lại của chủ sở hữu: chủ sở hữu có thể kết thúc việc tham gia bất kỳ lúc nào bằng cách trả số tiền lớn hơn gấp 10 lần số tiền ban đầu của bạn hoặc giá trị cổ phiếu của bạn theo mức định giá mới sau đó của sản phẩm. Không có áp lực - chỉ tham gia với số tiền bạn có thể đủ khả năng để mất.',
@@ -195,7 +195,7 @@ const summaries = [
     lang: 'Tagalog — Filipino',
     rtl: false,
     paras: [
-      'Isa itong negosyong nakabatay sa tiwala na binuo sa mga produkto na live at nabe-verify ngayon - hindi mga pangako sa papel.',
+      "Ito ay isang trust-based na negosyo na binuo sa mga produktong maaaring inspeksyunin nang pampubliko at mga pipeline surface na malinaw na naka-label — hindi mga pangako sa papel.",
       'Ang paglahok ay nagsisimula sa $10 - anumang halaga ay awtomatikong nagko-convert sa isang revenue-share %. Ang bawat produkto ay nagpapatakbo ng sarili nitong orasan na nagpapatunay: ang mga pamamahagi ay nagsisimula sa pinakamaaga sa paligid ng ika-8 buwan pagkatapos ideklarang handa na ang produktong iyon sa paglulunsad; magsisimula ang mas mabagal na mga produkto sa ibang pagkakataon.',
       'Ang kita at pagkalugi ay pinagsasaluhan. Ang mga pagbabayad ay kinakalkula mula sa NET na kita - kung ano ang natitira pagkatapos ng mga gastos sa pagpapatakbo gaya ng mga server, lisensya, imprastraktura at mga bayarin sa pagbabayad. Walang obligasyon na mag-refund o magbayad kung ang negosyo ay hindi maganda ang performance, naantala, o nabigo - ang pagtaas at pagbaba ng kita ay panganib sa negosyo. Ang mga distribusyon lamang na inutang mula sa aktwal na netong kita ang maaaring i-claim.',
       'Karapatan ng buyback ng may-ari: maaaring tapusin ng may-ari ang isang pakikilahok anumang oras sa pamamagitan ng pagbabayad ng mas malaki sa 10x ng iyong orihinal na halaga o ang halaga ng iyong bahagi sa bagong valuation ng produkto. Walang pressure - lumahok lamang sa pera na kaya mong mawala.',
@@ -207,7 +207,7 @@ const summaries = [
     lang: '한국어 — Korean',
     rtl: false,
     paras: [
-      '이는 종이에 적힌 약속이 아닌 현재 실제로 존재하고 검증 가능한 제품을 기반으로 구축된 신뢰 기반 비즈니스입니다.',
+      "이는 공개적으로 검사할 수 있는 제품과 명확히 라벨된 파이프라인 표면을 기반으로 하는 신뢰 기반 비즈니스이며, 종이에 적힌 약속이 아닙니다.",
       '참여는 $10부터 시작됩니다. 모든 금액은 수익 공유 %로 자동 변환됩니다. 각 제품은 자체 증명 시계를 실행합니다. 배포는 해당 제품이 출시 준비가 된 것으로 선언된 후 빠르면 8개월쯤에 시작됩니다. 느린 제품은 나중에 시작됩니다.',
       '이익과 손실은 공유됩니다. 지불금은 서버, 라이센스, 인프라 및 지불 수수료와 같은 운영 비용을 제외한 순 수익으로 계산됩니다. 사업 실적이 저조하거나, 지연되거나, 실패한 경우 환불하거나 보상할 의무가 없습니다. 수익 증가 및 감소는 사업 위험입니다. 실제 순수익에서 이미 지불해야 하는 분배금만 청구할 수 있습니다.',
       '소유자 환매 권리: 소유자는 원래 금액의 10배 또는 제품의 당시 새로운 가치 평가에 따른 주식 가치 중 더 큰 금액을 지불하여 언제든지 참여를 종료할 수 있습니다. 부담이 없습니다. 손실을 감당할 수 있는 돈으로만 참여하세요.',
@@ -219,7 +219,7 @@ const summaries = [
     lang: '日本語 — Japanese',
     rtl: false,
     paras: [
-      'これは、紙上の約束ではなく、現在稼働し検証可能な製品に基づいて構築された信頼ベースのビジネスです。',
+      "これは、公開状態を確認できる製品と明確にラベル付けされたパイプライン対象に基づく信頼型の事業であり、紙の上の約束ではありません。",
       '参加は 10 ドルから始まり、金額は収益分配率に自動変換されます。各製品は独自の検証クロックを実行します。配布は、その製品が発売準備完了と宣言されてから早ければ 8 か月目頃に始まります。遅い製品は後で開始されます。',
       '利益と損失は共有されます。支払いは純収益、つまりサーバー、ライセンス、インフラストラクチャ、支払い手数料などの運用コストを差し引いた残りから計算されます。ビジネスの業績が下回ったり、遅延したり、失敗したりしても、返金や補償をする義務はありません。収益の増減はビジネスリスクです。実際の純収益からすでに支払われている分配金のみを請求することができます。',
       '所有者買い戻し権: 所有者は、元の金額の 10 倍、または製品のその時点の新しい評価額での株式価値のいずれか大きい方を支払うことで、いつでも参加を終了できます。プレッシャーはありません - 失っても大丈夫な資金だけを持って参加してください。',
@@ -231,7 +231,7 @@ const summaries = [
     lang: 'العربية — Arabic',
     rtl: true,
     paras: [
-      'هذا عمل قائم على الثقة ومبني على منتجات حية ويمكن التحقق منها اليوم - وليس وعودًا على الورق.',
+      "هذا عمل قائم على الثقة ومبني على منتجات يمكن فحصها علنًا وعلى واجهات pipeline موسومة بوضوح — وليس وعودًا على الورق.",
       'تبدأ المشاركة بـ 10 دولارات - أي مبلغ يتحول تلقائيًا إلى نسبة مشاركة في الإيرادات. يدير كل منتج ساعة إثبات خاصة به: تبدأ التوزيعات في أقرب وقت بعد الشهر الثامن تقريبًا بعد الإعلان عن جاهزية هذا المنتج للإطلاق؛ تبدأ المنتجات الأبطأ لاحقًا.',
       'يتم تقاسم الربح والخسارة. يتم حساب العوائد من صافي الإيرادات - ما يتبقى بعد تكاليف التشغيل مثل الخوادم والتراخيص والبنية التحتية ورسوم الدفع. لا يوجد أي التزام باسترداد الأموال أو التعويض إذا كان أداء العمل ضعيفًا أو تأخر أو فشل - فارتفاع وانخفاض الإيرادات يمثل مخاطرة تجارية. لا يمكن المطالبة إلا بالتوزيعات المستحقة بالفعل من صافي الإيرادات الفعلية.',
       'حق إعادة شراء المالك: يجوز للمالك إنهاء المشاركة في أي وقت عن طريق دفع 10 أضعاف المبلغ الأصلي أو قيمة سهمك بالتقييم الجديد للمنتج آنذاك. لا يوجد ضغط - شارك فقط بالمال الذي يمكنك تحمل خسارته.',
@@ -243,7 +243,7 @@ const summaries = [
     lang: 'Español — Spanish',
     rtl: false,
     paras: [
-      'Este es un negocio basado en la confianza construido sobre productos que están activos y verificables hoy en día, no promesas en papel.',
+      "Este es un negocio basado en la confianza, construido sobre productos públicamente inspectables y superficies pipeline claramente etiquetadas, no sobre promesas en papel.",
       'La participación comienza en $10; cualquier monto se convierte automáticamente en un porcentaje de participación en los ingresos. Cada producto tiene su propio reloj de prueba: las distribuciones comienzan como muy pronto alrededor del mes 8 después de que el producto se declara listo para su lanzamiento; los productos más lentos comienzan más tarde.',
       'Se comparten las pérdidas y ganancias. Los pagos se calculan a partir de los ingresos NETOS: lo que queda después de los costos operativos, como servidores, licencias, infraestructura y tarifas de pago. No existe obligación de reembolsar o compensar si el negocio tiene un rendimiento inferior, se retrasa o fracasa; los altibajos en los ingresos son un riesgo para el negocio. Sólo se pueden reclamar las distribuciones ya adeudadas de los ingresos netos reales.',
       'Derecho de recompra del propietario: el propietario puede finalizar una participación en cualquier momento pagando 10 veces su monto original o el valor de su acción a la nueva valoración del producto en ese momento, lo que sea mayor. Sin presiones: participe sólo con dinero que pueda permitirse perder.',
@@ -255,7 +255,7 @@ const summaries = [
     lang: 'Indonesia',
     rtl: false,
     paras: [
-      'Ini bisnis berbasis kepercayaan terhadap produk yang benar-benar hidup dan bisa dicek langsung — bukan janji di atas kertas.',
+      "Ini bisnis berbasis kepercayaan yang dibangun di atas produk yang bisa diperiksa publik serta permukaan pipeline yang diberi label jelas — bukan janji di atas kertas.",
       'Partisipasi mulai $10, jumlah bebas, terkonversi otomatis menjadi persen bagi hasil. Tiap produk punya jam uji coba sendiri: bagi hasil baru dimulai paling cepat bulan ke-8 setelah produk itu dinyatakan launch-ready — produk yang lebih lambat mulai lebih lambat.',
       'Untung dan rugi ditanggung bersama. Bagi hasil dihitung dari revenue BERSIH — sisa setelah dipotong biaya operasional seperti server, lisensi, infrastruktur, dan fee pembayaran. Tidak ada kewajiban ganti rugi, refund, atau kompensasi jika bisnis tidak menghasilkan, terlambat, atau gagal — naik-turunnya pendapatan adalah risiko bisnis. Yang bisa ditagih hanya distribusi yang memang sudah terhutang dari revenue bersih nyata.',
       'Hak buyback pemilik: pemilik boleh mengakhiri partisipasi kapan saja dengan membayar mana yang lebih besar — 10× modal awal atau nilai persen terhadap valuasi baru produk saat itu. Tidak ada paksaan — ikut hanya dengan dana yang siap hilang sepenuhnya.',

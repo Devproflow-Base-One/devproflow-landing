@@ -71,7 +71,7 @@ function contractHtml(tx: any): string {
       <li>The owner may buy back or terminate participation at its discretion under the published terms; fraud is never waived.</li>
     </ul>
     <p style="font-size:12px;color:#666;margin:16px 0 0">Full terms (governing): <a href="https://devproflow.com/invest/terms" style="color:#9281f7">devproflow.com/invest/terms</a></p>
-    <p style="font-size:12px;color:#666;margin:24px 0 0;border-top:1px solid #eee;padding-top:16px">Issued by DevProFlow — US-based product studio, production infrastructure hosted in France (EU). Keep the participation reference for your dashboard and future correspondence.</p>
+    <p style="font-size:12px;color:#666;margin:24px 0 0;border-top:1px solid #eee;padding-top:16px">Issued by DevProFlow · Lumina Labs. Keep the participation reference for your dashboard and future correspondence.</p>
   </div>
 </body></html>`;
 }

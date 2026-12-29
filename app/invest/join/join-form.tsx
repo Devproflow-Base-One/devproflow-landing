@@ -2,18 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import type { Dict } from '../../../lib/dict/en';
-
-const PRODUCTS = [
-  { key: 'marktbit', label: 'MarktBit', entryVal: 54000 },
-  { key: 'auroratoday', label: 'AuroraToday', entryVal: 49000 },
-  { key: 'nutrigo', label: 'NutriGo (B2C + dapur)', entryVal: 30000 },
-
-  { key: 'goodsbooks', label: 'Goods & Books', entryVal: 12600 },
-  { key: 'paybridge', label: 'PayBridge', entryVal: 5400 },
-  { key: 'extension-network', label: 'Extension network', entryVal: 3600 },
-  { key: 'luminaflix', label: 'LuminaFlix', entryVal: 2200 },
-  { key: 'pdf-studio', label: 'PDF Studio', entryVal: 1800 },
-];
+import { INVEST_POOL, INVEST_POOL_BY_KEY } from '../../../lib/invest-pool';
 
 const inputCls =
   'w-full rounded-lg border border-[#292d30] bg-[#0a0a0c] px-4 py-2.5 text-lg text-white placeholder:text-[#464a4d] focus:border-iris focus:outline-none';
@@ -31,9 +20,9 @@ export function JoinForm({ t }: { t: Dict['joinForm'] }) {
   const [error, setError] = useState('');
   const [reference, setReference] = useState('');
 
-  const sel = PRODUCTS.find((p) => p.key === product)!;
+  const sel = INVEST_POOL_BY_KEY[product] ?? INVEST_POOL[0];
   const amt = Number(amount) || 0;
-  const sharePct = useMemo(() => (amt > 0 ? (amt / sel.entryVal) * 100 : 0), [amt, sel]);
+  const sharePct = useMemo(() => (amt > 0 ? (amt / sel.entryValUsd) * 100 : 0), [amt, sel]);
   const netMo = useMemo(() => amt * 0.042, [amt]);
 
   async function submit(e: React.FormEvent) {
@@ -122,13 +111,14 @@ export function JoinForm({ t }: { t: Dict['joinForm'] }) {
             {t.product}
           </label>
           <select value={product} onChange={(e) => setProduct(e.target.value)} className={inputCls}>
-            {PRODUCTS.map((p) => (
+            {INVEST_POOL.map((p) => (
               <option key={p.key} value={p.key}>
                 {p.label} {t.entryPrefix}
-                {(p.entryVal / 1000).toFixed(1)}k
+                {(p.entryValUsd / 1000).toFixed(1)}k
               </option>
             ))}
           </select>
+          <div className="mt-2 text-xs font-mono-label text-[#6e727a]">{sel.publicState}</div>
         </div>
         <div>
           <label className="block text-sm font-mono-label uppercase tracking-[0.15em] text-[#6e727a] mb-2">

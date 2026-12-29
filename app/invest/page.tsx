@@ -1,15 +1,22 @@
 import type { Metadata } from 'next';
 import { Chip, InvestFooter, InvestNav, SectionHeading } from '../../components/invest-shell';
 import { getT } from '../../lib/i18n';
+import { ECOSYSTEM_STATS } from '../../lib/products';
+import { INVEST_POOL_TOTALS } from '../../lib/invest-pool';
 
 export const metadata: Metadata = {
   title: 'Invest — DevProFlow Lumina',
-  description:
-    'Investor relations for the DevProFlow ecosystem — 23 products on one production-hardened core. Thesis, revenue surfaces and open-share options.',
+  description: `Investor relations for the DevProFlow ecosystem — ${ECOSYSTEM_STATS.totalProducts} products on one production-hardened core. Thesis, revenue surfaces and open-share options.`,
 };
 
 export default async function InvestPage() {
   const { t } = await getT();
+  const investStatValues = [
+    String(ECOSYSTEM_STATS.totalProducts),
+    String(ECOSYSTEM_STATS.publicLive),
+    String(INVEST_POOL_TOTALS.surfaceCount),
+    String(ECOSYSTEM_STATS.categories),
+  ];
   return (
     <main className="min-h-screen bg-black text-white">
       <div className="fixed inset-0 spotlight-halo opacity-20 pointer-events-none" />
@@ -34,12 +41,6 @@ export default async function InvestPage() {
           >
             {t.invest.sub}
           </p>
-          <p
-            className="text-sm sm:text-sm text-[#6e727a] max-w-2xl mx-auto leading-relaxed mb-10 animate-fade-up font-mono-label"
-            style={{ animationDelay: '0.15s' }}
-          >
-            {t.invest.geo}
-          </p>
           <div
             className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up"
             style={{ animationDelay: '0.2s' }}
@@ -61,10 +62,10 @@ export default async function InvestPage() {
             </a>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-14 max-w-3xl mx-auto">
-            {t.invest.stats.map((s) => (
+            {t.invest.stats.map((s, index) => (
               <div key={s.label} className="flex flex-col items-center text-center">
                 <div className="text-3xl sm:text-4xl font-bold text-white leading-none">
-                  {s.value}
+                  {investStatValues[index] ?? s.value}
                 </div>
                 <div className="text-sm text-[#a1a4a5] mt-2 leading-tight min-h-[2.5rem] flex items-start justify-center">
                   {s.label}

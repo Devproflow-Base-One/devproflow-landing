@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import LangSwitcher from '../../components/lang-switcher';
 import { getT } from '../../lib/i18n';
+import { ECOSYSTEM_STATS, PRODUCTS } from '../../lib/products';
 
 export const metadata: Metadata = {
   title: 'About — Lumina Labs | DevProFlow',
@@ -35,207 +36,19 @@ const skillsBase = [
   },
   {
     category: 'Security',
-    items: ['GDPR', 'SOC 2', 'OAuth', 'JWT'],
+    items: ['OWASP', 'GDPR-ready', 'OAuth', 'JWT'],
   },
 ];
 
-const projects = [
-  {
-    name: 'Lumina MarktBit',
-    description:
-      'Real-time signal dashboard for crypto and global stocks. Get alerts, track trends, and make informed decisions.',
-    tech: ['Real-Time Dashboard', 'Multi-Market', 'Alert System'],
-    status: 'Deployed',
-    url: 'https://marktbit.devproflow.com',
-  },
-  {
-    name: 'Chrome Extension Factory',
-    description:
-      '300+ browser extensions to boost productivity, research, writing, and learning. Tools for students, professionals, and creators.',
-    tech: ['300+ Products', '8 Categories', 'Productivity Tools'],
-    status: '97% Complete',
-    url: '/coming-soon?name=Chrome+Extension+Factory',
-  },
-  {
-    name: 'Lumina PDF Studio',
-    description:
-      'Full-featured PDF editor — view, annotate, forms, signatures, redaction and OCR, in the browser.',
-    tech: ['PDFium WASM', 'Tauri Desktop', 'OCR'],
-    status: 'Deployed',
-    url: 'https://pdfstudio.devproflow.com',
-  },
-  {
-    name: 'Mosquemu',
-    description:
-      'Mosque management platform serving a global network — prayer schedules, events, and announcements in one place. Available in 14 languages.',
-    tech: ['Web + Mobile', 'Multi-Language', 'Prayer Schedule'],
-    status: 'Deployed',
-    url: 'https://mosquemu.devproflow.com',
-  },
-  {
-    name: 'DriveX Pro',
-    description:
-      'Enterprise automotive ecosystem — B2C marketplace, B2B fleet management, autocare service and marketing engine.',
-    tech: ['Multi-App Ecosystem', 'B2C + B2B', 'Marketing Engine'],
-    status: '85% Complete',
-    url: '/coming-soon?name=DriveX+Pro',
-  },
-  {
-    name: 'Live Speak',
-    description:
-      'Voice cloning and streaming platform. Create realistic voice clones and stream in real-time across desktop, mobile, and browser.',
-    tech: ['Voice Cloning', 'Desktop + Mobile', 'Real-Time Streaming'],
-    status: 'On Hold',
-    url: '/coming-soon?name=Live+Speak',
-  },
-  {
-    name: 'Auto Life Diary',
-    description:
-      'Smart journaling app that automatically captures and organizes your daily activities. Your life, documented effortlessly.',
-    tech: ['Smart Journaling', 'Auto-Capture', 'Pattern Recognition'],
-    status: 'Early Stage',
-    url: '/coming-soon?name=Auto+Life+Diary',
-  },
-  {
-    name: 'AuroraToday',
-    description:
-      'Bilingual EN/ES local platform for Aurora, Colorado. Events, jobs, businesses, real estate, multicultural food, and community forum.',
-    tech: ['Bilingual EN/ES', 'Local News', 'Job Board'],
-    status: 'Deployed',
-    url: 'https://auroratoday.devproflow.com',
-  },
-  {
-    name: 'ASEAN Bakery',
-    description:
-      'Modern artisan bakery with ASEAN heritage and Colorado flair. Ghost-kitchen + pop-up model with smart ordering and loyalty program.',
-    tech: ['Smart Ordering', 'Loyalty Program', 'Supabase'],
-    status: 'Deployed',
-    url: 'https://asean-bakery.devproflow.com',
-  },
-  {
-    name: 'ASEAN Sportainment',
-    description:
-      'Premier social-sports hub with padel, pickleball, food court, VIP billiards, karaoke, and golf simulators. B2B lead generation engine included.',
-    tech: ['Booking System', 'B2B Lead Gen', 'Membership'],
-    status: 'Deployed',
-    url: 'https://asean-sportainment.devproflow.com',
-  },
-  {
-    name: 'PayBridge',
-    description:
-      'Top-up PayPal, withdraw to bank, and pay CC-only subscriptions without a credit card. Local bank, VA, and e-wallet rails supported.',
-    tech: ['PayPal API', 'Local Rails', 'E-Wallet'],
-    status: 'Deployed',
-    url: 'https://paybridge.devproflow.com',
-  },
-  {
-    name: 'Lumina Webmail',
-    description:
-      'Gmail-like self-hosted webmail with Postfix, Dovecot, and Next.js. Full IMAP/SMTP support with dark mode and label management.',
-    tech: ['Postfix', 'Dovecot', 'IMAP/SMTP'],
-    status: 'Deployed',
-    url: 'https://webmail.devproflow.com',
-  },
-  {
-    name: 'Lumina NutriGo',
-    description:
-      'Client deployment for a Southeast Asian nutrition program — meal planning on national data (AKG/TKPI), consumer app, B2B vendor portal, nutrition engine.',
-    tech: ['Meal Planning', 'B2B Portal', 'Smart Assistant'],
-    status: 'Deployed',
-    url: 'https://nutrigo.devproflow.com',
-  },
-  {
-    name: 'The Calastia Terrace',
-    description:
-      'Exclusive housing showcase with mini CRM, auto-campaign, virtual tour, unit comparison, mortgage simulator, and smart chat.',
-    tech: ['Mini CRM', 'Virtual Tour', 'Smart Chat'],
-    status: 'Deployed',
-    url: 'https://calastia.devproflow.com',
-  },
-  {
-    name: 'ArtistForge',
-    description:
-      'Deploy-ready artist-site engine — swap one profile config to launch a new artist. Automated content, brand-deal radar, gig booking, fan club, Polygon copyright.',
-    tech: ['Smart Automation', 'Booking', 'Polygon'],
-    status: 'Deployed',
-    url: 'https://artistforge.devproflow.com',
-  },
-  {
-    name: 'LuminaFlix',
-    description: 'Enterprise movie & TV series streaming platform.',
-    tech: ['Streaming', 'Catalog', 'Next.js'],
-    status: 'Deployed',
-    url: 'https://luminaflix.devproflow.com',
-  },
-  {
-    name: 'SewaGo',
-    description:
-      'Enterprise car rental platform with customer web app, admin dashboard, partner portal, and API.',
-    tech: ['Booking', 'Fleet Admin', 'Partner Portal'],
-    status: 'In Development',
-    url: '/coming-soon?name=SewaGo',
-  },
-  {
-    name: 'Lumina Urban Pit Stop',
-    description:
-      'Coffee & lifestyle hub concept — urban recharge points built around seven human needs.',
-    tech: ['Lifestyle Hub', 'Community', 'Enterprise API'],
-    status: 'In Development',
-    url: '/coming-soon?name=Urban+Pit+Stop',
-  },
-  {
-    name: 'Siteplan Revenue',
-    description:
-      'Browser-based 2D siteplan editor with a real Excel cashflow engine — multi-site zoning, public parcel overlays, and revenue simulation for property developers.',
-    tech: ['Canvas Editor', 'Excel Engine', 'Geo Overlays'],
-    status: 'Deployed',
-    url: 'https://siteplan-revenue.devproflow.com',
-  },
-  {
-    name: 'GoodsBooks',
-    description:
-      'Inventory layer for restaurants — anti-negative stock ledger, POS demand forecast, count variance and procurement QC. Runs above existing POS.',
-    tech: ['Stock Ledger', 'POS Sync', 'Forecasting'],
-    status: 'Deployed',
-    url: 'https://goodsbooks.devproflow.com',
-  },
-  {
-    name: 'Aman Cafe',
-    description:
-      'Cafe & restaurant platform — digital menu, QR/WhatsApp ordering, reservations and admin suite. Live client deployment.',
-    tech: ['Digital Menu', 'QR Ordering', 'Reservations'],
-    status: 'Deployed',
-    url: 'https://aman-cafe.devproflow.com',
-  },
-  {
-    name: 'Lumina MusicVerse',
-    description:
-      'Automated music marketplace — dual-engine smart system, provider-chained generation, event-driven architecture.',
-    tech: ['Dual-Engine', 'Prisma', 'Event-Driven'],
-    status: 'In Development',
-    url: '/coming-soon?name=Lumina+MusicVerse',
-  },
-  {
-    name: 'Lumina Caelum',
-    description:
-      'Enterprise CRM product line — marketing surface plus API, admin, portal and replica components on the shared core.',
-    tech: ['Next.js 15', 'Multi-App', 'Enterprise'],
-    status: 'Early Stage',
-    url: '/coming-soon?name=Lumina+Caelum',
-  },
-];
+const projects = PRODUCTS.map((product) => ({
+  name: product.name,
+  description: product.description,
+  tech: product.tech,
+  status: product.statusLabel,
+  url: product.url,
+}));
 
-const certifications = [
-  'ISO/IEC 27001',
-  'OWASP Top 10',
-  'GDPR',
-  'SOC 2',
-  'HIPAA',
-  'PCI-DSS',
-  'WCAG 2.2',
-  'OAuth 2.1',
-  'JWT',
-];
+const certifications = ['OWASP Top 10', 'GDPR-ready', 'WCAG 2.2', 'OAuth 2.1', 'JWT'];
 
 function Section({
   id,
@@ -272,6 +85,12 @@ export default async function AboutPage() {
     legalAddress: t.about.remote,
   };
   const stats = t.about.stats;
+  const statValues = [
+    String(ECOSYSTEM_STATS.totalProducts),
+    '300+',
+    String(ECOSYSTEM_STATS.categories),
+    String(ECOSYSTEM_STATS.foundingYear),
+  ];
   const skills = skillsBase;
   return (
     <main className="min-h-screen bg-black text-white">
@@ -318,7 +137,7 @@ export default async function AboutPage() {
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {stats.map((stat) => (
+            {stats.map((stat, index) => (
               <div
                 key={stat.label}
                 className="rounded-lg border border-[#292d30] bg-[#0a0a0c] p-4 text-center"
@@ -326,7 +145,9 @@ export default async function AboutPage() {
                 <div className="text-xs text-[#6e727a] font-mono-label uppercase tracking-wide">
                   {stat.label}
                 </div>
-                <div className="text-2xl font-semibold text-white mt-2">{stat.value}</div>
+                <div className="text-2xl font-semibold text-white mt-2">
+                  {statValues[index] ?? stat.value}
+                </div>
               </div>
             ))}
           </div>
@@ -405,9 +226,7 @@ export default async function AboutPage() {
                   </div>
                   <span
                     className={`text-[10px] px-2 py-0.5 rounded-full font-mono-label ${
-                      project.status === 'Deployed' ||
-                      project.status === '100% Complete' ||
-                      project.status === 'Production Ready'
+                      project.status === 'Live'
                         ? 'bg-[#3ad389]/10 text-[#3ad389] border border-[#3ad389]/20'
                         : 'bg-[#ffca16]/10 text-[#ffca16] border border-[#ffca16]/20'
                     }`}
@@ -508,10 +327,8 @@ export default async function AboutPage() {
           <div className="mt-4 rounded-lg border border-[#292d30] bg-[#0a0a0c] p-4 text-xs text-[#6e727a] leading-relaxed">
             <div className="text-sm font-bold text-white mb-1">{t.about.legalEntity}</div>
             <div>
-              {profile.name} {t.about.operatedBy}{' '}
-              <span className="text-white">{profile.legalName}</span> ({profile.legalId}).
+              <span className="text-white">{profile.legalName}</span> · {profile.legalId}
             </div>
-            <div>{profile.legalAddress}</div>
           </div>
         </Section>
 

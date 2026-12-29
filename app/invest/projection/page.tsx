@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Chip, InvestFooter, InvestNav, SectionHeading } from '../../../components/invest-shell';
 import { getT } from '../../../lib/i18n';
+import { INVEST_POOL_BY_KEY, INVEST_POOL_TOTALS, LONG_TAIL_PROJECTION } from '../../../lib/invest-pool';
 
 export const metadata: Metadata = {
   title: '12-Month Projection — DevProFlow Lumina',
@@ -8,9 +9,54 @@ export const metadata: Metadata = {
     'Three realistic income models for the DevProFlow ecosystem — subscriptions, ads-only, and combined — plus a per-product open-share calculator. Anchored to real market size, with full disclaimers.',
 };
 
+function compactUsd(value: number): string {
+  if (value >= 1000) {
+    const compact = (value / 1000).toFixed(value >= 10000 ? 1 : 1).replace(/\.0$/, '');
+    return `$${compact}k`;
+  }
+  return `$${value}`;
+}
+
+function wholeUsd(value: number): string {
+  return `$${value.toLocaleString('en-US')}`;
+}
+
 export default async function ProjectionPage() {
   const { t } = await getT();
   const p = t.projectionPage;
+  const modelCLines = p.modelC.lines.map((line) => {
+    if (line.key === 'long-tail') {
+      return {
+        ...line,
+        mrr: `${wholeUsd(LONG_TAIL_PROJECTION.baseM12MrrUsd)}/mo`,
+        y1: `~${compactUsd(LONG_TAIL_PROJECTION.baseYear1Usd)}`,
+      };
+    }
+    const pool = INVEST_POOL_BY_KEY[line.key];
+    if (!pool) return line;
+    return {
+      ...line,
+      mrr: `${wholeUsd(pool.baseM12MrrUsd)}/mo`,
+      y1: `~${compactUsd(pool.baseYear1Usd)}`,
+    };
+  });
+  const combinedTotals = {
+    mrr: `~${compactUsd(INVEST_POOL_TOTALS.combinedM12MrrUsd + LONG_TAIL_PROJECTION.baseM12MrrUsd)} MRR`,
+    y1: `~${compactUsd(INVEST_POOL_TOTALS.combinedYear1Usd + LONG_TAIL_PROJECTION.baseYear1Usd)}`,
+  };
+  const calcRows = p.calcRows.map((row) => {
+    const pool = INVEST_POOL_BY_KEY[row.key];
+    if (!pool) return row;
+    const d10 = ((10 / pool.entryValUsd) * 100).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+    return {
+      ...row,
+      mrr: `${wholeUsd(pool.baseM12MrrUsd)}/mo`,
+      val: `~${compactUsd(pool.entryValUsd)}`,
+      cap: wholeUsd(pool.poolCapUsd),
+      rate: `${wholeUsd(Math.round(pool.ratePerOnePercentUsd))} per 1%`,
+      d10: `${d10}%`,
+    };
+  });
   return (
     <main className="min-h-screen bg-black text-white">
       <div className="fixed inset-0 spotlight-halo opacity-20 pointer-events-none" />
@@ -55,13 +101,6 @@ export default async function ProjectionPage() {
               </div>
             ))}
           </div>
-          <p className="text-sm text-[#6e727a] mt-5 text-center leading-relaxed max-w-3xl mx-auto">
-            {p.geoA} <span className="text-white">{p.geoB}</span> {p.geoC}{' '}
-            <span className="text-white">{p.geoD}</span>
-            {p.geoE} <span className="text-white">{p.geoF}</span> {p.geoG}{' '}
-            <span className="text-white">{p.geoH}</span>
-            {p.geoI}
-          </p>
         </div>
       </section>
 
@@ -204,7 +243,7 @@ export default async function ProjectionPage() {
               <div className="col-span-3 text-right">{p.modelC.colM12}</div>
               <div className="col-span-3 text-right">{p.modelC.colY1}</div>
             </div>
-            {p.modelC.lines.map((l) => (
+            {modelCLines.map((l) => (
               <div
                 key={l.surface}
                 className="grid grid-cols-2 sm:grid-cols-12 gap-2 px-5 py-3.5 border-b border-[#1a1d20] last:border-0 items-center"
@@ -223,10 +262,10 @@ export default async function ProjectionPage() {
                 {p.modelC.totalLabel}
               </div>
               <div className="text-2xl font-bold font-mono-label text-iris sm:text-right sm:col-span-3">
-                {p.modelC.totals.mrr}
+                {combinedTotals.mrr}
               </div>
               <div className="text-2xl font-bold font-mono-label text-[#3ad389] sm:text-right sm:col-span-3">
-                {p.modelC.totals.y1}
+                {combinedTotals.y1}
               </div>
             </div>
           </div>
@@ -362,7 +401,7 @@ export default async function ProjectionPage() {
               <div className="col-span-2 text-right">{p.calcColD10}</div>
               <div className="col-span-3 text-right">{p.calcColPay}</div>
             </div>
-            {p.calcRows.map((r) => (
+            {calcRows.map((r) => (
               <div
                 key={r.p}
                 className="grid grid-cols-2 sm:grid-cols-12 gap-2 px-5 py-3.5 border-b border-[#1a1d20] last:border-0 items-center"
